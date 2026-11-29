@@ -8,7 +8,7 @@
 - [x] metadata-remover-for-photos – Metadata remover for photos: remove EXIF and GPS in seconds
 - [x] metadata-cleaner-for-pdf – Metadata cleaner for PDF files
 - [x] metadata-remover-for-word-documents – Metadata remover for Word, Excel and PowerPoint
-- [ ] metadata-remover-for-videos – Metadata remover for videos (MP4, MOV)
+- [x] metadata-remover-for-videos – Metadata remover for videos (MP4, MOV)
 - [ ] metadata-remover-app-vs-online – Metadata remover app vs online metadata cleaner
 - [ ] metadata-cleaner-for-business – Metadata cleaner for businesses and teams
 - [ ] bulk-metadata-cleaner – Bulk metadata cleaner: clean hundreds of files at once

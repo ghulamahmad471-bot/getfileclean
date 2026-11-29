@@ -664,3 +664,121 @@ A property-only metadata cleaner won't delete them. That's why you should accept
 ### Is it safe to clean Office files online?
 
 That depends on whether the tool uploads them. Contracts, CVs and financial workbooks are exactly the files you don't want on a stranger's server. Use a tool that processes files locally in your browser, or the built-in options in Office.
+
+=== metadata-remover-for-videos
+title: Metadata Remover for Videos: Clean MP4 and MOV Files Without Re-Encoding
+cat: Video & Audio
+kw: metadata remover for videos, remove metadata from video, video metadata cleaner, remove location from video, strip mp4 mov metadata
+desc: A metadata remover for videos strips GPS location, device details and dates from MP4 and MOV files without re-encoding. What it removes and how to check it worked.
+---
+A **metadata remover for videos** deletes the hidden information stored inside a video file, such as where it was filmed, the phone or camera that recorded it and the exact date and time, while leaving the picture and sound untouched. The quickest way to do it is to use a cleaner that rewrites only the metadata sections of the MP4 or MOV container: you drop the video in, check what it found, and download a clean copy that plays exactly like the original.
+
+This guide explains what video metadata contains, when it matters, the options on phones and computers, and one catch that many tools miss: GPS stored as a separate data track.
+
+## What's hidden in a video file
+
+MP4 and MOV files are containers made of sections called boxes (or atoms). The audio and video data sit in one part; descriptive information sits in others. Depending on the device and app, a video can carry:
+
+- **GPS location:** phones commonly save the coordinates where recording started, often with altitude.
+- **Device details:** make, model and sometimes the software version that recorded or exported the clip.
+- **Dates:** creation and modification times for the file as a whole and for each track.
+- **Titles, comments and keywords:** added by editors or by you.
+- **XMP data:** written by editing software, sometimes including project names, file paths or the editor's name.
+- **Telemetry tracks:** some action cameras and drones record GPS, speed or sensor data continuously as an extra track inside the file.
+
+Codec, resolution, frame rate and duration are also technically metadata, but the file needs them to play, and they describe the video rather than you.
+
+## When you should clean a video
+
+A video cleaner matters most when the **original file** leaves your hands. Typical cases:
+
+- Sending a clip by email, cloud link or as a "file" or "document" in a messaging app.
+- Uploading to a marketplace, a forum, your own website or a client portal.
+- Sharing footage filmed at home, at your children's school or anywhere you'd rather not pinpoint.
+- Handing raw footage to an editor, journalist or someone you don't know well.
+
+Big video platforms usually re-encode what they show viewers, but they still receive your original upload, metadata included. We cover that in more detail in [does video metadata survive uploading](video-upload-metadata.html). If you're unsure what a service does with your file, cleaning it first costs nothing.
+
+## Re-encoding vs. removing metadata
+
+There are two ways to get a video without metadata:
+
+1. **Re-export it** in a video editor or converter. This creates a new file, which takes time, can reduce quality and can add the editor's own metadata.
+2. **Remove the metadata in place.** A proper metadata remover rewrites only the descriptive boxes and leaves the encoded audio and video alone. It is fast even for large files and the result looks and sounds identical.
+
+For privacy, the second approach is almost always the better choice.
+
+## Option 1: A browser-based video metadata cleaner
+
+This works on phones and computers with nothing to install.
+
+1. Open GetFileClean, a free [metadata cleaner](../index.html) that processes files in your browser instead of uploading them.
+2. Drop in your MP4, MOV, M4V or 3GP files. You can mix several videos, or videos and photos, in one batch.
+3. Read the report: it shows any location, device, software tags, XMP and creation dates it found.
+4. Download the cleaned videos, one at a time or as a ZIP.
+
+The metadata boxes are wiped and the header dates cleared, without re-encoding, so the file size stays almost the same. Because nothing is uploaded, a 2 GB video doesn't have to travel to a server; the practical limit is your device's memory. For format-specific detail see our guides to [MP4 metadata](remove-metadata-mp4.html) and [MOV metadata](remove-metadata-mov.html).
+
+## Option 2: Built-in options on your phone
+
+### iPhone and iPad
+
+Apple's personal safety guide describes how to manage location in Photos. When sharing, select the items, tap the Share button, tap **Options** and turn off **Location**; "Location Not Included" then appears above Options. To remove location from an item you keep, open it, tap the info or More button and choose **Adjust Info > Adjust Location > No Location** (labels vary slightly between iOS versions). Apple's steps are written for photos, and results with videos can depend on the iOS version and the app you share to, so test once before relying on it.
+
+These options handle **location only**. The device model and dates stay. To stop future clips recording a location, set **Settings > Privacy & Security > Location Services > Camera** to **Never**. Our [iPhone video location guide](iphone-video-location.html) goes through this step by step.
+
+### Android
+
+Behaviour depends on the manufacturer and the camera app. Most camera apps have a location or "location tags" setting you can switch off for new recordings. For videos you already have, the built-in sharing options vary widely, so either use a cleaner or share a test clip to yourself and check its details.
+
+## Option 3: Free tools on a computer
+
+**Windows:** File Explorer's **Properties > Details > Remove Properties and Personal Information** can clear some fields, but its support for video formats is limited, so don't count on it removing GPS from every MP4 or MOV.
+
+**ExifTool:** `exiftool -all= video.mp4` removes most metadata from QuickTime-based files. The creation and modification dates in the movie, track and media headers can't be deleted, only cleared, so the ExifTool forum recommends a second step: `exiftool -overwrite_original -time:all="" -wm w video.mp4`.
+
+**FFmpeg:** a lossless remux strips global and per-stream tags:
+
+```
+ffmpeg -i input.mp4 -map 0:v -map 0:a -c copy -map_metadata -1 output.mp4
+```
+
+`-c copy` means no re-encoding. FFmpeg may still write its own small tags (such as an encoder name) into the new file, so check the result.
+
+## The catch: GPS stored as a data track
+
+Some action cameras, drones and dashcams don't just tag a location once. They record GPS and other sensor readings continuously as a **separate data or subtitle track** inside the video. That data isn't a metadata tag, so tag-based cleaners, including in-place cleaners like ours, leave the track in the file.
+
+If your footage comes from one of these devices, remove the extra track by keeping only the video and audio streams. The FFmpeg command above does exactly that: `-map 0:v -map 0:a` copies the video and audio and drops data and subtitle tracks. Then run the file through a metadata cleaner to catch the remaining tags. Some cameras and drone apps also let you turn GPS recording off, which is easier than cleaning later.
+
+## Check that it worked
+
+- **iPhone:** open the cleaned video in Photos and swipe up. There should be no map.
+- **Windows:** right-click > Properties > Details and look for location or dates.
+- **Mac:** in the Finder, choose File > Get Info, or open the file in QuickTime Player and use Window > Show Movie Inspector.
+- **Any device:** drop the cleaned file back into a metadata viewer and confirm the location and device fields are gone.
+
+## Common mistakes
+
+- **Sharing the original.** Attach the downloaded clean copy, not the clip still in your camera roll.
+- **Forgetting the thumbnail or poster frame.** It's part of the picture, not metadata, so check what it shows.
+- **Ignoring what's on screen or audible.** Street names, number plates, reflections and background voices survive any metadata cleaner.
+- **Assuming the platform will strip it.** Processing changes, and you can't see what a service keeps on its own servers.
+
+## FAQ
+
+### Does a metadata remover for videos reduce quality?
+
+Not if it removes metadata without re-encoding. In-place cleaning and FFmpeg's `-c copy` leave the audio and video data byte-for-byte the same. Converters and editors that re-export the video can reduce quality.
+
+### Can I remove only the location from a video and keep the date?
+
+Yes. The iPhone share option removes location only. With ExifTool you can delete just the GPS-related tags instead of everything. A full video metadata cleaner removes both, which is safer when you don't need the date.
+
+### Is it safe to use an online metadata remover for videos?
+
+It depends on where the processing happens. A cleaner that runs in your browser keeps the video on your device. Upload-based sites receive the original file, location and all, and large videos take a long time to send anyway.
+
+### Why does my cleaned video still show a date?
+
+Your operating system shows file system dates (when the file was created or copied on your device) alongside metadata. Those aren't stored inside the video and change when the file is sent or downloaded. If a viewer still shows a recording date from inside the file, it hasn't been fully cleaned.
