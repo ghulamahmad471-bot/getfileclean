@@ -782,3 +782,106 @@ It depends on where the processing happens. A cleaner that runs in your browser 
 ### Why does my cleaned video still show a date?
 
 Your operating system shows file system dates (when the file was created or copied on your device) alongside metadata. Those aren't stored inside the video and change when the file is sent or downloaded. If a viewer still shows a recording date from inside the file, it hasn't been fully cleaned.
+
+=== metadata-remover-app-vs-online
+title: Metadata Remover App vs Online Metadata Cleaner: Which Should You Use?
+cat: Privacy & Security
+kw: metadata remover app, metadata remover app vs online, online metadata cleaner, exif remover app, desktop metadata remover
+desc: Metadata remover app or online metadata cleaner? Compare privacy, permissions, formats, batch work and offline use to pick the right tool for your files.
+---
+Should you install a **metadata remover app** or use an online metadata cleaner in your browser? For most people the honest answer is: use a browser-based cleaner that processes files on your device for everyday sharing, and install an app only when you need automation, unusual formats or a tool that runs with no browser at all. The real dividing line isn't "app vs website". It's whether your files leave your device, and how much access the tool gets to everything else on it.
+
+This guide compares the options side by side, explains what to check before trusting either one, and ends with a quick way to decide.
+
+## The four kinds of metadata remover
+
+"App" and "online" each hide two quite different things:
+
+1. **Mobile apps** from the App Store or Google Play. Many are photo-only and remove EXIF data such as GPS location, camera model and dates.
+2. **Desktop apps and command-line tools**, such as ExifTool, MAT2 or ExifCleaner. These run locally on Windows, Mac or Linux.
+3. **Upload-based websites.** You send your file to a server, it is cleaned there and you download the result.
+4. **Browser-based cleaners.** They look like websites, but the cleaning code runs inside your browser, so the file is never sent anywhere.
+
+Types 2 and 4 keep files on your device. Type 3 always sends them to someone else's computer. Type 1 depends entirely on how the app is built, which is why mobile apps deserve the closest look.
+
+## Privacy: where do your files go?
+
+The point of removing metadata is to stop personal details leaving your hands. A tool that uploads the original file, with its GPS coordinates and author name still inside, works against that goal, even if the operator promises to delete it later. We explain the difference in more detail in [why a browser-based metadata remover is safer than uploading](browser-based-metadata-removal.html).
+
+Installed apps are not automatically private either. A mobile app can include analytics or advertising code, and some apps send images to a server for processing. App stores publish privacy summaries (the **App Privacy** section on Apple's App Store and the **Data safety** section on Google Play), but developers fill these in themselves, so treat them as a starting point rather than a guarantee.
+
+**Rule of thumb:** prefer a tool that you can see working offline. That is easy to test with both apps and browser cleaners (see the checks below).
+
+## Permissions: how much of your phone does it see?
+
+This is where a mobile **metadata remover app** differs most from a web tool. To clean photos, many apps ask for access to your photo library. Full access lets an app read every photo and video you have ever taken, along with their locations.
+
+You can usually limit this:
+
+- **iPhone and iPad:** since iOS 14, Apple lets you give an app access to selected photos only instead of your whole library. You can change an app's access later in **Settings > Privacy & Security > Photos**. Wording differs between iOS versions.
+- **Android:** newer versions of Android include a system photo picker that hands an app only the items you choose, and recent versions let you allow access to selected photos and videos instead of all of them. What you see depends on your Android version and phone maker.
+
+A browser cleaner needs no standing permission. You pick files with the normal file chooser, and the page can only read the files you selected, for as long as the tab is open.
+
+## Formats and depth of cleaning
+
+Here installed tools often win. ExifTool reads and writes metadata in a very wide range of file types, and MAT2 handles many document and media formats. Most mobile apps, by contrast, clean only JPEG and HEIC photos, and some just re-save the image, which can lower quality.
+
+Browser cleaners vary. Some handle only images; others, such as GetFileClean, also clean PDFs, Office files, MP4/MOV videos and audio without re-encoding. Whichever you choose, check the supported formats list before you rely on it, and check the result (see below). Our [comparison of the best metadata remover tools](best-metadata-remover.html) covers specific options in more depth.
+
+## Batch work and automation
+
+If you regularly process hundreds of files, or want cleaning built into a script, a backup job or a publishing workflow, a command-line tool is the right choice. A single ExifTool command can process a whole folder, and it can be scheduled or run on a server. Our [ExifTool guide](exiftool-remove-metadata.html) shows the main commands.
+
+Browser cleaners and mobile apps are built for people rather than scripts. Many browser cleaners accept a batch of files and return a ZIP, which covers most one-off jobs, but they won't run unattended.
+
+## Convenience, updates and work devices
+
+- **Nothing to install.** A browser cleaner works the same way on a phone, a Chromebook, a borrowed laptop or a locked-down work computer where you can't install software.
+- **Always current.** A web tool updates when the page reloads. An installed app needs updating, and small free apps are sometimes abandoned, so check when one was last updated.
+- **Offline use.** Desktop tools work without any connection. Some browser cleaners keep working offline once the page has loaded; GetFileClean is one ([how GetFileClean works offline](getfileclean-works-offline.html)). Upload-based sites never do.
+- **Sharing flow on phones.** Some mobile apps add themselves to the share sheet, so you can clean a photo while sharing it. That is genuinely handy if you share photos many times a day.
+
+## Side-by-side comparison
+
+- **Files stay on your device:** desktop apps, browser-based cleaners, and some mobile apps. Not upload-based websites.
+- **No install or permissions:** browser-based cleaners and upload-based websites.
+- **Widest format coverage:** ExifTool and MAT2, then multi-format browser cleaners. Most mobile apps are photo-only.
+- **Best for scripts and huge batches:** command-line tools.
+- **Best for a locked-down work computer or a borrowed device:** browser-based cleaners.
+- **Avoid for sensitive files:** upload-based websites, and any app whose privacy details you can't check.
+
+## How to check any tool before you trust it
+
+These checks take a couple of minutes and work for apps and websites alike:
+
+1. **Look for an offline test.** Load the web page (or open the app), then turn on airplane mode or disconnect from the internet. If cleaning still works, your files aren't being uploaded to do it.
+2. **Watch the network (desktop browsers).** Open the developer tools (usually F12), choose the **Network** tab, then clean a file. A browser-based cleaner shouldn't send a request containing your file.
+3. **Read the privacy policy and store labels.** Look for clear statements about uploads, analytics and data retention.
+4. **Verify the output.** Open the cleaned file in a metadata viewer and confirm the GPS, author and device fields are gone. Our guide to [checking a file's metadata](how-to-check-file-metadata.html) shows how on each platform.
+5. **Mind the original.** Most tools create a cleaned copy. On a phone, the original stays in your gallery with its metadata, so share the copy, not the original.
+
+## Which should you use?
+
+- **You share photos or documents now and then:** use a browser-based **online metadata cleaner** that doesn't upload files. A free [metadata remover](../index.html) like GetFileClean runs on your phone or computer with nothing to install.
+- **You clean photos from your phone many times a day:** a well-reviewed mobile app with limited photo access and a share-sheet option may save time. Check its privacy details first.
+- **You manage large archives or want automation:** install ExifTool or MAT2 on a computer.
+- **You work with confidential client or company files:** use a tool that works offline, and verify the output before anything leaves your device.
+
+## FAQ
+
+### Is a metadata remover app safer than a website?
+
+Not automatically. An installed app keeps files local only if it is built that way, and it may need broad access to your photo library. A browser-based metadata cleaner that processes files on your device can be just as private, with no permissions. The unsafe option is any tool, app or website, that uploads your original files.
+
+### Do metadata remover apps reduce photo quality?
+
+Some do, because they re-save the image instead of editing only the metadata. Good tools remove EXIF data without re-compressing the picture. Compare the file size and image quality of a test photo before and after to find out.
+
+### Can I remove metadata on my phone without installing anything?
+
+Yes. A browser-based metadata remover works in Safari or Chrome on iPhone and Android. Your phone's share options may also let you leave out location when sharing, but that usually removes location only, not device details or dates.
+
+### Which is better for hundreds of files?
+
+For occasional large batches, a browser cleaner that accepts many files and returns a ZIP is usually enough. For regular or automated jobs, a command-line tool such as ExifTool is better because you can script it.
