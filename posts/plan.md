@@ -10,7 +10,7 @@
 - [x] metadata-remover-for-word-documents – Metadata remover for Word, Excel and PowerPoint
 - [x] metadata-remover-for-videos – Metadata remover for videos (MP4, MOV)
 - [x] metadata-remover-app-vs-online – Metadata remover app vs online metadata cleaner
-- [ ] metadata-cleaner-for-business – Metadata cleaner for businesses and teams
+- [x] metadata-cleaner-for-business – Metadata cleaner for businesses and teams
 - [ ] bulk-metadata-cleaner – Bulk metadata cleaner: clean hundreds of files at once
 
 ## More topics

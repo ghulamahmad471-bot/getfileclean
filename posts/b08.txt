@@ -320,7 +320,7 @@ One or two sentences: "To prevent personal and confidential information hidden i
 
 ## 5. Tools
 
-Name the approved tools. For example: Word's Document Inspector for comments and tracked changes, and GetFileClean for removing metadata from all file types without uploading them.
+Name the approved tools. For example: Word's Document Inspector for comments and tracked changes, and GetFileClean for removing metadata from all file types without uploading them. Our guide to [choosing a metadata cleaner for business](metadata-cleaner-for-business.html) explains what to look for.
 
 ## 6. Responsibility
 
