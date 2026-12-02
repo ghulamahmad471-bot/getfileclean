@@ -11,12 +11,12 @@
 - [x] metadata-remover-for-videos – Metadata remover for videos (MP4, MOV)
 - [x] metadata-remover-app-vs-online – Metadata remover app vs online metadata cleaner
 - [x] metadata-cleaner-for-business – Metadata cleaner for businesses and teams
-- [ ] bulk-metadata-cleaner – Bulk metadata cleaner: clean hundreds of files at once
+- [x] bulk-metadata-cleaner – Bulk metadata cleaner: clean hundreds of files at once (skipped 2026-12-02: already covered by bulk-remove-metadata)
 
 ## More topics
-- [ ] remove-metadata-from-video-on-iphone – How to remove metadata from a video on iPhone
-- [ ] remove-location-from-photos-before-posting – Remove location from photos before posting online
-- [ ] what-is-xmp-metadata – What is XMP metadata?
+- [x] remove-metadata-from-video-on-iphone – How to remove metadata from a video on iPhone (skipped 2026-12-02: already covered by iphone-video-location and remove-metadata-mov)
+- [x] remove-location-from-photos-before-posting – Remove location from photos before posting online (skipped 2026-12-02: already covered by hidden-gps-location-in-photos, travel-photos-location-privacy and metadata-remover-for-photos)
+- [x] what-is-xmp-metadata – What is XMP metadata?
 - [ ] what-is-iptc-metadata – What is IPTC metadata?
 - [ ] remove-metadata-from-jpg-online – Remove metadata from JPG online (free, no upload)
 - [ ] see-exif-data-online – How to view EXIF data online without uploading
