@@ -1,41 +1,99 @@
 === remove-metadata-from-pdf
-title: How to Remove Metadata from PDF Files (Free, No Upload)
+title: How to Remove Metadata from a PDF on Windows, Mac or Phone (Free)
 cat: PDF
 kw: remove metadata from pdf, pdf metadata remover, remove pdf metadata online, delete pdf author, clean pdf metadata
-desc: How to remove metadata from PDF files: author, title, creator, producer, dates and XMP. Free browser-based PDF metadata remover with no upload and no limits.
+desc: How to remove metadata from a PDF on Windows, Mac, iPhone or Android: free no-upload methods, Acrobat Pro, the command line, and how to check that it worked.
 ---
-PDFs are the standard format for sharing finished documents, and almost every PDF contains metadata. Here's how to **remove metadata from PDF** files safely.
+To **remove metadata from a PDF**, you need a tool that deletes both copies of the document's properties (the classic Author, Title, Creator and Producer fields and the separate XMP block) and then saves a fresh copy of the file. Windows has no built-in way to do this, and the free Adobe Acrobat Reader only lets you view the properties. The quickest free options are a browser-based cleaner that keeps the file on your device, or Acrobat Pro if you already pay for it. This guide covers each device, then shows how to check the result.
 
-## What metadata is in a PDF?
+## What a PDF's metadata can reveal
 
-- **Document information:** Title, Author, Subject, Keywords, Creator (the app that made the original document), Producer (the software that made the PDF), Creation Date and Modification Date.
-- **XMP metadata:** a second, more detailed copy of these fields, sometimes with extra history.
-- **Private app data:** some design programs store their own data inside PDFs.
+Most PDFs carry more than people expect:
 
-Read more in [PDF metadata explained](pdf-metadata-explained.html). For a full checklist and ways to verify the result, see [what a metadata cleaner for PDF must remove](metadata-cleaner-for-pdf.html).
+- **Author:** often your full name, copied from your Windows, Mac or Office account.
+- **Title and Subject:** sometimes an old working title, or the name of the client or document you reused.
+- **Creator and Producer:** the app that made the original (for example Word 365) and the software that turned it into a PDF.
+- **Creation and modification dates:** down to the second, with a time zone.
+- **XMP metadata:** a second copy of these fields, sometimes with document IDs and editing history.
 
-## Method 1: GetFileClean (free, in your browser)
+There are other kinds of hidden content too, such as comments, form data and attachments. These aren't strictly metadata, so a metadata remover leaves them alone. For the full technical picture, see [what a metadata cleaner for PDF must remove](metadata-cleaner-for-pdf.html).
 
-1. Open GetFileClean.
-2. Drop in one or many PDF files.
-3. Review what was found: author, title, creator app, producer and dates.
-4. Download the clean PDFs.
+## Method 1: a free browser-based cleaner (any device)
 
-GetFileClean removes the document information, XMP metadata and private app data, and saves the PDF as a single clean version. Your pages, text and images stay the same, and nothing is uploaded.
+This works the same way on Windows, Mac, Chromebook, iPhone and Android.
 
-## Method 2: Adobe Acrobat Pro
+1. Open GetFileClean, a free [metadata remover](../index.html) that works in your browser.
+2. Drop in one PDF or many PDFs at once.
+3. Check the report. It lists what was found in each file, such as the author, title, creator app, producer and dates.
+4. Download the cleaned PDFs, one by one or as a ZIP.
 
-Acrobat Pro has tools to remove hidden information and sanitise documents. See [Acrobat's Remove Hidden Information](acrobat-remove-hidden-information.html). It requires a paid licence.
+The cleaning happens in your browser, so the PDF is never uploaded. It removes the document properties, the XMP metadata and private app data, and saves a newly written copy. Your pages, fonts and images stay exactly the same.
 
-## Important exceptions
+Limits to know: it can't open password-protected PDFs, and it doesn't remove comments, form entries, attachments or EXIF data inside photos placed on the pages.
 
-- **Signed PDFs:** any change invalidates a digital signature. See [signed PDFs and metadata](signed-pdf-metadata.html).
-- **Password-protected PDFs:** remove the password with the owner's permission before cleaning.
-- **Redaction:** metadata removal isn't redaction. Black boxes drawn over text don't remove the text. See [redaction vs metadata removal](pdf-redaction-vs-metadata-removal.html).
+## Method 2: Adobe Acrobat Pro (paid)
 
-## Clean the source document too
+Acrobat Pro's **Sanitize document** option removes metadata along with other hidden items, such as comments, hidden layers and attachments. In the current version, Adobe describes the path as **All tools > Redact a PDF > Sanitize document**. Older versions call it "Remove Hidden Information". If the menus look different, search Acrobat's tools for "Sanitize". Save the result as a new file.
 
-If your PDF came from a Word file, clean the Word file's metadata before exporting, then clean the PDF as a final check.
+The free Acrobat Reader can show the properties under **File > Properties**, but it can't remove them.
+
+Acrobat Pro is the better choice when you also need to redact visible text, because it handles both in one pass. Our [Acrobat Remove Hidden Information guide](acrobat-remove-hidden-information.html) explains each option.
+
+## On Windows
+
+Windows has an option called **Remove Properties and Personal Information**, under right-click > **Properties** > **Details**, but it doesn't work on PDFs. Independent testing by Digital Confidence lists PDF among the file types the feature doesn't support at all. So on Windows, use Method 1, Method 2 or the command-line option below.
+
+If your PDF comes from Word, clean the Word file first (**File > Info > Check for Issues > Inspect Document**), then export it to PDF. That stops your name being copied into the PDF's Author field in the first place.
+
+## On a Mac
+
+Preview shows a PDF's metadata under **Tools > Show Inspector**, but it isn't a reliable way to remove it. Saving through the print dialog creates a new file with new metadata. Our step-by-step guide to [removing PDF metadata on a Mac](remove-pdf-metadata-mac.html) covers Preview, Terminal and the free options.
+
+## On iPhone and Android
+
+Neither phone system has a built-in PDF metadata remover. The Files app on iPhone and the file managers on Android can rename and share PDFs, but they don't edit document properties. Open a browser-based cleaner in Safari or Chrome, pick the PDF from Files or Downloads, and save the clean copy. Then share the cleaned copy, not the original.
+
+## Command line: ExifTool and qpdf (free)
+
+On any computer, ExifTool can clear PDF metadata:
+
+`exiftool -all:all= document.pdf`
+
+ExifTool's documentation explains that it edits PDFs by adding an update to the end of the file, and that the original metadata stays inside and can be recovered. To remove it permanently, rewrite the file afterwards with qpdf:
+
+`qpdf --linearize document.pdf clean.pdf`
+
+Then delete the intermediate files, including ExifTool's `_original` backup. More commands are in our [ExifTool guide](exiftool-remove-metadata.html).
+
+## How to check that the metadata is gone
+
+1. Open the cleaned PDF and look at its properties: **File > Properties** in Acrobat Reader, or **Tools > Show Inspector** in Preview on a Mac. Author, Title, Creator and Producer should be empty or missing.
+2. Check in a second viewer if the file matters. Some viewers read the XMP copy first, so a leftover can show up in one viewer and not the other.
+3. For a full listing, run `exiftool -a -G1 clean.pdf`. A clean file shows mainly technical details, such as the page count and PDF version.
+
+## When not to remove PDF metadata
+
+- **Signed PDFs:** any change breaks a digital signature. Clean the document before it's signed. See [signed PDFs and metadata](signed-pdf-metadata.html).
+- **Records you must preserve:** court filings, evidence and archived records sometimes need their original metadata. Keep the original and send a clean copy only where that's allowed.
+- **Sensitive text on the pages:** removing metadata isn't redaction. A black box drawn over text doesn't remove the text underneath. See [redaction vs metadata removal](pdf-redaction-vs-metadata-removal.html).
+
+## FAQ
+
+### Can I remove metadata from a PDF for free?
+
+Yes. A browser-based metadata remover such as GetFileClean is free and works on any device, and ExifTool with qpdf is free on the command line. Adobe's free Acrobat Reader can't remove metadata. You need Acrobat Pro for that.
+
+### Does removing metadata change how the PDF looks?
+
+No. Metadata sits outside the page content, so text, images, fonts and layout stay the same. If a method changes how the pages look, it is re-creating the PDF, not just removing metadata.
+
+### Why does my PDF still show my name after cleaning?
+
+Usually because only one copy of the properties was removed, or the tool saved its change on top of the old version. Use a metadata cleaner that removes both the classic fields and the XMP data and writes a fresh file, then check again.
+
+### Is it safe to use an online PDF metadata remover?
+
+Only if the file is processed in your browser and not uploaded to a server. Uploading a confidential PDF just to remove your name from it sends the very information you are trying to protect to someone else.
 
 === pdf-metadata-explained
 title: PDF Metadata Explained: Every Hidden Field and What It Reveals
@@ -292,38 +350,100 @@ GetFileClean removes the document-level XMP stream and any XMP or private app da
 - [EXIF vs XMP vs IPTC](exif-vs-xmp-vs-iptc.html)
 
 === remove-pdf-metadata-mac
-title: How to Remove PDF Metadata on a Mac
+title: How to Remove PDF Metadata on a Mac (Preview, Terminal and Free Tools)
 cat: PDF
 kw: remove pdf metadata mac, mac preview pdf metadata, pdf properties mac, delete pdf author mac, clean pdf macos
-desc: How to see and remove PDF metadata on a Mac. What Preview can and can't do, and how to remove PDF author, creator and dates for free in your browser.
+desc: How to view and remove PDF metadata on a Mac: what Preview's Inspector and Save as PDF can and can't do, Terminal commands, and a free no-upload option.
 ---
-macOS makes PDFs easy to create and view, but removing their metadata takes a little more work. Here's how to **remove PDF metadata on a Mac**.
+To **remove PDF metadata on a Mac**, use a free browser-based cleaner or ExifTool with qpdf in Terminal. macOS doesn't have a dedicated "remove metadata" command for PDFs. Preview can show a PDF's properties, and the **Save as PDF** option in the print dialog lets you type new Title, Author, Subject and Keywords values. But that creates a new file with fresh metadata of its own, and it can change the document. This guide covers how to see what's in your PDF, what Preview can and can't do, and the methods that actually clean the file.
 
-## View PDF metadata in Preview
+## Step 1: see what metadata your PDF contains
 
 1. Open the PDF in **Preview**.
-2. Choose **Tools > Show Inspector**.
-3. The info tab shows the title, author, subject, keywords, creator, producer and dates.
+2. Choose **Tools > Show Inspector**, or press Command-I.
+3. The information tab shows fields such as Title, Author, Subject, Keywords, Creator (the original app), Producer (the PDF software), and the creation and modification dates.
 
-## Can Preview remove PDF metadata?
+You can also see what Spotlight has read from the file. In Terminal, run:
 
-Preview shows metadata but offers very limited editing of it. Saving or exporting a PDF from Preview may also set itself as the producer. It isn't a reliable way to strip everything.
+`mdls document.pdf`
 
-## Print to PDF isn't a clean fix
+Look for `kMDItemAuthors`, `kMDItemCreator` and `kMDItemTitle`. This uses Spotlight's index, so it's a quick check, not a full forensic listing.
 
-Using **Print > Save as PDF** creates a new PDF, but the new file gets its own metadata, often including the title and the producer.
+## What Preview can and can't do
 
-## Use GetFileClean in Safari or Chrome
+**Preview can't remove metadata.** The Inspector shows the properties, but there's no option to delete them. Saving or exporting the PDF from Preview keeps most of them.
 
-1. Open GetFileClean in your browser.
-2. Drag your PDFs onto the drop zone.
-3. Download the clean copies.
+**Save as PDF can overwrite some fields, but it doesn't clean the file.** Choose **File > Print**, open the **PDF** menu at the bottom of the dialog and pick **Save as PDF**. The save window has boxes for Title, Author, Subject and Keywords, so you can blank them or type new values. But:
 
-It removes the document information and XMP metadata, and works with as many files as you need. Nothing is uploaded.
+- macOS writes the new file with its own Creator and Producer values and new dates.
+- The document is redrawn through the print system, so links, form fields and bookmarks may not survive. Check the result.
+- It doesn't remove comments or hidden content that the printing process carries over.
 
-## Command line option
+It's a reasonable last resort for a simple one-page document. It isn't a dependable way to clean an important file.
 
-Advanced users can use ExifTool to clear PDF metadata. See our [ExifTool guide](exiftool-remove-metadata.html).
+## Method 1: a free browser-based cleaner (no install)
+
+This is the simplest option for most Mac users, and it works in Safari, Chrome or Firefox.
+
+1. Open GetFileClean, a free [metadata remover](../index.html).
+2. Drag your PDFs from Finder onto the drop zone. You can add many at once.
+3. Check the report showing the author, title, creator, producer and dates found in each file.
+4. Download the cleaned copies.
+
+The PDF is processed on your Mac inside the browser tab and never uploaded. It removes the document properties, the XMP metadata block and private app data, and writes a fresh copy so earlier saved versions aren't carried along. The pages look exactly the same. It can't open password-protected PDFs, and it doesn't remove comments, form entries or attachments.
+
+## Method 2: ExifTool and qpdf in Terminal (free)
+
+If you use Homebrew, install both tools:
+
+`brew install exiftool qpdf`
+
+Then clear the metadata and rewrite the file:
+
+1. `exiftool -all:all= document.pdf`
+2. `qpdf --linearize document.pdf clean.pdf`
+
+The second step matters. ExifTool's documentation explains that its PDF edits are added as an update at the end of the file, so the old metadata can be recovered until the file is rewritten. qpdf writes a fresh copy without the old version. Send `clean.pdf`, and delete `document.pdf_original` (ExifTool's backup) if you don't need it. Our [ExifTool guide](exiftool-remove-metadata.html) covers more commands.
+
+## Method 3: Adobe Acrobat Pro for Mac (paid)
+
+If you already pay for Acrobat Pro, its **Sanitize document** tool removes metadata, comments, hidden layers and other hidden content in one step. Adobe currently places it under **All tools > Redact a PDF > Sanitize document**. The menu names have changed between versions.
+
+## The Mac-only extra: download history on the file
+
+macOS can attach its own information to files, outside the PDF itself. When you download a PDF, the Mac usually records where it came from in an extended attribute called `kMDItemWhereFroms`, which can hold the download web address. You can see these attributes with:
+
+`xattr -l document.pdf`
+
+These attributes aren't part of the PDF, so they normally aren't included when you email or upload the file. But they can travel with it in some cases. For example, ZIP files made with Finder's **Compress** command can store them in a hidden `__MACOSX` folder. To clear them from a file before archiving it, run:
+
+`xattr -c document.pdf`
+
+## Check the cleaned PDF
+
+1. Open the cleaned file in Preview and press Command-I. Author, Title, Creator and Producer should be empty or missing.
+2. For a complete list, run `exiftool -a -G1 clean.pdf` in Terminal. A clean PDF shows mainly technical details, such as the page count and PDF version.
+3. Scroll through the document to confirm that pages, links and forms still work.
+
+For a deeper checklist, including what most tools miss, see [what a metadata cleaner for PDF must remove](metadata-cleaner-for-pdf.html). If you also work on Windows or a phone, see [how to remove metadata from a PDF](remove-metadata-from-pdf.html).
+
+## FAQ
+
+### Can Preview remove PDF metadata on a Mac?
+
+No. Preview shows the metadata in its Inspector but has no option to remove it. Saving through **File > Print > Save as PDF** lets you change Title, Author, Subject and Keywords, but the new file gets new Creator, Producer and date values, and may lose links or form fields.
+
+### What is the best free way to remove PDF metadata on a Mac?
+
+For most people, a browser-based metadata cleaner that processes the file on your Mac is the quickest, with nothing to install. If you're comfortable in Terminal, ExifTool followed by qpdf is free and thorough.
+
+### Does macOS add my name to PDFs I create?
+
+It can. Apps on your Mac often fill in the Author field from your user account name, and the Creator and Producer fields name the app and macOS components used. Check with Command-I in Preview before sending.
+
+### Will removing metadata break my PDF?
+
+Not if the tool only removes metadata. Text, images and layout stay the same. The exceptions are digitally signed PDFs, where any change invalidates the signature, and print-to-PDF workarounds, which redraw the document.
 
 === legal-documents-pdf-metadata
 title: Filing Legal Documents? Check PDF Metadata First

@@ -267,40 +267,89 @@ GetFileClean converts HEIC to a clean JPG in browsers that can open HEIC, such a
 Converting to JPG involves compression, but GetFileClean uses high quality settings, so the difference is very hard to see. If you need perfect originals, keep the HEIC for yourself and share the clean JPG.
 
 === remove-metadata-png
-title: How to Remove Metadata from PNG Files
+title: How to Remove Metadata from PNG Files (Windows, Mac and AI Images)
 cat: Photo Privacy
-kw: remove metadata png, png metadata, png text chunks, png exif, strip png metadata
-desc: PNG files can hide text chunks, EXIF and timestamps. Learn what PNG metadata contains and how to remove metadata from PNG images without losing quality.
+kw: remove metadata png, png metadata, png text chunks, ai image prompt metadata, strip png metadata
+desc: What PNG metadata contains, from author fields to AI prompts and workflows, and how to remove metadata from PNG files on any device without losing quality.
 ---
-PNG files don't usually come straight from a camera, but they can still carry metadata. Here's how to **remove metadata from PNG** images.
+To **remove metadata from PNG** files, you need to delete the optional sections where PNGs store extra information: text fields, EXIF, XMP and a timestamp. The image itself stays the same. A browser-based cleaner can do this in seconds without uploading anything. Windows' built-in "Remove Properties" option barely touches PNG metadata, and re-saving in an editor doesn't reliably clean it either. This guide explains what PNG metadata contains, how to check it, and how to remove it on any device.
 
-## What metadata can a PNG contain?
+## What metadata can a PNG file contain?
 
-PNG stores extra information in sections called chunks:
+A PNG file is a series of blocks called **chunks**. Some hold the picture and its colours. Others are optional and can hold almost anything:
 
-- **tEXt, zTXt and iTXt:** text fields such as Author, Software, Comment, Copyright and Description.
-- **eXIf:** full EXIF data, including GPS, if the image came from a camera or phone.
-- **tIME:** the last modification time.
-- **XMP:** editing history from apps like Photoshop.
+- **tEXt, zTXt and iTXt (text chunks):** labelled text such as Author, Software, Comment, Copyright, Description or Creation Time. Any app can add its own labels.
+- **XMP:** stored in an iTXt chunk. Editors such as Photoshop use it for editing history, document IDs and copyright details.
+- **eXIf:** full EXIF data, which can include GPS location, if the image came from a phone or camera.
+- **tIME:** the date and time the image was last changed.
 
-Some image generators and editors also write their settings or prompts into PNG text chunks.
+Most PNGs are screenshots, graphics or exported designs, so they usually carry less than a camera photo. But they can still reveal the software you used, your name, or the date you made something. Screenshots are covered in [do screenshots have metadata?](screenshot-metadata.html)
+
+## AI images: prompts and workflows inside PNGs
+
+PNG metadata matters most for AI-generated images. Many Stable Diffusion tools save their generation settings in PNG text chunks so the image can be recreated later. ComfyUI's documentation says it stores two text chunks in every PNG it saves: `prompt`, which holds the prompt used, and `workflow`, which holds the full node graph. Other popular interfaces commonly save the prompt, seed, model name and settings in a single text field.
+
+If you share these files, anyone can drag the PNG into the same tool, or into a free metadata viewer, and read your exact prompt and workflow. For artists selling work or keeping their methods private, that's a real leak. Removing the text chunks removes all of it.
+
+Some AI services also attach **Content Credentials** (C2PA), which record that the image was AI-generated. In PNGs these are stored in their own chunk, separate from the text and EXIF data. Read more in [AI images, metadata and Content Credentials](ai-images-metadata-content-credentials.html).
+
+## How to check a PNG's metadata
+
+- **Windows:** right-click the file, then choose **Properties > Details**. Windows shows only a few PNG fields, so an almost empty list doesn't prove the file is clean.
+- **Mac:** open the PNG in Preview and choose **Tools > Show Inspector**. Extra tabs appear when the file has EXIF or other details.
+- **Any computer:** run `exiftool -a -G1 image.png`. It lists every chunk-based tag, including custom text fields such as `prompt` or `parameters`.
+- **In your browser:** drop the PNG into GetFileClean. The report lists the text tags, EXIF, XMP and timestamps it finds before you download the clean copy.
+
+## Method 1: remove PNG metadata in your browser (any device)
+
+1. Open GetFileClean, a free [metadata cleaner](../index.html).
+2. Drop in your PNG files. You can add hundreds at once, mixed with JPGs, PDFs and other files.
+3. Check the report for author names, software, AI prompts or GPS.
+4. Download the clean PNGs, one by one or as a ZIP.
+
+GetFileClean removes the text, XMP, EXIF and time chunks. It keeps the chunks that control how the image displays, such as transparency and colour information. Because it only removes chunks and doesn't redraw the picture, quality and pixels stay identical. Files are processed on your device and never uploaded. It doesn't remove a Content Credentials chunk, so check those separately if that matters to you.
+
+## Method 2: Windows
+
+Windows offers **Remove Properties and Personal Information** under right-click **Properties > Details**. For PNGs, independent testing by Digital Confidence found it covers only the date-taken property and leaves most other PNG metadata, EXIF, XMP and C2PA data in place. It won't remove AI prompts in text chunks. Use Method 1 or ExifTool instead. For JPG photos on Windows, see [how to remove EXIF data on Windows](remove-exif-data-windows.html).
+
+## Method 3: Mac
+
+macOS has no built-in tool that strips PNG metadata. Re-exporting from Preview or another editor isn't reliable either. Some apps copy text and XMP chunks into the new file, and many add their own Software tag. Use a browser-based cleaner, or ExifTool in Terminal.
+
+## Method 4: ExifTool (command line)
+
+ExifTool can delete the metadata it recognises in PNG files:
+
+`exiftool -all= image.png`
+
+It keeps a backup named `image.png_original`. Run `exiftool -a -G1 image.png` afterwards to confirm that custom text fields, such as AI workflow data, are gone. Different tools treat PNG chunks differently, so checking the result is worth the extra ten seconds.
+
+## Phones: iPhone and Android
+
+iPhone and many Android screenshots are PNGs. Neither system offers a way to strip PNG text chunks. Open a browser-based cleaner in Safari or Chrome, select the images from your photo library or files, and share the cleaned copies.
 
 ## Does removing PNG metadata reduce quality?
 
-No. PNG is lossless, and removing metadata chunks doesn't touch the image data. GetFileClean removes the text, EXIF, XMP and time chunks and keeps the chunks needed to display your image correctly, including transparency and colour information.
+No. PNG is lossless, and metadata chunks are separate from the image data. Removing them changes the file size slightly but not a single pixel. Quality drops only if a tool converts the image to another format, such as JPG, or redraws it at a different size.
 
-## How to strip PNG metadata
+## FAQ
 
-1. Open GetFileClean.
-2. Drop in your PNG files.
-3. Check the report for author names, software or GPS.
-4. Download the clean PNGs.
+### Do PNG files have EXIF data?
 
-Windows' built-in **Remove Properties** option often can't edit PNG files, which is why a dedicated tool helps.
+They can. PNG has had an official eXIf chunk since 2017, and phones, cameras and some editors write EXIF into PNGs, sometimes including GPS location. Most PNG screenshots and graphics have little or no EXIF, but you should check before sharing.
 
-## Are screenshots PNG files?
+### How do I remove the AI prompt from a PNG?
 
-Many screenshots are PNGs. They usually carry less metadata than camera photos, but can still include software and date information. Read [do screenshots have metadata](screenshot-metadata.html).
+Remove the PNG's text chunks. A metadata remover that deletes tEXt, zTXt and iTXt chunks removes stored prompts and workflows such as ComfyUI's `prompt` and `workflow` fields. Check the cleaned file in a metadata viewer to confirm.
+
+### Does converting a PNG to JPG remove metadata?
+
+Not reliably, and it lowers quality because JPG compression is lossy. Some converters copy metadata across. It's better to remove the metadata and keep the PNG.
+
+### Do websites strip PNG metadata when I upload?
+
+Many large social platforms remove most metadata from uploaded images, but behaviour varies and changes over time. File-sharing services, cloud links, email and chat apps that send files as documents usually keep the original file, metadata included. Clean the PNG before sharing.
 
 === remove-metadata-webp
 title: How to Remove Metadata from WebP Images
