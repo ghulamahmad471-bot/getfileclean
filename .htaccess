@@ -9,6 +9,12 @@ RedirectMatch 404 ^/(posts|\.git|\.github)(/|$)
 
 # Pretty URLs: /blog/my-post instead of /blog/my-post.html
 RewriteEngine On
+# One host only: www.getfileclean.com -> getfileclean.com (301)
+RewriteCond %{HTTP_HOST} ^www\.getfileclean\.com$ [NC]
+RewriteRule ^ https://getfileclean.com%{REQUEST_URI} [R=301,L]
+# Drop a trailing slash on pages that are not folders: /blog/post/ -> /blog/post (301)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
 # Old links to index.html -> folder (301)
 RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
