@@ -1,0 +1,125 @@
+=== what-is-iptc-metadata
+title: What Is IPTC Metadata? Fields, Privacy Risks and How to Remove It
+cat: Metadata Basics
+kw: what is iptc metadata, iptc fields, iptc core and extension, iim metadata, remove iptc data
+desc: What is IPTC metadata? Learn what IPTC fields store in photos, how IIM and XMP versions differ, which details can identify you and how to view or remove them.
+---
+**IPTC metadata** is a set of descriptive fields that people and software add to a photo: who took it, what it shows, where it was taken, who owns the rights and how it may be used. So what is IPTC metadata in short? It's the "caption and credits" layer of an image, defined by the International Press Telecommunications Council (IPTC), a consortium of news organisations. Unlike camera data, it's mostly typed in by a person or filled in by a template, which is exactly why it so often contains names, email addresses and phone numbers.
+
+## Where IPTC metadata comes from
+
+In the early 1990s, news agencies needed a common way to send a caption, a byline and a copyright line along with each photo. The IPTC created the **Information Interchange Model (IIM)** for this. Adobe Photoshop adopted IIM, and it became the standard way to describe photos across the press and stock photography industries.
+
+When Adobe introduced XMP in the early 2000s, the IPTC moved its fields to XMP as well. Today the **IPTC Photo Metadata Standard** has two schemas:
+
+- **IPTC Core:** the original, widely supported fields such as creator, headline, description, keywords, copyright notice, city and country.
+- **IPTC Extension:** newer, more detailed fields such as people and locations shown in the image, model and property releases, image regions and licensing information.
+
+The standard is still updated. According to the IPTC, version 2025.1 added properties for AI-generated images, such as the prompt and the AI system used. An earlier update added alt text and extended description fields for accessibility.
+
+EXIF is written by the camera; IPTC describes the image and its rights; XMP is the container that modern IPTC fields are stored in. For a side-by-side comparison, read [EXIF vs XMP vs IPTC](exif-vs-xmp-vs-iptc.html), or see [what is XMP metadata](what-is-xmp-metadata.html) for the container itself.
+
+## Common IPTC fields
+
+You won't find every field in every photo. These are the ones that appear most often:
+
+- **Creator** (the photographer's name) and **Creator's Job Title**
+- **Creator's Contact Info:** address, city, region, postal code, country, phone, email and website
+- **Headline**, **Description** (caption) and **Description Writer**
+- **Keywords**
+- **Date Created**
+- **City**, **Sublocation**, **Province/State** and **Country**
+- **Copyright Notice**, **Credit Line**, **Source** and **Rights Usage Terms**
+- **Web Statement of Rights** and **Licensor URL**
+- **Instructions** and **Job Id** (internal notes such as an embargo or a client job number)
+- **Person Shown in the Image**, **Location Shown** and **Location Created** (IPTC Extension)
+- **Model Release Status** and **Property Release Status**
+- **Digital Source Type**, which can mark an image as AI-generated or edited with AI
+
+## Where IPTC data lives inside a file
+
+IPTC fields can be stored in two different ways, and a single JPG can contain both:
+
+1. **Legacy IIM block.** In a JPG this sits in an APP13 segment, inside a Photoshop "image resource" block. Older software and many news systems still read and write it.
+2. **XMP packet.** IPTC Core and Extension fields are written into the file's XMP, using the `Iptc4xmpCore` and `Iptc4xmpExt` namespaces.
+
+Photoshop and Lightroom generally keep both copies in sync, but if you delete the creator name in a tool that only edits one copy, the other may still contain it. PNG and WebP files exported from some programs also carry IPTC values inside XMP or text chunks.
+
+## Why IPTC metadata can be a privacy problem
+
+IPTC exists to make photos identifiable and traceable, which is great for professionals and risky for everyone else.
+
+### Contact details travel with every image
+
+Many photographers set up a metadata template once, with their full name, studio address, phone and email, and then apply it to every import. Every exported JPG then carries that contact card, including photos posted to forums, marketplaces or personal accounts where you never meant to share your address.
+
+### Place names even without GPS
+
+Turning off location on your camera removes GPS coordinates from EXIF, but IPTC can still say **City: Leeds, Sublocation: Hyde Park, Country: United Kingdom**. Some apps fill these location fields automatically from GPS when you import, so the place survives even after GPS is stripped. Location structures in IPTC Extension can also include GPS coordinates of their own.
+
+### Names of people in the photo
+
+The **Person Shown** field and face-tagging features in photo managers can write names into the file. A photo of a child or a friend can then carry that person's full name to anyone who downloads it. If this is a concern for you, read our guide to [kids photos and privacy](kids-photos-privacy.html).
+
+### Internal notes and client names
+
+**Instructions**, **Job Id** and **Keywords** often hold a client name, a project code or an embargo note: invisible in an image viewer, readable in any metadata tool.
+
+## How to view IPTC metadata
+
+Before deciding what to remove, look at what's actually there.
+
+- **Adobe Photoshop:** choose **File > File Info** and open the **IPTC** and **IPTC Extension** sections. Section names can vary slightly between versions.
+- **Adobe Lightroom Classic:** in the Library module, open the **Metadata** panel and switch the view menu to **IPTC** or **IPTC Extension**.
+- **ExifTool:** `exiftool -G1 -iptc:all -xmp-iptcCore:all -xmp-iptcExt:all photo.jpg` lists the legacy IIM fields and both XMP schemas, with the group name next to each value. See our [ExifTool guide](exiftool-remove-metadata.html) for installation steps.
+- **Windows and macOS:** File Explorer's **Properties > Details** and the Mac's **Preview > Tools > Show Inspector** show a few values, such as title, tags, authors or keywords, but not every IPTC field. Don't use them to confirm a file is clean.
+
+For more options across file types, see [how to check file metadata](how-to-check-file-metadata.html).
+
+## How to remove IPTC metadata
+
+### Option 1: remove everything with a metadata remover
+
+If you're sharing a photo and don't need any of its hidden data, the quickest route is a [metadata remover](../index.html) that deletes IPTC together with EXIF, XMP and comments. GetFileClean does this in your browser without uploading the file. For JPGs it removes the APP13 block that holds legacy IPTC and the XMP packet that holds IPTC Core and Extension, and it does so at byte level, so the image isn't re-compressed. It also removes XMP and text metadata from PNG, WebP and GIF files. It doesn't edit individual fields, so if you want to keep your copyright line, use one of the options below instead.
+
+### Option 2: remove only IPTC with ExifTool
+
+To delete the legacy IIM block and both XMP IPTC schemas, but keep EXIF:
+
+```
+exiftool -iptc:all= -xmp-iptcCore:all= -xmp-iptcExt:all= photo.jpg
+```
+
+ExifTool keeps the original as `photo.jpg_original` unless you add `-overwrite_original`. To remove a single field, such as the creator's contact details, target just that field: `exiftool -xmp-iptcCore:CreatorContactInfo= photo.jpg`. Run the viewing command again afterwards to make sure nothing is left in either location.
+
+### Option 3: control it when exporting
+
+Lightroom Classic's **Export** dialog has a **Metadata** section with an **Include** menu. Recent versions offer choices such as **Copyright Only**, **Copyright & Contact Info Only**, **All Except Camera & Camera Raw Info** and **All Metadata**, plus checkboxes to **Remove Person Info** and **Remove Location Info**. "Copyright Only" is a good middle ground for public work: it keeps credit but drops contact details and captions. Also review your **metadata presets** (in the Metadata panel's **Preset** menu) so you're not stamping your home address on every import.
+
+In Photoshop, **File > Export > Export As** has a **Metadata** option where you can choose **None** or **Copyright and Contact Info**. Option names differ between versions, so check an exported copy before relying on it.
+
+## Should you keep or remove IPTC?
+
+It depends on why you're sharing the image.
+
+**Keep the rights fields** when you're a photographer licensing work, submitting to a stock agency or publishing on your own site. Google Images can read the IPTC **Creator**, **Credit Line** and **Copyright Notice** fields to show image credits, and **Web Statement of Rights** and **Licensor URL** to show licensing information. Our guide for [photographers protecting copyright](photographers-copyright-metadata.html) covers which fields matter.
+
+**Remove everything** when you're posting a personal photo, selling an item online, sending pictures to strangers or sharing anything taken at home. A practical habit: keep the original with full IPTC in your archive and share a cleaned copy.
+
+## FAQ
+
+### Is IPTC metadata the same as EXIF?
+
+No. EXIF is technical data recorded by the camera, such as device model, settings and GPS. IPTC is descriptive and rights information, such as captions, keywords, creator name and copyright, usually added by people or software. Removing EXIF alone can leave IPTC behind.
+
+### Does my phone add IPTC metadata?
+
+Phone cameras mainly write EXIF and some XMP. IPTC usually appears once a photo passes through editing or cataloguing software, a stock workflow or an app that adds captions, keywords or location names. It's still worth checking any image you've edited before you share it.
+
+### Does a metadata cleaner remove IPTC copyright information?
+
+A full metadata cleaner removes IPTC copyright and creator fields along with everything else. If you need credit to stay with the image, export with a "copyright only" setting or remove just the fields you don't want with ExifTool.
+
+### Can IPTC metadata reveal my location without GPS?
+
+Yes. The City, Sublocation, Province/State and Country fields, and the Location Shown and Location Created structures, can name a place even when the GPS coordinates have been removed. Check these fields, or remove all metadata, before posting photos taken at or near home.

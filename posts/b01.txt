@@ -120,7 +120,7 @@ Many basic tools only remove EXIF. A photo could have its GPS fields stripped bu
 
 ## Remove all three at once
 
-GetFileClean removes EXIF, XMP and IPTC metadata together, along with comments and app-specific data blocks. It keeps the colour profile so your image looks identical. Learn more in [what is EXIF data](what-is-exif-data.html) or see our [metadata glossary](metadata-glossary.html). For a closer look at the most flexible of the three, read [what is XMP metadata](what-is-xmp-metadata.html).
+GetFileClean removes EXIF, XMP and IPTC metadata together, along with comments and app-specific data blocks. It keeps the colour profile so your image looks identical. Learn more in [what is EXIF data](what-is-exif-data.html) or see our [metadata glossary](metadata-glossary.html). For a closer look at the most flexible of the three, read [what is XMP metadata](what-is-xmp-metadata.html). For the caption, credit and location fields, see [what is IPTC metadata](what-is-iptc-metadata.html).
 
 === why-remove-metadata
 title: 7 Reasons to Remove Metadata Before Sharing Any File
