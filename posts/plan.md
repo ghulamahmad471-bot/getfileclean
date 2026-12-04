@@ -18,7 +18,7 @@
 - [x] remove-location-from-photos-before-posting – Remove location from photos before posting online (skipped 2026-12-02: already covered by hidden-gps-location-in-photos, travel-photos-location-privacy and metadata-remover-for-photos)
 - [x] what-is-xmp-metadata – What is XMP metadata?
 - [x] what-is-iptc-metadata – What is IPTC metadata?
-- [ ] remove-metadata-from-jpg-online – Remove metadata from JPG online (free, no upload)
+- [x] remove-metadata-from-jpg-online – Remove metadata from JPG online (free, no upload)
 - [ ] see-exif-data-online – How to view EXIF data online without uploading
 - [ ] remove-metadata-pdf-windows – How to remove metadata from PDF on Windows
 - [ ] remove-author-from-pdf – How to remove the author from a PDF

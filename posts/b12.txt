@@ -123,3 +123,101 @@ A full metadata cleaner removes IPTC copyright and creator fields along with eve
 ### Can IPTC metadata reveal my location without GPS?
 
 Yes. The City, Sublocation, Province/State and Country fields, and the Location Shown and Location Created structures, can name a place even when the GPS coordinates have been removed. Check these fields, or remove all metadata, before posting photos taken at or near home.
+
+=== remove-metadata-from-jpg-online
+title: How to Remove Metadata from JPG Online (Free, No Upload)
+cat: Photo Privacy
+kw: remove metadata from jpg online, remove metadata from jpg, jpg metadata remover, strip exif from jpeg, jpeg metadata
+desc: Remove metadata from JPG online for free without uploading: what a JPEG hides, how to strip it losslessly in your browser, and how to check the result.
+---
+To **remove metadata from JPG online** without handing your photo to a stranger's server, use a cleaner that runs inside your browser: open the page, drop in your JPG or JPEG files, and download the clean copies. The tool deletes the hidden sections of the file (EXIF, GPS, XMP, IPTC, comments and extra embedded images) and leaves the compressed picture itself untouched, so there's no loss of quality. This guide explains what a JPG actually hides, why "online" doesn't have to mean "uploaded", and how to confirm the job worked.
+
+## What metadata is inside a JPG?
+
+A JPG file is a chain of blocks called **segments**. Most of the file is the compressed image, but the start of the file has room for optional segments that any camera or app can fill:
+
+- **EXIF (APP1):** written by the phone or camera. It can hold GPS coordinates, date and time, make and model, lens, camera settings, sometimes a serial number, and a small preview thumbnail.
+- **XMP (also APP1):** added by editors such as Lightroom and Photoshop. It can carry edit history, document IDs, ratings and keywords. Phones use it too, for example to describe a motion photo.
+- **IPTC (APP13):** captions, creator name, copyright, and place names such as city and country. See [what IPTC metadata is](what-is-iptc-metadata.html).
+- **Comment (COM):** a free-text note that some software writes automatically.
+- **Other app segments:** vendor-specific data from camera makers and apps.
+- **Multi-picture data and extra images:** some phones store additional images inside the same JPG, listed in a "multi-picture" (MPF) segment and placed after the main image.
+
+That last group surprises people. Google's motion photo format, used on many Android phones, appends a short video to the end of the JPG; the specification requires the video to sit after the image data. Ultra HDR photos store an extra "gain map" image the same way. The embedded clip can include sound and a few seconds of what happened before and after the shot, which is often more revealing than any EXIF field.
+
+The EXIF thumbnail is another leak: in some files it still shows the uncropped original. We cover that in [hidden thumbnails in JPEG files](hidden-thumbnails-in-jpeg.html).
+
+## Why "online" doesn't have to mean "uploaded"
+
+Many websites that offer to remove metadata from JPG files online work by uploading your photo to their server, cleaning it there and sending a copy back. That means the original, GPS and all, has already left your device before it's cleaned. You're relying on the site's promise to delete it.
+
+A browser-based cleaner does the same work with JavaScript on your own computer or phone. The page loads once; after that, your files are read and rewritten locally. You can check this yourself: load the page, turn off Wi-Fi or mobile data, and clean a photo. If it still works, nothing is being sent anywhere. Our guide to [browser-based metadata removal](browser-based-metadata-removal.html) explains the difference in more detail.
+
+## How to remove metadata from JPG online (step by step)
+
+1. Open GetFileClean, a free [metadata remover](../index.html) that runs in your browser.
+2. Drag your JPG or JPEG files onto the page, or tap to pick them from your photo library. You can add many at once, and mix them with PNGs, PDFs and other files.
+3. Read the report. It lists what it found in each file, such as EXIF, GPS, XMP, IPTC, comments, multi-picture data or hidden extra images.
+4. Download each clean JPG, or all of them in one ZIP.
+5. Share the downloaded copy, not the original in your gallery.
+
+It works the same on Windows, Mac, Chromebook, iPhone and Android, because the only requirement is a modern browser.
+
+## What gets kept, and why quality doesn't change
+
+A careful JPG cleaner removes segments instead of re-saving the picture. The compressed image data is copied byte for byte, so the cleaned photo is pixel-identical to the original. GetFileClean keeps only what the image needs to display correctly: the basic JPEG headers and the ICC colour profile, which tells screens how to show colours accurately. The colour profile describes colours, not you; see [what an ICC colour profile is](icc-color-profile.html).
+
+There's one exception worth knowing. Phone photos are often stored sideways with an EXIF **orientation** tag telling viewers to rotate them. Deleting that tag alone would make the photo appear sideways. When a JPG relies on that tag, GetFileClean redraws the image upright first, which means re-encoding it at high quality (the report says "Turned upright"). The difference is very hard to see, but it isn't byte-identical. The [EXIF orientation tag](exif-orientation-tag.html) guide explains why this happens.
+
+Two other side effects follow from removing the extra images:
+
+- A **motion photo** becomes an ordinary still photo, because the appended video is removed.
+- An **Ultra HDR** photo may show as a standard photo on HDR screens, because the gain map is removed with the rest.
+
+For privacy, both are usually what you want. If you need to keep the motion clip or HDR effect, share the original only with people you trust.
+
+## Other ways to strip metadata from JPEG files
+
+### Windows: Remove Properties
+
+Right-click the JPG, choose **Properties > Details**, then **Remove Properties and Personal Information**, and pick "Create a copy with all possible properties removed". It's convenient, but security researcher Didier Stevens found that for JPEGs it deletes the EXIF property labels while leaving some of the text values, such as camera make and editing software, inside the file, readable with a hex editor. It also doesn't target appended videos or extra images. Full steps are in [how to remove EXIF data on Windows](remove-exif-data-windows.html).
+
+### Mac: Preview
+
+In Preview, **Tools > Show Inspector** lets you remove location info when a photo has a GPS tab. That removes location only; dates, device details and other fields stay.
+
+### ExifTool (command line)
+
+`exiftool -all= photo.jpg` removes the metadata ExifTool knows how to write, and keeps a backup named `photo.jpg_original`. Appended videos and extra images are handled differently depending on the file type and ExifTool version, so check the result with `exiftool -a -G1 photo.jpg`. Delete the backup afterwards if the point was to get rid of the data. See our [ExifTool guide](exiftool-remove-metadata.html).
+
+### Re-saving or screenshotting
+
+Re-exporting a JPG from an editor, or taking a screenshot of it, can drop metadata, but it isn't a reliable method. Some editors copy metadata across and add their own Software tag, and each JPG re-save recompresses the image, losing a little quality every time.
+
+## How to check that the JPG is clean
+
+- **Windows:** Properties > Details should show no GPS section, camera model or date taken.
+- **Mac:** open the cleaned file in Preview, choose Tools > Show Inspector, and confirm there's no GPS or EXIF tab.
+- **iPhone:** save the cleaned file to Photos and swipe up; there should be no map or camera details.
+- **ExifTool:** `exiftool -a -G1 photo.jpg` should list only basic file and image information.
+- **Browser:** drop the cleaned file back into the cleaner; the report should find nothing to remove.
+
+More options are in [how to check file metadata](how-to-check-file-metadata.html).
+
+## FAQ
+
+### Is JPG metadata different from JPEG metadata?
+
+No. JPG and JPEG are two extensions for the same format, from the days when Windows file extensions were limited to three letters. The metadata, the risks and the cleaning steps are identical.
+
+### Does removing metadata from a JPG reduce quality?
+
+Not when the tool removes segments without re-saving the image. A lossless metadata cleaner copies the compressed image data unchanged. Quality can drop slightly only when a tool re-encodes the JPG, for example to fix rotation or convert the format. Read more in [does removing metadata reduce quality](does-removing-metadata-reduce-quality.html).
+
+### Is it safe to remove metadata from JPG online?
+
+It is when the cleaning happens in your browser rather than on a server. Before using any online metadata remover, check whether it uploads files: the offline test above takes ten seconds.
+
+### Can I remove only the GPS location and keep the rest?
+
+Yes. Phone share options can hide location only, and ExifTool can delete just the GPS fields with `exiftool -gps:all= photo.jpg`. A full metadata remover takes everything out, which is the safer default when you don't need the date or camera details.
