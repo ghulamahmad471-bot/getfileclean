@@ -334,7 +334,7 @@ Checking each file by hand is slow, especially across different formats. GetFile
 
 ## Tip
 
-Built-in viewers don't always show everything. XMP and some app data are often hidden from basic property panels, so a file can look clean when it isn't.
+Built-in viewers don't always show everything. XMP and some app data are often hidden from basic property panels, so a file can look clean when it isn't. If you prefer a web tool, here's how to [see EXIF data online without uploading](see-exif-data-online.html).
 
 === metadata-myths
 title: 8 Common Myths About Metadata (and the Truth)

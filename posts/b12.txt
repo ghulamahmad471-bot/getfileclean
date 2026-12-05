@@ -221,3 +221,112 @@ It is when the cleaning happens in your browser rather than on a server. Before 
 ### Can I remove only the GPS location and keep the rest?
 
 Yes. Phone share options can hide location only, and ExifTool can delete just the GPS fields with `exiftool -gps:all= photo.jpg`. A full metadata remover takes everything out, which is the safer default when you don't need the date or camera details.
+
+=== see-exif-data-online
+title: How to See EXIF Data Online Without Uploading Your Photo
+cat: Metadata Basics
+kw: see exif data online, exif viewer online, view exif without uploading, check photo metadata online, browser exif viewer
+desc: How to see EXIF data online without uploading your photo: find a browser-based EXIF viewer, test that it stays local, and read the fields that matter.
+---
+You can **see EXIF data online** without sending your photo anywhere, as long as the viewer reads the file inside your browser instead of uploading it to a server. Many online EXIF viewers do upload, and the page rarely makes this obvious. This guide shows how to tell the two kinds apart in under a minute, what to look for in the results, and when a viewer built into your phone or computer is the simpler choice.
+
+## Why uploading a photo just to view its EXIF is a bad trade
+
+People usually check EXIF for a privacy reason: they want to know whether a picture contains GPS coordinates, the phone model, or the date and time it was taken. Uploading that same photo to an unknown website defeats the purpose. Once a file reaches someone else's server, you can't confirm whether it is deleted, logged, cached or kept for "improving the service".
+
+A browser-based viewer avoids this. Modern browsers can read a file you pick or drag in with JavaScript, parse its EXIF, XMP and IPTC blocks and show the results, all on your own device. The file never leaves your computer or phone.
+
+For a refresher on what these blocks hold, see [what is EXIF data](what-is-exif-data.html).
+
+## Two kinds of online EXIF viewer
+
+**Server-side viewers** send your file to a remote computer, run a tool such as ExifTool on it, and send back a report. These often show a very long list of tags, because ExifTool understands a huge number of formats and maker notes. The cost is that your photo is uploaded. One of the best-known viewers of this kind, Jeffrey's Image Metadata Viewer, has been offline for some time; its author said in late 2024 that it was too expensive to keep running.
+
+**Browser-based viewers** load a JavaScript library (such as exifr or ExifReader) and parse the file locally. They tend to show the common fields well (camera, lens, settings, dates, GPS) and may skip some rarer maker-specific tags. For a privacy check, that is usually all you need.
+
+Marketing text is not proof either way. A site can say "no upload" and still send files, or say "upload" when it really means "choose a file". So test it.
+
+## How to check whether an EXIF viewer uploads your photo
+
+You don't need any special tools. Pick one of these methods.
+
+### Method 1: the offline test (easiest)
+
+1. Open the EXIF viewer page and let it finish loading.
+2. Turn off Wi-Fi and mobile data, or unplug the network cable.
+3. Drag your photo onto the page or use its file picker.
+4. If the EXIF data appears, the viewer works locally. If you get an error, a spinner that never finishes or a "network" message, it needs a server.
+
+Some pages load extra code only when you add a file, so a failure doesn't always mean an upload. But a viewer that works fully offline cannot be uploading your photo.
+
+### Method 2: watch the Network tab (most reliable on a computer)
+
+1. In Chrome, Edge or Firefox, press **F12** (or **Cmd + Option + I** on a Mac) to open developer tools.
+2. Click the **Network** tab and clear the list.
+3. Drop your photo onto the viewer.
+4. Watch for new requests. A request whose size is close to your photo's file size, usually a POST to the site's own domain, means the file was uploaded. Only tiny requests (analytics pings, fonts) or none at all means the file stayed local.
+
+You can also switch the Network tab's throttling menu to **Offline** before adding the file, which combines both methods.
+
+### Method 3: read the privacy policy
+
+A trustworthy browser-based tool will say plainly that files are processed on your device. If the policy talks about how long uploaded files are kept, how they are deleted or which hosting provider stores them, the tool uploads. This is weaker evidence than the two tests above, so use it as a cross-check.
+
+## Step by step: view EXIF data online without uploading
+
+1. Find a browser-based EXIF viewer and run the offline test above with a harmless photo first, such as a picture of your desk.
+2. Once you trust it, load the page, then open or drag in the photo you want to check.
+3. Read the results, starting with the privacy-sensitive fields listed below.
+4. Close the tab when you are done. A local viewer keeps nothing once the page is gone, unless the page says it saves history in your browser.
+
+On a phone, the offline test works the same way: load the page, turn on aeroplane mode, then pick the photo from your gallery.
+
+## Which EXIF fields to look at first
+
+A full EXIF dump can run to hundreds of lines. For privacy, these are the ones that matter:
+
+- **GPS Latitude / GPS Longitude:** the exact spot the photo was taken, often accurate to a few metres. Some viewers show a map. Read [the hidden GPS location in photos](hidden-gps-location-in-photos.html) to understand how precise this can be.
+- **Date/Time Original:** when the shutter was pressed, sometimes with a time zone offset that hints at where you live.
+- **Make and Model:** the brand and model of your phone or camera.
+- **Body or Lens Serial Number:** present on many dedicated cameras, and it can link photos to one device. See [camera serial numbers in EXIF](camera-serial-number-exif.html).
+- **Software:** the app or editor that last saved the file.
+- **Artist, Copyright, Creator:** names typed into a camera or editing app, often stored in XMP or IPTC rather than EXIF.
+
+If a viewer shows "No EXIF data found", that doesn't always mean the file is clean. Some viewers read EXIF only and ignore XMP, IPTC or a hidden thumbnail. PNG, HEIC and WebP files store metadata in different places, and not every browser library supports them all.
+
+## Built-in alternatives that never upload
+
+If you only need a quick look, your device can already show the important fields:
+
+- **Windows:** right-click the photo, choose **Properties**, then the **Details** tab.
+- **Mac:** open the photo in Preview and choose **Tools > Show Inspector**, then the info tabs.
+- **iPhone:** open the photo in Photos and swipe up or tap the info button.
+- **Android:** in Google Photos, open the photo and swipe up. Menus vary by phone maker and app version.
+
+These views are summaries and often hide XMP and maker notes. For a complete local report, the free command-line tool ExifTool lists every tag with `exiftool -a -G1 -s photo.jpg`. Our [ExifTool guide](exiftool-remove-metadata.html) covers setup. For more device-specific steps, see [how to check file metadata](how-to-check-file-metadata.html).
+
+## Seeing the data is step one: removing it is step two
+
+Viewing EXIF tells you what is in the file, but it doesn't change anything. If the photo is about to go to a marketplace, a dating profile, a client or a public forum, you still need a clean copy.
+
+GetFileClean is a free [metadata remover](../index.html) that runs in the same local way. You drop in photos and it reads them in your browser, tells you which kinds of metadata it found (EXIF, XMP, IPTC, GPS location and so on, with coordinates when present), and gives you a cleaned copy without uploading anything. It isn't a full tag-by-tag viewer, so use a browser EXIF viewer or ExifTool when you need every field, and the metadata remover when you need the file clean. Run the same offline test on it if you want to confirm.
+
+After cleaning, open the new copy in your EXIF viewer again. You should see no GPS, no camera model and no dates from the original capture.
+
+## FAQ
+
+### Is it safe to use an online EXIF viewer?
+
+It is safe if the viewer processes files in your browser. Run the offline test or watch the Network tab before you trust it with a private photo. If a viewer uploads files, treat it like any other upload and only use it for pictures you would be happy to share.
+
+### Why does an online EXIF viewer show no data for my photo?
+
+The file may already have been stripped (most social apps remove EXIF on upload), it may be a screenshot, or the viewer may not support the format. HEIC, PNG and WebP store metadata differently from JPEG. Try a built-in viewer or ExifTool to confirm.
+
+### Can I see EXIF data online on my phone?
+
+Yes. Browser-based viewers work in mobile Safari and Chrome. Load the page, switch on aeroplane mode, then choose the photo from your gallery. If the results appear, nothing was uploaded.
+
+### Does a metadata cleaner also show EXIF data?
+
+Many do in part. A metadata cleaner like GetFileClean reports which kinds of metadata it found, including GPS coordinates, before giving you a clean copy, but it doesn't list every individual tag. Use a dedicated EXIF viewer when you need the full detail.
