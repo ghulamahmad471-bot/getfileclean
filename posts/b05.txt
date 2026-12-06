@@ -41,7 +41,7 @@ Acrobat Pro is the better choice when you also need to redact visible text, beca
 
 ## On Windows
 
-Windows has an option called **Remove Properties and Personal Information**, under right-click > **Properties** > **Details**, but it doesn't work on PDFs. Independent testing by Digital Confidence lists PDF among the file types the feature doesn't support at all. So on Windows, use Method 1, Method 2 or the command-line option below.
+Windows has an option called **Remove Properties and Personal Information**, under right-click > **Properties** > **Details**, but it doesn't work on PDFs. Independent testing by Digital Confidence lists PDF among the file types the feature doesn't support at all. So on Windows, use Method 1, Method 2 or the command-line option below. Our step-by-step guide to [removing metadata from a PDF on Windows](remove-metadata-pdf-windows.html) covers each one in detail.
 
 If your PDF comes from Word, clean the Word file first (**File > Info > Check for Issues > Inspect Document**), then export it to PDF. That stops your name being copied into the PDF's Author field in the first place.
 

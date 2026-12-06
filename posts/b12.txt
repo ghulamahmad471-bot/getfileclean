@@ -330,3 +330,104 @@ Yes. Browser-based viewers work in mobile Safari and Chrome. Load the page, swit
 ### Does a metadata cleaner also show EXIF data?
 
 Many do in part. A metadata cleaner like GetFileClean reports which kinds of metadata it found, including GPS coordinates, before giving you a clean copy, but it doesn't list every individual tag. Use a dedicated EXIF viewer when you need the full detail.
+
+=== remove-metadata-pdf-windows
+title: How to Remove Metadata from a PDF on Windows 10 and 11 (Free Methods)
+cat: PDF
+kw: remove metadata from pdf on windows, pdf properties windows 11, delete pdf author windows, exiftool pdf windows, word export pdf without author
+desc: How to remove metadata from a PDF on Windows 10 and 11: why File Explorer can't do it, free no-upload options, ExifTool with qpdf, Acrobat Pro and how to check.
+---
+To **remove metadata from a PDF on Windows**, you need a tool that deletes the document properties (Author, Title, Creator, Producer, dates) and the separate XMP copy of them, then writes a fresh file. Windows 10 and 11 can't do this on their own: File Explorer's "Remove Properties and Personal Information" link doesn't support PDFs, and Microsoft Edge only displays them. The free options that actually work are a browser-based cleaner that keeps the file on your PC, or ExifTool plus qpdf from the command line. If you pay for Adobe Acrobat Pro, its Sanitize tool works too. This guide walks through each one and shows how to confirm the result.
+
+## Step 1: see what metadata your PDF has
+
+Before cleaning anything, look at what's there. On Windows you have a few ways to do it.
+
+- **Adobe Acrobat Reader (free):** open the PDF and choose **File > Properties** (or press Ctrl+D). The Description tab shows Title, Author, Subject, Keywords, the creation and modification dates, the application that made the original (Creator) and the PDF software (Producer).
+- **File Explorer:** right-click the PDF, choose **Properties > Details**. Whether you see Title and Authors here depends on whether a PDF property handler is installed. Adobe's software usually adds one, but a blank Details tab doesn't prove the file is clean.
+- **ExifTool:** `exiftool -a -G1 document.pdf` lists every field, including the XMP block that most viewers don't show.
+
+If the PDF came from Word, expect your full name in Author. Our guide to [PDF Author, Creator and Producer](pdf-author-creator-producer.html) explains what each field gives away.
+
+## Why the built-in Windows options don't work
+
+**File Explorer:** Right-click > Properties > Details has a link at the bottom called **Remove Properties and Personal Information**. It works for some Office and image formats, but not for PDFs. On a PDF the fields either don't appear or can't be changed. Even where it does work, it only touches the properties Windows understands, not the XMP copy inside a PDF.
+
+**Microsoft Edge:** Edge is the default PDF reader on Windows 11 and is fine for reading, signing and highlighting. It doesn't have a document properties editor, and saving a PDF from Edge keeps the existing metadata.
+
+**Microsoft Print to PDF:** Printing a PDF to the built-in "Microsoft Print to PDF" printer creates a new file, so the old Author usually disappears. But the new file gets its own Creator and Producer values and fresh dates, and the document is redrawn through the print system. Links, bookmarks, form fields and accessibility tags are often lost, and the title may be taken from the print job name. It's a last resort for a simple one-page document, not a reliable way to clean an important file.
+
+## Method 1: a free browser-based cleaner (no install)
+
+This is the quickest free option on Windows, and it works in Edge, Chrome or Firefox.
+
+1. Open GetFileClean, a free [metadata remover](../index.html) that runs in your browser.
+2. Drag one or more PDFs from File Explorer onto the page.
+3. Read the report. It lists what was found in each file, such as the author, title, creator app, producer and dates.
+4. Download the cleaned PDFs one at a time or as a ZIP.
+
+The PDF is processed inside the browser tab on your own computer and is never uploaded. You can check this by loading the page, turning off Wi-Fi and cleaning a file: it still works. The cleaner removes the document properties, the XMP block and private app data, and writes a fresh copy so older saved versions aren't left inside the file. Pages, fonts and images are unchanged.
+
+Limits to know: it can't open password-protected PDFs, and it doesn't remove comments, form entries, attachments or EXIF data in photos placed on the pages.
+
+## Method 2: ExifTool and qpdf on the command line (free)
+
+If you're comfortable with Command Prompt or PowerShell, these two free, open-source tools give you full control and work well in batches.
+
+**Install ExifTool:**
+
+1. Download the Windows Executable zip (64-bit for most PCs) from exiftool.org.
+2. Extract the folder, open it, and rename `exiftool(-k).exe` to `exiftool.exe`. If file extensions are hidden, rename `exiftool(-k)` to `exiftool`.
+3. Keep `exiftool.exe` and the `exiftool_files` folder together, either in a folder that's on your PATH or somewhere you'll remember.
+
+**Install qpdf:** the qpdf project publishes Windows builds, including an installer, on its official download pages. Install it and make sure `qpdf` runs in a new terminal window.
+
+**Clean the PDF:**
+
+1. Open a terminal in the PDF's folder (in File Explorer, right-click an empty space and choose **Open in Terminal**).
+2. Run `exiftool -all:all= document.pdf`
+3. Run `qpdf --linearize document.pdf clean.pdf`
+
+The second step is the one people skip. ExifTool's documentation explains that its PDF edits are appended to the end of the file as an incremental update, so the original metadata can still be recovered. qpdf rewrites the file and drops the old version. Send `clean.pdf`, and delete `document.pdf_original` (ExifTool's backup) if you don't need it.
+
+To clean every PDF in a folder, run `exiftool -all:all= -ext pdf .` and then run qpdf on each file, or use a short PowerShell loop. Our [ExifTool guide](exiftool-remove-metadata.html) has more commands.
+
+## Method 3: Adobe Acrobat Pro (paid)
+
+If you already have Acrobat Pro on Windows, its **Sanitize document** tool removes metadata together with comments, hidden layers, attachments and other hidden content. In the current version Adobe places it under **All tools > Redact a PDF > Sanitize document**. Older versions call it Remove Hidden Information, and menus move between releases, so search Acrobat's tools for "Sanitize" if you can't find it. Always save the result as a new file. Our [Acrobat Remove Hidden Information guide](acrobat-remove-hidden-information.html) explains each option.
+
+You can also edit individual fields in Acrobat Pro under **File > Properties**, but that only changes the Description tab. The XMP copy can keep the old values unless you clear it as well, which is why Sanitize is the safer choice.
+
+## Prevent it: export from Word without your name
+
+Most PDFs on a Windows PC start life in Word, so the cleanest fix is to stop your name getting in.
+
+1. In Word, choose **File > Info**, then **Check for Issues > Inspect Document**, and remove **Document Properties and Personal Information**. See our [Word Document Inspector guide](remove-metadata-word-document.html) for details.
+2. Choose **File > Save As** (or Export), pick **PDF** as the type, and click **Options**.
+3. Under **Include non-printing information**, untick **Document properties**. This option controls whether Word's Title, Author and other properties are copied into the PDF.
+
+The exact dialog varies between Word versions, and Word still records itself as the Creator and Producer, so check the exported file with Ctrl+D in Acrobat Reader before you send it. If you see anything you didn't expect, run it through a cleaner.
+
+## Step 2: check that it worked
+
+Open the cleaned PDF in Acrobat Reader and press Ctrl+D. Title, Author, Subject and Keywords should be empty. Creator and Producer may show the cleaning tool or be blank, and the dates may be new or missing, which is normal. For a thorough check, run `exiftool -a -G1 clean.pdf` and confirm there are no XMP fields containing your name.
+
+Remember that metadata is only one layer. Text that's visible on the pages, a name in a header, a signature image or a comment thread all survive metadata removal. If you also need to hide visible content, read about [PDF redaction vs metadata removal](pdf-redaction-vs-metadata-removal.html). On a Mac, the steps are different; see [how to remove PDF metadata on a Mac](remove-pdf-metadata-mac.html).
+
+## FAQ
+
+### Can Windows 11 remove PDF metadata without extra software?
+
+Not properly. File Explorer's Remove Properties feature doesn't support PDFs, and Edge can't edit document properties. Printing to Microsoft Print to PDF creates a new file, but it adds its own metadata and can break links and forms. A browser-based metadata cleaner needs nothing installed, so it's the closest thing to a built-in option.
+
+### Why does my name still appear after I changed the Author field?
+
+PDFs store properties twice: in the Document Info dictionary and in an XMP block. Many editors only change the first, and some tools append the edit rather than rewriting the file. Use a tool that clears both and saves a fresh copy, then check with ExifTool.
+
+### Is it safe to use an online PDF metadata editor?
+
+It depends on whether the file is uploaded. Many online editors process your PDF on their servers and delete it later. For contracts, medical or HR files, use a cleaner that runs in your browser or a local tool such as ExifTool.
+
+### Does removing metadata change how the PDF looks?
+
+No. A metadata remover only deletes hidden properties. The pages, text, fonts and images stay the same, and the file usually gets slightly smaller.
