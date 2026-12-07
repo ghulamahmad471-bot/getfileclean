@@ -21,7 +21,7 @@
 - [x] remove-metadata-from-jpg-online – Remove metadata from JPG online (free, no upload)
 - [x] see-exif-data-online – How to view EXIF data online without uploading
 - [x] remove-metadata-pdf-windows – How to remove metadata from PDF on Windows
-- [ ] remove-author-from-pdf – How to remove the author from a PDF
+- [x] remove-author-from-pdf – How to remove the author from a PDF
 - [ ] remove-metadata-from-docx-without-word – Remove metadata from DOCX without Microsoft Word
 - [ ] samsung-photo-metadata – Samsung photo metadata: what it stores and how to remove it
 - [ ] google-pixel-photo-metadata – Google Pixel photo metadata and location

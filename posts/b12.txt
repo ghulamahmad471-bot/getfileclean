@@ -431,3 +431,107 @@ It depends on whether the file is uploaded. Many online editors process your PDF
 ### Does removing metadata change how the PDF looks?
 
 No. A metadata remover only deletes hidden properties. The pages, text, fonts and images stay the same, and the file usually gets slightly smaller.
+
+=== remove-author-from-pdf
+title: How to Remove the Author from a PDF (Every Place Your Name Hides)
+cat: PDF
+kw: remove author from pdf, delete author name pdf, change pdf author, pdf comment author name, pdf author metadata
+desc: How to remove the author from a PDF: clear the Author field and its XMP copy, fix names on comments, stop Word adding it, and check nothing is left behind.
+---
+To **remove the author from a PDF**, you have to clear the name in two hidden places, the Author field in the document properties and a second copy in the file's XMP metadata, and then save a fresh copy of the file. A metadata cleaner does both in one step. But the Author field isn't the only place a PDF records who you are: comments and highlights carry their own author name, digital signatures name the signer, and the name can be printed on the pages themselves. This guide shows how to find your name in each of those places and remove it, using free tools where possible.
+
+## Step 1: find out where your name appears
+
+Before you change anything, look at what the PDF actually contains.
+
+- **Document properties:** in Adobe Acrobat or the free Acrobat Reader, choose **File > Properties** (Ctrl+D on Windows, Command-D on a Mac). The Description tab shows the Author. On a Mac, Preview shows the same fields under **Tools > Show Inspector**.
+- **Comments:** open the comments panel. Each sticky note, highlight and markup shows a name next to it. That name is stored in the comment, not in the document properties.
+- **Signatures:** a signed PDF shows the signer's name in the signature panel.
+- **The pages and the file name:** headers, footers, a cover page or a file name like `Proposal_JSmith.pdf` all identify you too, and no metadata tool touches them.
+
+For a complete list of hidden fields, the free command-line tool ExifTool can print everything with `exiftool -a -G1 file.pdf`. Look for `Author` in the PDF group and `Creator` in the XMP-dc group. In XMP, "Creator" means the author, while the PDF field called Creator is the app that made the document. Our guide to [PDF Author, Creator and Producer](pdf-author-creator-producer.html) explains the difference.
+
+## Why your name is in there
+
+Most PDFs start as a Word, Pages, Google Docs or LibreOffice file. Those apps fill in the author from your account or user name, and exporting to PDF copies it across. Sometimes it's even a colleague's name from a template. When an app writes the PDF, it usually stores the author twice: once in the classic Document Info dictionary and once in the XMP block. Many viewers only show the first one, which is why a name can survive after you think you've removed it.
+
+## Method 1: remove the Author with a free metadata cleaner
+
+This is the quickest option if you want the name gone rather than replaced.
+
+1. Open GetFileClean, a free [metadata remover](../index.html) that runs in your browser.
+2. Drag the PDF onto the page. You can add several files at once.
+3. Read the report. It lists what was found, such as the author, title, creator app, producer and dates.
+4. Download the cleaned PDF.
+
+The file is processed in the browser on your own device and isn't uploaded, which matters for contracts, CVs and HR documents. The cleaner removes the Author along with the other document properties and the XMP block, then writes a fresh copy so the old values aren't left inside as an earlier saved version. The pages look exactly the same.
+
+What it doesn't do: it doesn't change comment author names, form entries, attachments or signatures, and it can't open password-protected PDFs. Deal with those using the steps below.
+
+## Method 2: change or blank the Author in Adobe Acrobat (paid)
+
+If you want to replace your name rather than remove all metadata, Acrobat Pro can edit the field.
+
+1. Open the PDF and choose **File > Properties** (the menu is called **Menu > Document properties** in the newer Acrobat layout).
+2. On the **Description** tab, delete or change the **Author** box.
+3. Click **OK**, then save the file with **Save As** under a new name.
+
+Two cautions. First, the free Acrobat Reader can't edit these fields; Adobe's community experts confirm you need the paid Acrobat to change document properties. Second, a name can remain in the XMP copy. Check **Additional Metadata** on the Description tab, which shows the XMP data, and confirm the author is gone there too. If you also want comments, hidden layers and attachments removed, Acrobat Pro's **Sanitize document** tool clears metadata and hidden content in one pass; menu names vary between versions, so search Acrobat's tools for "Sanitize".
+
+## Method 3: remove only the author with ExifTool (free)
+
+If you want to keep the title and other properties and remove just the name, ExifTool can target individual fields. It works on Windows, macOS and Linux.
+
+1. Run `exiftool -PDF:Author= -XMP-dc:Creator= file.pdf`
+2. Rewrite the file so the old values are really gone: `qpdf --linearize file.pdf clean.pdf`
+
+The second step is essential. ExifTool's documentation explains that its PDF edits are appended to the end of the file as an incremental update, so the original author can be recovered from the unchanged earlier part of the file. qpdf, another free tool, writes a clean single version. Our [Windows PDF metadata guide](remove-metadata-pdf-windows.html) explains how to install both.
+
+## Remove your name from comments and highlights
+
+Every annotation in a PDF stores an author name, usually your computer log-in name or the name in your PDF app's settings. Removing document metadata doesn't change these. You have three choices.
+
+**Delete the comments.** If the recipient doesn't need your notes, delete them before sending, or use Acrobat Pro's Sanitize tool, which removes comments together with metadata.
+
+**Change the name on each comment in Acrobat.** Adobe's help pages describe this:
+
+1. Right-click a comment and choose **Properties**.
+2. On the **General** tab, change the **Author** field and click **OK**.
+
+There is no bulk option in that dialog, so you repeat it for each comment. To stop your real name going on future comments, go to **Preferences > Commenting** (Menu > Preferences on Windows, Acrobat > Preferences on a Mac), turn off **Always use Log-in Name for Author name**, then set a new name on one comment and choose **Make Properties Default**.
+
+**Flatten the comments.** Printing to PDF turns markup into part of the page, so the comment author disappears, but it can break links and forms. Use it only for simple documents.
+
+## Stop the author being added in the first place
+
+The easiest way to remove the author from a PDF is to make sure it never gets there.
+
+- **Word for Windows:** in **File > Info > Check for Issues > Inspect Document**, remove Document Properties and Personal Information. When you save as PDF, click **Options** and untick **Document properties** under "Include non-printing information". Dialogs differ by Word version, so check the result.
+- **Fix the name at the source:** if Word keeps writing the wrong name, change the user name in Office settings. Our guide on how to [change the author name in Word](change-author-name-word.html) covers both the setting and existing files.
+- **Other apps:** LibreOffice, Pages and Google Docs handle document properties differently, and behaviour changes between versions. Whatever app you use, open the exported PDF's properties before you send it.
+
+## Signed PDFs are a special case
+
+A digital signature includes the signer's name and certificate details, and the signature is tied to the exact bytes of the document. Changing the metadata after signing, including removing the author, will break or invalidate the signature. Clean the file first, then sign it. More in our article on [signed PDF metadata](signed-pdf-metadata.html).
+
+## Check that the name is really gone
+
+Open the cleaned file and press Ctrl+D (Command-D on a Mac): the Author box should be empty. Then check the comments panel for names, look over headers, footers and the cover page, and rename the file if it includes your name. For a thorough check, run `exiftool -a -G1 clean.pdf` and search the output for your name. If it shows up nowhere, the PDF no longer says who wrote it.
+
+## FAQ
+
+### Can I remove the author from a PDF for free?
+
+Yes. A browser-based metadata cleaner removes the Author field and its XMP copy without installing anything, and ExifTool with qpdf does it from the command line. The free Acrobat Reader can show the author but can't edit it.
+
+### I deleted the Author in Acrobat, so why does my name still show up?
+
+Usually because the XMP metadata still holds the old value, or the name is on comments rather than in the properties. Check Additional Metadata and the comments panel, or run the file through a metadata remover, which clears both property stores.
+
+### Will removing the author change how my PDF looks?
+
+No. The author is a hidden property, so removing it doesn't change pages, fonts or images. Flattening comments by printing to PDF is different: that creates a new file and can change links and forms.
+
+### Does removing the author remove all PDF metadata?
+
+Not by itself. Editing only the Author field leaves the title, dates, creator app and producer. If you want all of them gone, use a full metadata cleaner rather than editing one field.
