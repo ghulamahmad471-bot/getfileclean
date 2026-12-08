@@ -535,3 +535,135 @@ No. The author is a hidden property, so removing it doesn't change pages, fonts 
 ### Does removing the author remove all PDF metadata?
 
 Not by itself. Editing only the Author field leaves the title, dates, creator app and producer. If you want all of them gone, use a full metadata cleaner rather than editing one field.
+
+=== remove-metadata-from-docx-without-word
+title: How to Remove Metadata from DOCX Without Microsoft Word
+cat: Documents
+kw: remove metadata from docx without word, docx metadata without office, edit docx properties without word, libreoffice docx metadata, docx core.xml
+desc: How to remove metadata from a DOCX without Microsoft Word: a browser tool, LibreOffice, editing docProps/core.xml by hand, or Python. Steps and checks included.
+---
+You can **remove metadata from a DOCX without Word** in four practical ways: a browser-based metadata remover, the free LibreOffice Writer, editing the XML files inside the DOCX by hand, or a short Python script. None of them needs a Microsoft Office licence, and all of them work on Windows, macOS, Linux or a Chromebook. This guide explains where the hidden data lives, walks through each method step by step and shows you how to check the result.
+
+## Where metadata lives inside a DOCX file
+
+A .docx file is really a ZIP archive full of XML files. If you rename a copy from `report.docx` to `report.zip` and open it, you'll see folders like `word`, `docProps` and `_rels`. The metadata is spread across a few of them:
+
+- **docProps/core.xml:** the core properties. Author (`dc:creator`), Last Modified By (`cp:lastModifiedBy`), title, subject, keywords, description, revision number, and the created, modified and last-printed dates.
+- **docProps/app.xml:** the application properties. Company, Manager, the template name, total editing time and the app version that saved the file.
+- **docProps/custom.xml:** custom properties, if any. Document management and labelling systems often write client codes, matter numbers or classification labels here.
+- **word/comments.xml and word/people.xml:** names and initials of everyone who commented or made tracked changes. Technically this is document content, not file properties.
+- **word/media/:** embedded photos, which keep their own EXIF data, sometimes including GPS location.
+
+Knowing this layout is what makes the "without Word" methods possible. Any tool that can rewrite those files can clean the document.
+
+## Method 1: a browser-based metadata remover (fastest)
+
+If you just want the properties gone, the quickest route is a [metadata remover](../index.html) that runs in your browser. GetFileClean opens the DOCX on your own device, shows what it found (author, last modified by, company, dates and so on), then writes a clean copy. The file is never uploaded.
+
+1. Open GetFileClean in any modern browser, including on a Chromebook or a work laptop without Office.
+2. Drop in one or more .docx files.
+3. Review the fields that were found.
+4. Download the clean copies, individually or as a ZIP.
+
+It removes the core, app and custom properties and also strips EXIF data from photos embedded in the document, which Word's own Inspect Document doesn't do. What it doesn't touch is content: comments, tracked changes and hidden text stay in the document. Deal with those using Method 2 or the tips further down.
+
+## Method 2: LibreOffice Writer (free, also handles comments)
+
+LibreOffice is a free office suite that opens and saves DOCX files. It has a privacy option that goes further than clearing properties.
+
+1. Install LibreOffice from libreoffice.org and open the DOCX in Writer.
+2. Go to **Tools > Options > LibreOffice > Security** (on a Mac, **LibreOffice > Preferences > LibreOffice > Security**) and click **Options**.
+3. Tick **Remove personal information on saving** and click OK.
+4. Open **File > Properties**. On the **General** tab, untick **Apply user data** so your own name isn't written in, and click **Reset Properties**. Clear anything you don't want on the **Description** and **Custom Properties** tabs.
+5. Choose **File > Save As**, keep the format as **Word 2007-365 (.docx)**, and confirm when LibreOffice asks whether to keep the current format.
+
+According to LibreOffice's help, that security option removes user data from file properties, comments and tracked changes when saving, replacing author names in comments and changes with generic values like "Author1" and resetting their times. Menu names can shift slightly between versions, so if a label differs, look in the same area.
+
+One trade-off: LibreOffice re-creates the whole file when it saves. Simple documents come through fine, but complex layouts, fields, macros or unusual fonts can shift. Compare the result with the original before you send it. If you mainly work in LibreOffice's own formats, see our guide to [removing metadata from ODT and LibreOffice files](remove-metadata-odt-libreoffice.html).
+
+## Method 3: edit the XML by hand (no extra software)
+
+This works anywhere you can open a ZIP file and a text editor, and it changes nothing except the properties you delete. Work on a copy.
+
+### On Windows with 7-Zip
+
+File Explorer can open ZIP files but can't edit files inside them, so use the free 7-Zip:
+
+1. Right-click the copy and choose **7-Zip > Open archive**.
+2. Open the `docProps` folder, select `core.xml` and press **F4** (Edit).
+3. Delete the elements you want gone, including their tags. For example, remove the whole line `<dc:creator>Jane Smith</dc:creator>` and do the same for `cp:lastModifiedBy`, `dcterms:created`, `dcterms:modified`, `cp:lastPrinted` and any title, subject or keywords you don't want to share.
+4. Save and close the editor. 7-Zip will ask whether to update the archive; click **OK**.
+5. Repeat for `app.xml` (remove the `Company`, `Manager` and `Template` elements) and delete `custom.xml` if it exists.
+
+### On macOS or Linux with Terminal
+
+```
+mkdir clean && cd clean
+unzip ../report.docx
+```
+
+Edit `docProps/core.xml` and `docProps/app.xml` in any plain-text editor as described above, then repack:
+
+```
+zip -r -X ../report-clean.docx . -x '.DS_Store'
+```
+
+Deleting whole elements is safer than leaving empty date tags, because every core property is optional but a blank date isn't a valid date. If you deleted `custom.xml`, also remove the matching line from `[Content_Types].xml` and from `_rels/.rels`; otherwise Word may report that the file needs repairing. Open the result in a viewer before you send it.
+
+What about ExifTool, the usual go-to command-line metadata tool? It can **read** DOCX properties, but its documentation lists the Office Open XML tags as not writable, so it can't clean a DOCX. Use one of the methods here instead.
+
+## Method 4: a Python script (good for many files)
+
+If you have Python installed, the python-docx library can clear the core properties in a loop. Install it with `pip install python-docx`, then:
+
+```
+from docx import Document
+import glob, datetime
+
+for path in glob.glob("*.docx"):
+    doc = Document(path)
+    cp = doc.core_properties
+    cp.author = ""
+    cp.last_modified_by = ""
+    cp.title = cp.subject = cp.keywords = cp.comments = ""
+    cp.created = cp.modified = datetime.datetime(2000, 1, 1)
+    doc.save("clean-" + path)
+```
+
+Two limits to keep in mind: python-docx works on the core properties, so Company and Manager in `app.xml` and any custom properties need separate handling, and it doesn't clean embedded images. For bigger batches across many formats, see our guide to [bulk metadata removal](bulk-remove-metadata.html).
+
+## What about Google Docs or Word for the web?
+
+You might think uploading the file to Google Docs and downloading it again would launder it. It changes some properties, but a DOCX exported from Google Docs still carries its own metadata, and comments and suggestions can come along too. Our article on [Google Docs download metadata](google-docs-download-metadata.html) covers what survives. Uploading also hands the document to a cloud service, which may be exactly what you were trying to avoid with a confidential file.
+
+The full Inspect Document tool lives in desktop Word for Windows; Word for Mac has a simpler option to remove personal information, usually under **Tools > Protect Document**, and Word for the web doesn't offer an equivalent. If you do have desktop Word somewhere, our [Word metadata guide](remove-metadata-word-document.html) covers it.
+
+## Don't forget comments, tracked changes and the visible text
+
+File properties are only part of the story. Before sending a document:
+
+- **Accept or reject all tracked changes** and delete comments. Their author names and dates aren't removed by a property cleaner. Read why in [track changes and comments: the hidden data metadata tools miss](track-changes-and-comments-risk.html).
+- **Check headers, footers and the first page** for names, file paths or draft labels.
+- **Rename the file** if the file name contains your name or a client's name.
+
+## How to check the result
+
+Rename a copy of the cleaned file to `.zip`, open `docProps/core.xml` and `docProps/app.xml`, and confirm the author, last modified by, company and dates are gone. You can also drop it back into a metadata viewer: GetFileClean shows what it finds before cleaning, so a clean file should come back with nothing personal listed. Finally, open the document itself and make sure the text and layout look right.
+
+## FAQ
+
+### Can I remove metadata from a DOCX on a Chromebook or phone without Word?
+
+Yes. A browser-based metadata cleaner works on Chromebooks, Android and iPhone because it runs in the browser tab. Editing the XML by hand is possible but awkward on a phone, and LibreOffice needs a desktop computer.
+
+### Will removing metadata change the content of my Word document?
+
+Clearing properties with a browser tool, by editing core.xml or with python-docx leaves the text and layout alone. Re-saving in LibreOffice re-creates the file, so complex formatting can shift; compare before sending.
+
+### Is renaming DOCX to ZIP and editing it safe?
+
+Yes, if you work on a copy, delete whole XML elements rather than leaving them half-empty, and keep the folder structure the same when you re-zip. If Word or LibreOffice reports a problem opening the result, go back to the copy and try again.
+
+### Does a metadata remover delete comments and tracked changes in DOCX files?
+
+Usually not. A metadata remover clears file properties such as author, company and dates. Comments and tracked changes are content, so remove them in an editor (LibreOffice's "Remove personal information on saving" anonymises their names) before you share the file.
