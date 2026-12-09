@@ -117,7 +117,7 @@ GetFileClean removes EXIF, XMP and IPTC metadata without re-compressing your JPG
 
 ## Prevent new photos from storing location
 
-Turn off location tagging in your camera app. See [how to turn off location on the Android camera](turn-off-location-android-camera.html).
+Turn off location tagging in your camera app. See [how to turn off location on the Android camera](turn-off-location-android-camera.html). Galaxy owners can also read our guide to [Samsung photo metadata](samsung-photo-metadata.html).
 
 ## Why bother on Android?
 

@@ -23,7 +23,7 @@
 - [x] remove-metadata-pdf-windows – How to remove metadata from PDF on Windows
 - [x] remove-author-from-pdf – How to remove the author from a PDF
 - [x] remove-metadata-from-docx-without-word – Remove metadata from DOCX without Microsoft Word
-- [ ] samsung-photo-metadata – Samsung photo metadata: what it stores and how to remove it
+- [x] samsung-photo-metadata – Samsung photo metadata: what it stores and how to remove it
 - [ ] google-pixel-photo-metadata – Google Pixel photo metadata and location
 - [ ] discord-image-metadata – Does Discord remove image metadata?
 - [ ] reddit-image-metadata – Does Reddit strip photo metadata?

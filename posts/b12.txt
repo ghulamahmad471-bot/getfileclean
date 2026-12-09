@@ -667,3 +667,122 @@ Yes, if you work on a copy, delete whole XML elements rather than leaving them h
 ### Does a metadata remover delete comments and tracked changes in DOCX files?
 
 Usually not. A metadata remover clears file properties such as author, company and dates. Comments and tracked changes are content, so remove them in an editor (LibreOffice's "Remove personal information on saving" anonymises their names) before you share the file.
+
+=== samsung-photo-metadata
+title: Samsung Photo Metadata: What Galaxy Phones Store and How to Remove It
+cat: Photo Privacy
+kw: samsung photo metadata, samsung gallery remove location data, galaxy photo exif, samsung motion photo metadata, samsung ai edit content credentials
+desc: Samsung photo metadata explained: what Galaxy photos store (GPS, phone model, motion video, AI edit labels) and how to remove it in Gallery or in your browser.
+---
+**Samsung photo metadata** is the hidden information your Galaxy phone writes into every picture: the date and time, the exact phone model, camera settings, a small preview image and, if location tags are on, the GPS coordinates of where you stood. Depending on the features you use, a Samsung photo can also carry a short embedded video clip (Motion Photo) and a signed record of any Galaxy AI edits. The quick answer: turn off **Location tags** in the Camera app for new photos, tick **Remove location data** when you share from Gallery, and run photos through a full metadata cleaner when you need everything gone, not just location.
+
+## What a Samsung Galaxy photo stores
+
+Open any Galaxy photo in a metadata viewer and you'll usually see these groups of data. Exact fields vary by model, One UI version and camera mode.
+
+### Standard EXIF data
+
+- **Make and model.** Make is "samsung" and the model is Samsung's internal code, such as an "SM-S..." number for Galaxy S phones. That code identifies your exact phone, often including the regional variant.
+- **Date and time** the photo was taken, usually with a time zone offset.
+- **Camera settings:** exposure time, aperture, ISO, focal length, flash and which lens (wide, ultra-wide or telephoto) was used.
+- **Image size and orientation.**
+- **An embedded thumbnail,** a small copy of the image. If you crop a photo in an app that doesn't update the thumbnail, the old version can survive. See [hidden thumbnails in JPEG files](hidden-thumbnails-in-jpeg.html).
+
+### GPS location
+
+If **Location tags** is turned on in the Camera app, every photo gets latitude, longitude and often altitude. This is precise enough to point to a house, not just a town. Gallery uses it to show photos on a map and group them by place, which is useful in your own library and risky once a file leaves your phone.
+
+### Motion Photo video
+
+With **Motion photo** turned on, the camera records a couple of seconds of video around the moment you press the shutter and stores that clip inside the same photo file. Someone who receives the original file can extract that clip, which may show more than the still frame: people walking past, a street sign, a voice. Some apps send only the still image, others send the whole file, so don't assume the clip is dropped.
+
+### Galaxy AI edit labels
+
+When you edit a photo with Galaxy AI tools such as Generative Edit, Samsung adds a visible "AI-generated content" watermark in the corner. On the Galaxy S25 series and devices updated to One UI 7, Samsung also embeds **Content Credentials** (the C2PA standard), signed metadata that records the device, the AI tool used and when the credential was issued. Gallery can show this in the photo's details. For more on this standard, read [AI images, metadata and Content Credentials](ai-images-metadata-content-credentials.html).
+
+### Samsung-specific extra data
+
+Samsung phones can also append extra data blocks after the main image in JPG files, used for features like Motion Photo and some camera modes. Metadata tools such as ExifTool list this as a "Samsung trailer". Most photo viewers ignore it, but it's still part of the file you send.
+
+## How to check what's in your Samsung photo
+
+The quickest check is on the phone itself:
+
+1. Open the photo in **Gallery**.
+2. Swipe up (or tap the **i** icon) to see the details.
+3. You'll see the date, file size, camera info and, if present, a location map.
+
+Gallery shows only a summary. To see every field, including the Samsung trailer and XMP data, use a full viewer. Our guide on [how to check file metadata](how-to-check-file-metadata.html) covers free options on phone and computer.
+
+## Option 1: Stop new photos from saving location
+
+This doesn't touch existing photos, but it prevents the problem for future ones.
+
+1. Open the **Camera** app.
+2. Tap the **Settings** gear icon.
+3. Turn off **Location tags**.
+
+The exact position of the gear varies between One UI versions. Remember that dates, phone model and camera settings are still saved. Our guide to [turning off location on the Android camera](turn-off-location-android-camera.html) also covers Pixel and other brands.
+
+## Option 2: Remove location when sharing from Gallery
+
+Samsung added a share option in One UI 3.0 and later:
+
+1. Open **Gallery** and long-press a photo to select it. Tap any other photos you want to send.
+2. Tap **Share**.
+3. Tick **Remove location data** at the top of the share panel.
+4. Choose the app to share with.
+
+This strips GPS from the copies you send, while your originals keep their location. It does **not** remove the phone model, dates, Motion Photo clip or other metadata, and it only applies to files shared through this share panel. Attaching a photo from inside another app (for example, an email app's file picker) skips it.
+
+## Option 3: Delete location from a photo permanently
+
+To remove location from the original in your Gallery:
+
+1. Open the photo in **Gallery** and swipe up to show its details.
+2. Tap **Edit**.
+3. Tap the minus button next to the location.
+4. Tap **Save**.
+
+Samsung warns this can't be undone. Again, only the location is removed.
+
+## Option 4: Samsung Messages and Auto Blocker
+
+On recent Galaxy phones, turning on **Maximum restrictions** in **Settings > Security and privacy > Auto Blocker** also enables **Remove location from shared images** in Samsung Messages. That's why some Galaxy Z Fold6 and Z Flip6 owners noticed location disappearing from sent pictures. You can check the setting in Messages under the menu (three dots) > **Settings** > **More settings**. It only affects pictures sent through Samsung Messages.
+
+## Option 5: Remove all metadata in your browser
+
+The built-in options only deal with GPS. When you want to remove the phone model, dates, thumbnails, Motion Photo video and AI edit metadata too, use a full cleaner. GetFileClean is a free [metadata remover](../index.html) that runs entirely in your phone's browser, so your photos aren't uploaded anywhere.
+
+1. Open getfileclean.com in Samsung Internet or Chrome on your Galaxy.
+2. Tap **Choose files** and pick photos from Gallery.
+3. Check the report. Location is highlighted, and extra data appended after the image, such as an embedded Motion Photo clip, is listed as hidden extra images.
+4. Tap **Download**, or **Download all** for a ZIP of several photos.
+
+JPG photos are cleaned without re-compressing, so the picture quality doesn't change. If your Galaxy is set to save **high efficiency** HEIF/HEIC photos, those are converted to a clean JPG; see [how to remove metadata from HEIC photos](remove-metadata-heic.html) for why.
+
+Two limits worth knowing: removing metadata takes away the Motion Photo clip and the Content Credentials record, but the visible "AI-generated content" watermark is part of the image pixels, so it stays. And cleaning a file doesn't change copies you've already sent. For more Android-wide methods, see [how to remove metadata from Android photos](remove-metadata-android-photos.html).
+
+## Which option should you use?
+
+- **Posting to a big social network:** many platforms strip GPS on upload, but behaviour changes over time. Turning off location tags is a simple safety net.
+- **Sending the original file** by email, cloud link, Bluetooth, Quick Share or a marketplace: clean the file first. Originals keep everything.
+- **Selling an item or sharing a photo of your home:** remove all metadata, not just GPS, and check the picture itself for house numbers and reflections.
+
+## FAQ
+
+### Do Samsung phones save location in photos by default?
+
+Not always. Location tags is an option in the Camera settings, and the app may ask about it during setup. Many people turn it on without noticing, so check the setting and look at a recent photo's details in Gallery to be sure.
+
+### Does "Remove location data" in Samsung Gallery remove all metadata?
+
+No. It only removes GPS location from the shared copies. The phone model, date, camera settings, thumbnail and any Motion Photo clip stay in the file. Use a metadata cleaner if you need everything removed.
+
+### Is the Motion Photo video sent when I share a Samsung photo?
+
+It depends on the app and how you share. Some apps send only the still image, while sending the original file (by email, cloud link or file transfer) can include the embedded clip. Turn off Motion photo or clean the file first if that matters.
+
+### Can a metadata remover delete Samsung's AI edit label?
+
+A metadata remover can delete the Content Credentials metadata that Samsung embeds after Galaxy AI edits. It can't remove the visible "AI-generated content" watermark, because that's drawn into the image itself.
