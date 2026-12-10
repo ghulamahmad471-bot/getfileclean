@@ -786,3 +786,107 @@ It depends on the app and how you share. Some apps send only the still image, wh
 ### Can a metadata remover delete Samsung's AI edit label?
 
 A metadata remover can delete the Content Credentials metadata that Samsung embeds after Galaxy AI edits. It can't remove the visible "AI-generated content" watermark, because that's drawn into the image itself.
+
+=== google-pixel-photo-metadata
+title: Google Pixel Photo Metadata: Location, Motion Photos and Content Credentials
+cat: Photo Privacy
+kw: google pixel photo metadata, pixel camera save location, pixel motion photo metadata, pixel content credentials, remove location google photos
+desc: Google Pixel photo metadata explained: what Pixel photos store (GPS, phone model, Motion Photo clip, Content Credentials) and how to remove it before sharing.
+---
+**Google Pixel photo metadata** is the hidden information the Pixel Camera app writes into every picture: the date and time, the exact Pixel model, camera settings and, if **Save location** is on, the GPS coordinates of where you stood. Depending on your settings and model, a Pixel photo can also carry a short embedded video clip (Motion Photo), an HDR "gain map" image and, on the Pixel 10 series, signed Content Credentials. The short answer: turn off **Save location** in the Camera settings for new photos, and run a photo through a full metadata cleaner before sending the original file to anyone.
+
+## What Google Pixel photo metadata includes
+
+Exact fields vary by Pixel model, Camera app version and shooting mode, but a typical photo contains these groups of data.
+
+### Standard EXIF data
+
+- **Make and model:** "Google" and the phone name, such as "Pixel 9 Pro".
+- **Date and time** the photo was taken, usually with a time zone offset.
+- **Camera settings:** exposure time, aperture, ISO, focal length and which lens was used.
+- **Image size, orientation and an embedded thumbnail.** An outdated thumbnail can survive cropping in some apps; see [hidden thumbnails in JPEG files](hidden-thumbnails-in-jpeg.html).
+
+### GPS location
+
+With **Save location** turned on, Pixel Camera stores latitude and longitude in photos and videos. That's precise enough to point to a specific building, so a photo taken at home can reveal your address to anyone who opens the file in a metadata viewer.
+
+### Motion Photo video
+
+When **Motion Photos** (or **Top Shot**) is active, the camera records a short clip around the moment you take the picture. Under Android's Motion Photo format, that clip is stored **inside the same file**, appended after the still image, with XMP tags telling apps where the video starts. Anyone who receives the original file can extract the clip, which may show more than the still frame: people passing by, a street sign, or sound.
+
+### Ultra HDR gain map
+
+Recent Pixels save many photos as **Ultra HDR** JPGs. These contain a normal image plus a second, smaller "gain map" image that HDR screens use to show brighter highlights. It isn't private information, but it is extra data stored after the main picture, and it matters when you clean a file (more on that below).
+
+### Content Credentials on Pixel 10
+
+Google says the Pixel 10 series attaches **Content Credentials** (the C2PA standard) to every JPG photo taken with Pixel Camera, and Google Photos adds them when you edit images with AI tools. These are digitally signed records describing how the image was made, with a trusted timestamp. Google states that the system is designed so images can't be linked to each other or to the person who took them, and that each signing key is used for one image only. Even so, it's a block of metadata in the file. For background, read [AI images, metadata and Content Credentials](ai-images-metadata-content-credentials.html).
+
+## How to check a Pixel photo's metadata
+
+1. Open the photo in **Google Photos** (or tap the preview in the Camera app).
+2. Swipe up, or tap **More** (three dots), to open the details panel.
+3. You'll see the date, the camera model and settings, file size and, if present, a location map.
+
+This panel is a summary. It doesn't show the Motion Photo container, the gain map or every XMP field. Our guide on [how to check file metadata](how-to-check-file-metadata.html) lists free full viewers.
+
+One detail trips people up: Google Photos can show an **estimated location** for a photo that has no GPS in the file, worked out from landmarks and your other photos. An estimated location lives in your Google account, not in the image file, and Google says it isn't shared.
+
+## Step 1: Turn off Save location for new photos
+
+1. Open the **Camera** app.
+2. Tap the **Settings** icon at the bottom left, then **More settings**.
+3. Turn off **Save location**.
+
+Menu layouts change between Camera app versions, so if you don't see it there, look through the settings list for "location". This only affects new photos and videos. Dates, phone model and camera settings are still saved. If you also want Google Photos to stop guessing places, go to Google Photos **Settings** > **Location** and turn off **Estimate missing locations**. Our guide to [turning off location on the Android camera](turn-off-location-android-camera.html) covers other brands too.
+
+## Step 2: Decide what to do about Motion Photos
+
+If you often send original files, consider setting **Motion Photos** or **Top Shot** to a less aggressive option in the Camera settings (the available choices differ between Pixel 10 and older models). Some apps send only the still image, while emailing, uploading to cloud storage or transferring the file usually sends everything, clip included.
+
+## Step 3: Understand what Google Photos can and can't remove
+
+Google Photos lets you remove a location, but with an important limit. According to Google's help pages, you can only edit or remove **estimated** and **manually added** locations. A location saved by the camera can't be changed in Google Photos.
+
+Sharing works differently depending on how you share:
+
+- **Shared albums, links and conversations** don't include location by default. For shared albums you can check **Share photo locations** in the album options.
+- **Partner sharing** includes location details.
+- **Downloaded files, or photos sent outside Google Photos,** keep the location the camera saved. This is the case that catches people out: a photo shared as a file to an email, chat or marketplace app can still carry GPS.
+
+So Google Photos' privacy settings protect what's shown inside Google Photos, not necessarily the file you send elsewhere. If you share through cloud links, also read [shared cloud links keep your file metadata](cloud-storage-shared-links-metadata.html).
+
+## Step 4: Remove all metadata in your browser
+
+To strip GPS, phone model, dates, thumbnails, Motion Photo video and Content Credentials in one go, use a full cleaner. GetFileClean is a free [metadata cleaner](../index.html) that runs entirely in your phone's browser, so photos aren't uploaded to a server.
+
+1. Open getfileclean.com in Chrome on your Pixel.
+2. Tap **Choose files** and select photos from your gallery or Files.
+3. Read the report. Location is highlighted, and data stored after the main image, such as a Motion Photo clip or HDR gain map, is listed as hidden extra images.
+4. Tap **Download**, or **Download all** for a ZIP of several photos.
+
+JPG photos are cleaned without re-compressing, so picture quality doesn't change. Two honest limits: removing the extra data also removes the Ultra HDR gain map, so the cleaned photo looks like a standard (non-HDR) image on HDR screens; and RAW DNG files aren't supported, so share the JPG version instead. For other Android methods, see [how to remove metadata from Android photos](remove-metadata-android-photos.html).
+
+## Quick decision guide
+
+- **Posting to a large social network:** many platforms strip GPS on upload, but behaviour can change, so keeping Save location off is a sensible safety net.
+- **Sending the original file** by email, cloud link, Quick Share or a marketplace: clean it first. Originals keep everything.
+- **Photos taken at home or of your children:** remove all metadata, not just GPS, and check the picture itself for house numbers, school logos and reflections.
+
+## FAQ
+
+### Do Pixel phones save location in photos by default?
+
+It depends on what you chose during setup. Pixel Camera asks about location access, and many people allow it without thinking. Open a recent photo's details in Google Photos: if you see a map that isn't marked as estimated, the file contains GPS.
+
+### Does removing location in Google Photos remove it from the file?
+
+Not for camera-saved locations. Google Photos can remove estimated or manually added locations, but Google says camera-saved locations can't be changed there, and downloaded or externally shared copies keep them. Use a metadata remover to delete GPS from the file itself.
+
+### Can I turn off Content Credentials on a Pixel 10?
+
+Google's announcement doesn't describe a switch to turn them off in Pixel Camera. If you don't want them in a file you share, a metadata cleaner removes the credential data along with the rest of the metadata. Note that this also removes the proof of how the photo was made.
+
+### Will a metadata cleaner reduce my Pixel photo's quality?
+
+Not for JPG photos cleaned without re-compression. The pixels stay the same. The only visible change is that Ultra HDR photos lose their gain map, so they display in standard dynamic range.
