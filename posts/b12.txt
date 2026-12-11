@@ -890,3 +890,104 @@ Google's announcement doesn't describe a switch to turn them off in Pixel Camera
 ### Will a metadata cleaner reduce my Pixel photo's quality?
 
 Not for JPG photos cleaned without re-compression. The pixels stay the same. The only visible change is that Ultra HDR photos lose their gain map, so they display in standard dynamic range.
+
+=== discord-image-metadata
+title: Does Discord Remove Image Metadata? Photos, PNGs, Videos and Files
+cat: Sharing & Social Media
+kw: discord image metadata, does discord remove metadata, discord exif data, discord photo location, discord file metadata
+desc: Does Discord remove image metadata? What it strips from photos, what PDFs, videos and other files can still reveal, and how to clean files before you share.
+---
+Short answer: **Discord removes some image metadata, but not all of it, and not from every file.** Photos posted as images have had GPS location stripped for years, and users have reported that other embedded image data gets removed too. But Discord doesn't publish an official list of what it removes, and documents, videos and archives you attach can still carry author names, device details and dates. If a file matters, clean it yourself before you upload it.
+
+This guide explains what is known about Discord image metadata, what can still leak, and a simple routine to share files safely in servers and DMs.
+
+## What Discord does with photo metadata
+
+Discord has never published a full metadata policy, so everything below is based on public statements and user reports. Treat it as a description of past behaviour, not a promise.
+
+- **GPS location in photos.** Back in January 2018, Discord said on its official Twitter account that it strips "some data (EXIF geocoding data mostly)" from images. That is the location part of EXIF, the data that can show where a photo was taken.
+- **Other image metadata.** In 2023, users on Discord's own feedback forum reported that text metadata embedded in images, such as the generation settings that Stable Diffusion saves inside PNG files and the camera and lens details photographers rely on, was being removed. Some said older uploads were affected too. No Discord staff reply appears on that thread.
+- **Extra data inside PNGs.** Another feedback post reports that Discord removes data appended after the end of a PNG file, which some games use to store character or scene data.
+
+So in practice, a normal JPG or PNG posted in a channel today is unlikely to show your location to other users. But "unlikely" isn't the same as guaranteed. Discord can change its image processing at any time, bugs happen, and you can't easily check what other people's apps download.
+
+## What Discord does not clean
+
+Metadata removal only applies to the image processing Discord does. Many things you can share fall outside it.
+
+### Documents and other files
+
+Discord's File Attachments FAQ lists PDFs and documents among the common file types you can upload, and they appear as a download card without a preview. Discord doesn't say it changes these files, so assume they arrive exactly as you sent them. That means a PDF can still show the author name, the software and the creation date. A Word or Excel file can still contain the author, the company name, comments and tracked changes. See [how to remove metadata from a PDF](remove-metadata-from-pdf.html) for what those fields look like.
+
+### Videos
+
+Discord accepts MP4 and MOV files. It doesn't document whether video metadata is removed, so treat videos as if they keep everything. An iPhone or Android video can store the GPS location where recording started, the phone model and the exact date. Our guide to [removing metadata from MP4 files](remove-metadata-mp4.html) explains where this data lives.
+
+### ZIP archives
+
+A ZIP file is stored as-is, and every file inside it keeps its own metadata. Zipping photos is a common way to "send originals" in a server, and it also keeps their GPS data.
+
+### Images posted as links
+
+If you paste a link to an image hosted somewhere else, Discord shows a preview, but anyone who clicks through gets the file from the original host. Whatever metadata that host keeps is still there.
+
+### What's in the picture itself
+
+No metadata tool can hide what the camera saw. Street signs, house numbers, school uniforms, a window view or an open browser tab in a screenshot can reveal as much as GPS coordinates. The same is true for [screenshot metadata](screenshot-metadata.html): the file may be clean while the image shows your username, other servers or notifications.
+
+## How to check what a file contains before you post it
+
+You don't need to trust Discord's processing if you check the file first.
+
+1. Open the file in a metadata viewer. On Windows, right-click it, choose **Properties** and open the **Details** tab. On a Mac, open it in Preview and choose **Tools > Show Inspector**.
+2. Look for **GPS**, **Location**, **Author**, **Company**, **Camera model** and date fields.
+3. If you see anything you wouldn't post as a public message, clean the file before uploading it.
+
+You can also check what Discord did to a photo: upload it to a private server or a DM with yourself, download it back, and compare the two files in a viewer. Results can differ between the desktop app, mobile apps and how you send the image, so test the way you normally share.
+
+## How to remove metadata before sharing on Discord
+
+The safest routine is to remove metadata on your own device, so Discord never receives it in the first place.
+
+1. Open the free [metadata remover](../index.html) from GetFileClean in your browser. Files are cleaned on your device and are never uploaded to a server.
+2. Drop in the photos, PDFs, Word files or videos you plan to share. You can add several at once.
+3. Download the cleaned copies.
+4. Upload the cleaned copies to Discord, not the originals.
+
+If you share files from your phone a lot, it also helps to stop the problem at the source. Turn off location tagging in your camera app so new photos don't record GPS at all. Our [Android camera location guide](turn-off-location-android-camera.html) shows how on Android phones.
+
+## Special cases worth knowing
+
+### AI art and PNG generation data
+
+Many AI image tools save the prompt, model and settings inside the PNG. Some communities want that data, but others don't want to share their prompts. Don't count on Discord either keeping or removing it: if you want to share the settings, post them as text. If you don't, remove the metadata before you upload. For AI images that carry Content Credentials, see [AI images and Content Credentials](ai-images-metadata-content-credentials.html).
+
+### Photographers sharing work
+
+If you post photos for critique and want people to see your camera settings, type them into the message. Embedded EXIF may not survive the upload, and the GPS part shouldn't. Clean the location out yourself and keep the rest in the caption.
+
+### Selling, trading and community events
+
+Servers for trading, local meetups or game groups often involve photos taken at home. Cleaning these files takes a few seconds and removes the risk that one file type slipped through Discord's processing.
+
+## Bottom line
+
+Discord strips location from images it processes and has been reported to remove other image metadata too. But it isn't a metadata cleaner for everything you send. Documents, videos and archives can still reveal who made them, on what device and where. Clean files before you post them, and check what the image itself shows.
+
+## FAQ
+
+### Can people see my location from a photo I posted on Discord?
+
+For a normal photo uploaded as an image, Discord has said since 2018 that it strips EXIF location data, so other users usually can't. But a photo inside a ZIP file, or one posted as a link to another site, can still contain GPS. Removing location before you upload is the only way to be sure.
+
+### Does Discord remove metadata from PDFs and Word documents?
+
+Discord doesn't say it does, so assume it doesn't. Documents are shared as downloads, and fields like author, company and creation date can remain. Use a metadata cleaner on the file before you attach it.
+
+### Does sending a photo in a DM instead of a server change anything?
+
+There's no public information suggesting DMs and servers handle image metadata differently. What changes is who can download the file. A message in a large public server can be saved by anyone in it, so clean files first either way.
+
+### Why did my PNG lose its embedded data after uploading to Discord?
+
+Users have reported since 2023 that Discord removes text data embedded in images, such as AI generation settings, and data appended to the end of PNG files. If you need to share that information, send the original file inside a ZIP or post the settings as text.

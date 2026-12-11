@@ -25,7 +25,7 @@
 - [x] remove-metadata-from-docx-without-word – Remove metadata from DOCX without Microsoft Word
 - [x] samsung-photo-metadata – Samsung photo metadata: what it stores and how to remove it
 - [x] google-pixel-photo-metadata – Google Pixel photo metadata and location
-- [ ] discord-image-metadata – Does Discord remove image metadata?
+- [x] discord-image-metadata – Does Discord remove image metadata?
 - [ ] reddit-image-metadata – Does Reddit strip photo metadata?
 - [ ] twitter-x-image-metadata – Does X (Twitter) remove photo metadata?
 - [ ] tiktok-video-metadata – TikTok videos and metadata
