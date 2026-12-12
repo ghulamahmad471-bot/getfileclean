@@ -26,7 +26,7 @@
 - [x] samsung-photo-metadata – Samsung photo metadata: what it stores and how to remove it
 - [x] google-pixel-photo-metadata – Google Pixel photo metadata and location
 - [x] discord-image-metadata – Does Discord remove image metadata?
-- [ ] reddit-image-metadata – Does Reddit strip photo metadata?
+- [x] reddit-image-metadata – Does Reddit strip photo metadata?
 - [ ] twitter-x-image-metadata – Does X (Twitter) remove photo metadata?
 - [ ] tiktok-video-metadata – TikTok videos and metadata
 - [ ] linkedin-image-metadata – Does LinkedIn remove metadata from images and documents?
