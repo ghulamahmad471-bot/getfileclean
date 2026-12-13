@@ -1,0 +1,112 @@
+=== twitter-x-image-metadata
+title: Does X (Twitter) Remove Photo Metadata? X Image Metadata Explained
+cat: Sharing & Social Media
+kw: twitter x image metadata, does twitter remove exif, x photo location, twitter video metadata, x post location settings
+desc: Does X (Twitter) remove photo metadata? What X image metadata stripping covers, where location can still leak, and how to post photos safely.
+---
+Short answer: **yes, X (formerly Twitter) removes EXIF metadata, including GPS coordinates, from photos you post through its apps and website.** Twitter confirmed this when it changed how it handles JPEG uploads in 2019, and it remains the standard behaviour people observe. But X image metadata stripping is not the whole story. X has its own location features, a profile label that shows which country your account is based in, and plenty of ways to share files that never go through its photo uploader.
+
+This guide explains what X removes, where location can still leak, and a simple routine for posting photos without giving away where you live.
+
+## X image metadata: what Twitter removes
+
+Photos taken on a phone or camera usually carry a hidden block of EXIF data. It can include:
+
+- GPS latitude and longitude of where the picture was taken
+- the phone or camera make and model
+- the exact date and time
+- exposure settings and the editing software used
+
+When you upload an image to a post, X processes it before publishing. In December 2019 Twitter announced that web uploads would keep JPEG quality instead of recompressing them, and TechCrunch reported that "Twitter will also still be stripping EXIF data". In other words, even when the image pixels stay the same, the hidden metadata is removed from the copy other people see and download.
+
+Two caveats apply, as with every platform:
+
+- **X doesn't publish a detailed metadata policy.** The behaviour is confirmed by past statements and by user tests, not by a technical specification. Processing can change, and an unusual file type could be handled differently.
+- **X still receives your original file.** Stripping happens on X's side. If you don't want the platform to have your location at all, remove it before you upload.
+
+## X's own location features
+
+The bigger location risk on X is often not EXIF at all, but features you can switch on yourself.
+
+### Post location tags
+
+X lets you attach a location label, such as a city or neighbourhood, to a post. According to X's Help Center, post location is **off by default** and you must opt in by enabling precise location. Once you post with a location, X says your next post will automatically include a general location label too, so it's easy to keep tagging places without noticing.
+
+X also notes that its precise location "may be more specific than the location label you select". On the mobile apps, tagging precise location when you take a photo or video with X's in-app camera adds latitude and longitude to the post, which X says can be found via its API. So a photo can be clean of EXIF while the post itself carries coordinates.
+
+### The "About this account" country label
+
+In November 2025, X began rolling out an **About this account** panel on profiles. It shows details such as when the account was created and the country or region where the account is based. This has nothing to do with photo metadata, and removing EXIF won't change it, but it matters if you're trying to keep your location private. Open your own profile's account information to see what others can see.
+
+### Third-party apps
+
+X's Help Center says third-party apps can post with location, including precise location. Scheduling tools and social media dashboards also upload through X's API rather than the official uploader. Check the location settings in any tool you connect to your account.
+
+## Where metadata can still leak
+
+### Links to files hosted elsewhere
+
+If you post a link to a photo on your website, an image host or a cloud folder, X shows a preview card. Anyone who opens the link downloads the file from that host, with whatever metadata the host kept. Google Drive, Dropbox and OneDrive usually keep the original file exactly as uploaded. Our guide to [cloud storage shared links and metadata](cloud-storage-shared-links-metadata.html) explains why.
+
+### Videos
+
+X re-encodes uploaded videos for streaming, so viewers usually get a processed copy rather than your original file. X doesn't document what happens to video metadata, though. Phone videos can record the location where recording started, so clean them before uploading if location matters.
+
+### Direct messages
+
+X doesn't publish clear details on how images and files are processed in direct messages and its newer chat features. Treat anything you send privately the same way as a public post: remove metadata first if you wouldn't want the recipient to see it.
+
+### What the picture shows
+
+No metadata tool can remove what the camera captured. Street signs, house numbers, a car's number plate, a school uniform, the view from a window or a parcel label can identify a location faster than GPS. Screenshots carry their own risks, such as usernames, notifications and the time on your status bar. See our guide to [screenshot metadata](screenshot-metadata.html) for what to look for.
+
+## How to turn off location on X
+
+Menu names can differ slightly between app versions, but the settings live in the same area on iPhone, Android and the web.
+
+1. Open **Settings and privacy**.
+2. Go to **Privacy and safety** and open **Location information**, usually listed in the data sharing and personalization section.
+3. Turn off the option to add location information to your posts.
+4. Use the option there to remove location information attached to your past posts, if you've ever tagged places.
+5. On your phone, check the system permission for X: on iPhone, go to **Settings > Privacy & Security > Location Services > X**; on Android, open the app's info screen and choose **Permissions > Location**. Set it to "Never" or "Don't allow" unless you need it.
+
+X notes that deleting location information doesn't guarantee it disappears from copies that third parties or search engines already made, and it doesn't remove locations you shared in direct messages.
+
+## How to check a photo before you post it
+
+You don't need to rely on any platform's processing if you check the file yourself.
+
+1. Open the photo's details. On Windows, right-click the file, choose **Properties** and open the **Details** tab. On a Mac, open it in Preview and choose **Tools > Show Inspector**. On an iPhone, open the photo in Photos and swipe up or tap the info button.
+2. Look for **GPS**, **Location**, **Camera model**, **Author** and date fields.
+3. If you see anything you wouldn't write in a public post, clean the file before you share it.
+
+To test what X does with a particular file, post it from a private test account, download the image, and inspect the downloaded copy. Our guide on [how to check file metadata](how-to-check-file-metadata.html) covers more tools and formats.
+
+## How to remove metadata before posting on X
+
+The safest habit is to clean files on your own device, so neither X nor any other service ever receives the hidden data.
+
+1. Open the free [metadata remover](../index.html) from GetFileClean in your browser. Files are processed on your device and are never uploaded.
+2. Add the photos, videos or PDFs you plan to share. You can add several at once.
+3. Download the cleaned copies.
+4. Post or link the cleaned copies, not the originals.
+
+This matters most for files that skip X's photo uploader: links to other hosts, files sent through scheduling tools, videos and documents. It's also worth turning off location tagging in your camera app so new photos don't record GPS in the first place. Our guide to [hidden GPS location in photos](hidden-gps-location-in-photos.html) explains how that data gets into your files.
+
+## FAQ
+
+### Can someone get my location from a photo I posted on X?
+
+Not from the EXIF data of a photo uploaded through X's apps or website, because X strips it. They may still work it out from a location tag on the post, from what the photo shows, or from your other posts. Images linked from other sites can still contain GPS data.
+
+### Does X remove metadata from videos?
+
+X re-encodes uploaded videos, but it doesn't document what happens to their metadata. If the recording location matters, run the video through a metadata cleaner before uploading and don't share the original file through a cloud link.
+
+### Does posting through a scheduling tool remove metadata?
+
+Don't assume it does. Scheduling tools upload through X's API and may store your original file on their own servers first. Clean the file before adding it to any third-party tool.
+
+### Does deleting my post's location remove it everywhere?
+
+No. X says removing location information from your posts doesn't guarantee its removal from copies already made by third parties or search engines, and it doesn't cover direct messages. Keeping location off from the start is the reliable option.

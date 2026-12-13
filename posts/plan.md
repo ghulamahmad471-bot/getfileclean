@@ -27,7 +27,7 @@
 - [x] google-pixel-photo-metadata – Google Pixel photo metadata and location
 - [x] discord-image-metadata – Does Discord remove image metadata?
 - [x] reddit-image-metadata – Does Reddit strip photo metadata?
-- [ ] twitter-x-image-metadata – Does X (Twitter) remove photo metadata?
+- [x] twitter-x-image-metadata – Does X (Twitter) remove photo metadata?
 - [ ] tiktok-video-metadata – TikTok videos and metadata
 - [ ] linkedin-image-metadata – Does LinkedIn remove metadata from images and documents?
 - [ ] signal-photo-metadata – Signal and photo metadata
