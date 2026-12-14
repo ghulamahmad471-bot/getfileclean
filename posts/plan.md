@@ -28,7 +28,7 @@
 - [x] discord-image-metadata – Does Discord remove image metadata?
 - [x] reddit-image-metadata – Does Reddit strip photo metadata?
 - [x] twitter-x-image-metadata – Does X (Twitter) remove photo metadata?
-- [ ] tiktok-video-metadata – TikTok videos and metadata
+- [x] tiktok-video-metadata – TikTok videos and metadata
 - [ ] linkedin-image-metadata – Does LinkedIn remove metadata from images and documents?
 - [ ] signal-photo-metadata – Signal and photo metadata
 - [ ] imessage-photo-location – Does iMessage send photo location?

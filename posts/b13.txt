@@ -110,3 +110,111 @@ Don't assume it does. Scheduling tools upload through X's API and may store your
 ### Does deleting my post's location remove it everywhere?
 
 No. X says removing location information from your posts doesn't guarantee its removal from copies already made by third parties or search engines, and it doesn't cover direct messages. Keeping location off from the start is the reliable option.
+
+=== tiktok-video-metadata
+title: Does TikTok Remove Video Metadata? TikTok Video Metadata and Location Explained
+cat: Sharing & Social Media
+kw: tiktok video metadata, does tiktok remove metadata, tiktok location privacy, tiktok gps location, tiktok content credentials
+desc: Does TikTok remove video metadata? What TikTok video metadata can reveal, how TikTok uses location, and how to clean videos and photos before you post.
+---
+Short answer: **TikTok re-encodes the videos you post, so viewers watch a processed copy rather than your original file, but TikTok doesn't publish what happens to the hidden metadata inside your upload.** That matters because TikTok video metadata is only part of the picture. TikTok receives your original file, can use your phone's location if you allow it, shows local posts in location-based feeds in some countries, and adds its own metadata to some AI-generated content.
+
+This guide explains what a phone video can carry, what TikTok does and doesn't say about it, where your location can still show up, and a simple routine for posting without giving away where you live.
+
+## What metadata is inside a phone video?
+
+Videos recorded on a phone or camera usually carry more than the picture and sound. Depending on the device and settings, an MP4 or MOV file can include:
+
+- the GPS location where recording started
+- the date and time of recording, to the second
+- the phone make and model, and sometimes the software version
+- the app or editor used to export the clip
+- audio and video encoding details
+
+iPhones, for example, save location in videos when Camera has location access. Our guide to [iPhone video location](iphone-video-location.html) shows how to check and turn this off. Photos you post in TikTok's photo mode can carry the same kind of data as EXIF, including GPS coordinates.
+
+## TikTok video metadata: what happens when you upload
+
+When you post, TikTok compresses and converts your video for streaming on its app and website. The file people watch, and the file they save with the download button, is a copy TikTok generated, normally with a TikTok watermark. In practice, much of the original container metadata doesn't come through to that copy.
+
+Three caveats are important:
+
+- **TikTok doesn't publish a metadata policy for uploads.** Unlike some platforms, it has never clearly stated that it strips GPS or device details from every video and photo. Treat any "TikTok removes metadata" claim as observed behaviour that can change, not a guarantee.
+- **TikTok still receives your original file.** Any stripping happens on TikTok's servers after upload. If you don't want the platform to have your location or device details at all, remove them before you post.
+- **Not everything goes through TikTok's uploader.** Drafts saved to your phone, clips you send to a collaborator, and files you share through cloud links keep their original metadata.
+
+Our general guide on [whether video metadata survives uploading](video-upload-metadata.html) explains why platform processing isn't something to rely on.
+
+## How TikTok uses your location
+
+For most people, the bigger location risk on TikTok isn't file metadata. It's what the app can learn from your phone and what you choose to add to posts.
+
+### Device location and precise GPS
+
+In January 2026 TikTok asked US users to accept an updated privacy policy. As reported by TechSpot, the new policy says TikTok may collect either approximate or precise location, depending on the permissions you give the app. Approximate location can also come from signals such as your IP address, even with GPS access turned off.
+
+TikTok says precise location is **off by default** and only used if you allow it. Your phone's operating system has the final say: an app can't read GPS unless the phone grants permission.
+
+### Local and Nearby feeds
+
+TikTok has added feeds that show posts from around you. **Nearby** launched in December 2025 in the UK, France, Germany and Italy, and an opt-in **Local** feed launched in the US in February 2026. TikTok says both are limited to users aged 18 and over, and that posts from private accounts, from under-18 accounts or set to Friends or Only You don't appear in them. For creators, TikTok says public posts may be shown to people in the city or region where they were posted or where you tagged a location.
+
+So even a perfectly clean video file can reach people near you if the post is public. That's a reason to think about where you post from, not only what's in the file.
+
+### Location tags on posts
+
+When you post, TikTok offers an optional **Location** field. If you add one, it's visible to anyone who can see the post. Skip it for anything filmed at home, at school or at work.
+
+## TikTok and AI content metadata
+
+TikTok also reads and adds metadata of its own. In May 2024 it began reading **Content Credentials**, a C2PA standard that embeds information about how a file was made, to label AI-generated videos and images uploaded from other tools. It also said it would attach Content Credentials to AI-generated content made with TikTok's own tools, and that these "will remain on content when downloaded". In November 2025 it announced it was testing invisible watermarks on AI-generated content, which it described as harder to remove.
+
+This mainly matters if you create AI content, or if you download TikTok videos and re-share them elsewhere. Our guide to [AI image metadata and Content Credentials](ai-images-metadata-content-credentials.html) explains what this data contains.
+
+## Where your location can still leak on TikTok
+
+- **The video itself.** Street names, house numbers, school logos, a view from your window, a car number plate or a delivery label can reveal more than GPS ever would.
+- **Patterns over time.** Several videos filmed in the same park, café or street make your routine easy to piece together.
+- **Files shared outside TikTok.** Raw clips sent to editors, brands or collaborators by email or cloud link usually arrive with all their metadata.
+- **Third-party tools.** Scheduling and editing apps that post to TikTok for you may store your original file on their servers first.
+
+## How to turn off location for TikTok
+
+Menu names vary between app versions and countries, so treat these as a guide.
+
+1. **On iPhone:** open **Settings > Privacy & Security > Location Services > TikTok** and choose **Never**. If you keep access on, turn off **Precise Location**.
+2. **On Android:** open **Settings > Apps > TikTok > Permissions > Location** and choose **Don't allow**.
+3. **In the TikTok app,** where the option is offered, go to **Profile > Menu > Settings and privacy > Privacy > Location services** and review what's allowed. In some regions TikTok relies only on your phone's permission instead of an in-app switch.
+4. **When posting,** leave the **Location** field empty.
+5. **For your camera:** turn off location for the camera app itself so new videos and photos don't record GPS in the first place.
+
+Turning off location in your phone settings is the reliable step, because it applies to every version of the app.
+
+## How to remove metadata before posting on TikTok
+
+The safest habit is to clean videos and photos on your own device, so TikTok never receives the hidden data at all.
+
+1. Open the free [metadata remover](../index.html) from GetFileClean in your browser. Files are processed on your device and never uploaded to our servers.
+2. Add the MP4 or MOV videos and the photos you plan to post. You can add several at once.
+3. Download the cleaned copies.
+4. Upload the cleaned copies to TikTok from your gallery or files, not the originals.
+
+If you edit videos in another app before posting, clean the final exported file, because editing apps can add their own metadata. Before posting, also watch the clip once with fresh eyes and look for anything in the background that gives away your location. Parents posting family videos may find our guide to [kids' photos privacy](kids-photos-privacy.html) useful too.
+
+## FAQ
+
+### Does TikTok remove GPS location from videos?
+
+The copy viewers watch and download is re-encoded by TikTok, so it usually doesn't carry your original GPS data. TikTok doesn't publicly confirm that it strips all metadata, though, and it still receives your original file. Remove location before uploading if it matters.
+
+### Can someone find my location from a TikTok video?
+
+Not usually from the downloaded file's metadata. They can still work it out from a location tag, from landmarks and signs in the video, from location-based feeds such as Nearby or Local if your post is public, or from patterns across your videos.
+
+### Does TikTok add metadata to videos?
+
+Yes, in some cases. TikTok says it attaches Content Credentials to AI-generated content made with its tools, which stays on downloaded copies, and downloads normally carry a visible TikTok watermark. Ordinary videos are re-encoded copies that may carry encoding details from TikTok's processing.
+
+### What's the easiest way to clean a video before posting on TikTok?
+
+Use a metadata cleaner that runs on your device, such as GetFileClean, to remove location, dates and device details from the MP4 or MOV file, then upload the cleaned copy. Also turn off location for your camera so future clips start clean.
