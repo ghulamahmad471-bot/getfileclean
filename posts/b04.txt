@@ -365,7 +365,7 @@ Exporting to PDF usually copies the title and author into the PDF properties and
 
 ## Also check the file name
 
-Use a clear, neutral file name like "FirstName-LastName-Resume.pdf" rather than "resume-v7-final-for-acme.pdf". File names aren't metadata, but recruiters see them.
+Use a clear, neutral file name like "FirstName-LastName-Resume.pdf" rather than "resume-v7-final-for-acme.pdf". File names aren't metadata, but recruiters see them. If you apply or post through LinkedIn, see what happens to [LinkedIn image and document metadata](linkedin-image-metadata.html).
 
 ## Photos on CVs
 

@@ -218,3 +218,105 @@ Yes, in some cases. TikTok says it attaches Content Credentials to AI-generated 
 ### What's the easiest way to clean a video before posting on TikTok?
 
 Use a metadata cleaner that runs on your device, such as GetFileClean, to remove location, dates and device details from the MP4 or MOV file, then upload the cleaned copy. Also turn off location for your camera so future clips start clean.
+
+=== linkedin-image-metadata
+title: LinkedIn Image Metadata: Does LinkedIn Remove EXIF from Photos and Documents?
+cat: Sharing & Social Media
+kw: linkedin image metadata, does linkedin remove exif, linkedin pdf metadata, linkedin document post metadata, linkedin resume metadata
+desc: LinkedIn image metadata explained: what happens to EXIF and GPS in photos, why PDFs, resumes and messages are riskier, and how to clean files before posting.
+---
+Short answer: **LinkedIn is widely reported to remove EXIF data, including GPS location, from the photos people see in posts and on profiles. Don't expect the same for documents.** A PDF, Word file or slide deck can still carry your name, your employer and your editing software when someone else opens it. LinkedIn image metadata is therefore the smaller worry for most people. The resume or PDF carousel you share next to it deserves more attention.
+
+LinkedIn doesn't publish a technical list of what it strips, so this guide separates what LinkedIn says, what others report, and what you can check for yourself.
+
+## LinkedIn image metadata at a glance
+
+- **Photo in a post, profile photo or banner:** the public copy is reported to lose EXIF and GPS, but LinkedIn still receives your original.
+- **PDF, Word or PowerPoint post:** document properties may remain, so always clean it first.
+- **Resume sent with a job application:** assume it reaches the employer unchanged, so always clean it first.
+- **Photo or file in a message:** uncertain, and some reports say the data is kept, so always clean it first.
+
+## Photos in posts and on your profile
+
+A phone photo can hold GPS coordinates, the date and time, the phone model and camera settings. LinkedIn resizes and compresses images for its feed, and that process normally leaves the hidden data behind. Several privacy guides say EXIF is missing from the public copy.
+
+There are two limits to keep in mind:
+
+- **It isn't a promise.** We couldn't find a public LinkedIn page that guarantees EXIF removal, and most articles on the subject don't show their tests. Processing can change without notice.
+- **LinkedIn gets the original.** Any stripping happens after you upload. LinkedIn's privacy policy says it collects the data you provide, post or upload to its services. If you don't want LinkedIn to have a location, remove it before the upload.
+
+Removing EXIF also does nothing about what's visible in the picture. Office photos are a classic problem: ID badges, whiteboards, open laptop screens and visitor lists are all readable when somebody zooms in.
+
+## Content Credentials: metadata LinkedIn shows on purpose
+
+Some metadata is kept and displayed. In May 2024 LinkedIn announced that it was adopting **C2PA Content Credentials**, a standard that records where an image or video came from. Members see a small icon on supported media and can open it to view details such as the source and whether AI was used.
+
+In October 2025 Digital Camera World reported that LinkedIn was also rolling out support for photographers who attach their name to an image with Adobe's Content Authenticity app.
+
+This helps if you want credit for your work. It can be a surprise if you edited a picture with an AI tool and didn't know that the export included credentials. Our guide to [AI images and Content Credentials](ai-images-metadata-content-credentials.html) explains what they contain. Cleaning a file can remove credentials, so keep them when you need to show authorship, and follow LinkedIn's rules and your employer's policy on disclosing AI content.
+
+## Document posts: the bigger metadata risk
+
+LinkedIn lets you post PDF, DOC, DOCX, PPT and PPTX files of up to 100 MB and 300 pages. These are the swipeable "carousel" posts. Two things make them different from photos:
+
+- **People can download them.** Guides to the feature, including one dated October 2026, say that anyone who can see the post can save the document as a PDF, and that the author can't switch this off.
+- **You can't swap the file later.** You can edit the text of the post, but replacing the document means deleting the post and publishing it again. You lose its reactions and comments.
+
+A document's properties can include:
+
+- the author's name, often taken from a computer or Office account
+- the company name, sometimes a previous employer or a client
+- the original title, such as "Pitch for Client X v7"
+- the program that made the file, and the creation and editing dates
+
+We can't confirm exactly which of these fields survive LinkedIn's processing for each file type. Since the file is meant to be downloaded and a mistake can't be quietly fixed, assume that they do. Converting a Word or PowerPoint file to PDF yourself also lets you check exactly what readers will get, without leftover comments or speaker notes.
+
+## Resumes and job applications
+
+A resume goes straight to a person who is evaluating you, so its hidden details matter more. The file may show your current employer in the **Company** field, a title written for a different job, or a template author's name. We cover this in detail in [how to clean resume and CV metadata](resume-cv-metadata.html).
+
+LinkedIn can also store resumes you've used before. Guides describe it keeping the four most recent uploads. To review them, look under **Jobs > Preferences > Resumes and application data**, or search LinkedIn's settings for "job application settings". Menu names vary between the app and the website. Deleting a saved resume there doesn't pull back copies you've already sent.
+
+If you pin a resume to the **Featured** section of your profile, people who can view that section can open and download it. Remove your home address and phone number from that version as well as the metadata.
+
+## Photos and files in LinkedIn messages
+
+Direct messages are the least certain area. At least one metadata software company has claimed that photos sent in LinkedIn messages keep their full EXIF data, including GPS. It didn't publish its test files, so treat that as a warning and not as proof. The sensible approach is the same either way: clean anything you send privately, especially to people you've only met online.
+
+## How to remove metadata before posting on LinkedIn
+
+1. **Finish the file first.** Accept or reject tracked changes, delete comments and speaker notes, then export to PDF if that's the format you'll share.
+2. **Clean the copy.** Open the free [metadata remover](../index.html) from GetFileClean and add your photos, PDFs or Office files. They're processed in your browser and aren't uploaded to a server.
+3. **Check the result.** Review what was found, then download the clean version. For a PDF, you can also open **File > Properties** in a PDF reader and confirm that the author is gone. See [PDF author, creator and producer](pdf-author-creator-producer.html) for what each field means.
+4. **Rename the file.** Use something neutral, such as `annual-report-summary.pdf`. LinkedIn also asks for a document title that readers will see, so write that one with care.
+5. **Upload the clean copy** and not the original sitting next to it.
+
+## How to test LinkedIn yourself
+
+You don't have to rely on anyone's claims, including ours. It takes about five minutes:
+
+1. Pick a harmless photo that has location data, or a test PDF with a made-up author name.
+2. Post it with the visibility set as narrowly as LinkedIn allows.
+3. Save the image or download the document from the post, ideally from another account that can see it.
+4. Open the saved copy in a metadata viewer and compare it with the original. Our guide on [how to check file metadata](how-to-check-file-metadata.html) shows how on each device.
+5. Delete the test post.
+
+Use a photo taken somewhere public, never at home, in case the location survives.
+
+## FAQ
+
+### Does LinkedIn remove EXIF data from photos?
+
+The public copies of post and profile photos are widely reported to have EXIF data removed, GPS included. We found no official LinkedIn guarantee, and LinkedIn still receives your original file, so clean sensitive photos before you upload them.
+
+### Can people see who created a PDF I post on LinkedIn?
+
+Possibly. Viewers can download document posts, and the author, title and software fields may still be inside the file. Clear the PDF's properties before you post it, because you can't replace the document afterwards.
+
+### Does LinkedIn show where my photo was taken?
+
+LinkedIn doesn't normally display a photo's GPS coordinates to viewers. People may still work out the place from the background, from your caption or from the location listed on your profile.
+
+### What should I use to clean files for LinkedIn?
+
+Use a metadata cleaner that handles both images and documents and works on your own device. GetFileClean covers common photo formats, PDFs and Office files in the browser. Check the cleaned copy once before you post it.
