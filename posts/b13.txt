@@ -320,3 +320,103 @@ LinkedIn doesn't normally display a photo's GPS coordinates to viewers. People m
 ### What should I use to clean files for LinkedIn?
 
 Use a metadata cleaner that handles both images and documents and works on your own device. GetFileClean covers common photo formats, PDFs and Office files in the browser. Check the cleaned copy once before you post it.
+
+=== signal-photo-metadata
+title: Signal Photo Metadata: Does Signal Remove EXIF and Location?
+cat: Sharing & Social Media
+kw: signal photo metadata, does signal remove exif, signal send photo as file, signal photo location, signal desktop metadata
+desc: Signal photo metadata explained: when Signal strips EXIF and GPS from pictures, why photos sent as files are different, and how to check before you send.
+---
+Short answer: **Signal removes EXIF data, including GPS location, from photos sent the normal way, according to its Android code and user reports. A photo sent as a file is a different case: expect it to arrive with everything still inside.** Signal photo metadata therefore depends less on the app than on which button you tap.
+
+This guide covers what is known about each way of sending, what encryption does and doesn't do for you, and how to test it yourself.
+
+## Encryption and metadata are separate things
+
+Signal's end-to-end encryption keeps outsiders, including Signal itself, from reading your messages and photos in transit. It doesn't hide anything from the person you're writing to. They receive a decrypted copy, and if that copy contains GPS coordinates, they can read them.
+
+So the question isn't whether Signal is secure. It's whether you're happy for the recipient, and anyone they forward the file to, to see what's inside it. If you're new to the subject, start with [what EXIF data is](what-is-exif-data.html).
+
+## What happens to Signal photo metadata, by sending method
+
+- **Photo picker or in-app camera:** EXIF and GPS reported as removed
+- **Photo with High quality selected:** still processed, so EXIF should be removed too
+- **Photo sent through the File option:** original file, metadata included
+- **PDF, Word file or ZIP:** assume nothing is removed
+- **Video:** not clearly documented, so clean it first
+
+### Normal photos
+
+On Android, removal is a result of compression. A comment in Signal's open-source Android code, quoted in a 2026 analysis by the photo-sharing company Viallo, says that compressing every image "has the fun side effect of stripping all EXIF data". The same analysis found that Standard quality limits the longest side of a photo to 1,600 pixels, and High to 4,096.
+
+On iPhone, the history is less tidy. A bug report on Signal's GitHub page described photos sent from an iPhone 13 Pro on iOS 15.6.1 arriving with their precise location. A later reply on that report says "This is no longer an issue." Recent third-party guides also describe current iPhone versions as removing EXIF. We didn't find an official Signal support page that promises it.
+
+The lesson is that the protection is real but has had gaps. Keep the app updated, and don't let it be your only safeguard for a sensitive picture.
+
+### Photos sent as files
+
+Signal compresses normal photos, so people who want full quality often use the attachment menu's **File** option. That route is widely reported to deliver the original photo, which means its GPS position, capture time and phone model go along with it.
+
+It's the same trap as [sending a WhatsApp photo as a document](whatsapp-photo-metadata.html) or using Telegram's uncompressed mode. Try **High** quality first. If you really need the original file, clean it before you attach it.
+
+### Videos
+
+We couldn't find a clear, current statement about video metadata in Signal. Users report that the Android app converts many videos before sending, while the desktop app sent the same video without converting it. Conversion often drops hidden data, but it isn't a guarantee. Phone videos can store the place where you started recording, so use a [metadata remover for videos](metadata-remover-for-videos.html) first.
+
+### Documents
+
+A PDF, Word document or spreadsheet can carry your name, your company, editing dates, comments and tracked changes. Signal isn't known to edit documents, and you wouldn't want a messenger to change them. Clean these yourself every time.
+
+## Signal Desktop: watch the file name
+
+The desktop app has its own quirk. A report on Signal Desktop's GitHub page showed that when a recipient saved an image, the suggested name was the sender's original file name, such as `IMG_3841.jpg`. The mobile apps used a generic name starting with `signal-` and the date. A Signal developer replied that the behaviour "looks like" a regression, meaning an old bug that came back. We couldn't confirm whether it has been fixed since.
+
+A name like `IMG_3841.jpg` gives away little. `anna-smith-passport-old-flat.jpg` gives away a lot. Removing metadata doesn't change a file name, so rename files before sending them from a computer.
+
+There's also some disagreement about EXIF on desktop. One 2023 forum user said the desktop app didn't strip it, while newer guides say it does. Treat desktop as uncertain and clean files first.
+
+## How to send photos safely on Signal
+
+1. **Decide whether quality matters.** For everyday pictures, use the normal photo picker. To raise the quality, open your Signal settings and look for **Data Usage > Sent Media Quality**, then pick **High**. Menu names can vary by version.
+2. **Clean anything sensitive first.** Open the free [metadata remover](../index.html) from GetFileClean in your phone or computer browser and add your photos, videos or documents. They're processed on your device and never uploaded.
+3. **Rename the clean copy** if the file name says something about you.
+4. **Send the clean copy**, not the original next to it in your gallery. If you use the File option, double-check which one you picked.
+5. **Hide what the picture shows.** Signal's image editor has a blur tool that works on your own device. Signal says its automatic face detection doesn't catch every face, so check the result and blur the rest by hand, including house numbers and name badges.
+
+## How to test Signal yourself
+
+App behaviour changes, so a two-minute test tells you more than any article:
+
+1. Take a photo somewhere public with camera location turned on.
+2. Confirm that the original has GPS data, using our guide to [checking file metadata](how-to-check-file-metadata.html).
+3. Send it to a friend, or to **Note to Self** and open it on a linked device. Send it once as a photo and once as a file.
+4. Save both received copies and compare their details.
+
+Look at the location, the date taken and the camera model. A saved copy may show a new date because your device created a new file, which isn't the same as the original capture time.
+
+## What removing metadata won't hide
+
+- **The scene.** Street signs, views from a window and reflections can reveal a place without any GPS.
+- **A location you share on purpose.** Signal's **Location** attachment sends a map position. That's separate from photo metadata, and cleaning photos has no effect on it.
+- **Copies.** Disappearing messages and view-once media limit how long something stays in the chat, but they can't stop someone from photographing the screen.
+- **The sender.** Your contact still knows the message came from you.
+
+If you handle pictures from sources or vulnerable people, read [how journalists protect sources from metadata leaks](journalists-protect-sources-metadata.html) too.
+
+## FAQ
+
+### Does Signal remove location from photos?
+
+For photos sent through the normal photo picker, yes, according to Signal's Android code and recent reports for iPhone. Photos sent through the File option are reported to keep their GPS data, so remove it before you attach them.
+
+### Does High quality on Signal keep EXIF data?
+
+It shouldn't. High quality uses a larger size limit, but the photo is still processed. To be certain on your own phone, send yourself a test photo and check the saved copy.
+
+### Can Signal see the metadata in my photos?
+
+Photos are end-to-end encrypted, so Signal can't read their contents, and that includes any EXIF data left inside. The recipient can, and that's why cleaning still matters.
+
+### Do I need a metadata cleaner if I use Signal?
+
+Not for every casual snapshot. Use a metadata cleaner for full-quality photos sent as files, for videos and documents, and for any picture where a leaked location would cause real harm.

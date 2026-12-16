@@ -30,7 +30,7 @@
 - [x] twitter-x-image-metadata – Does X (Twitter) remove photo metadata?
 - [x] tiktok-video-metadata – TikTok videos and metadata
 - [x] linkedin-image-metadata – Does LinkedIn remove metadata from images and documents?
-- [ ] signal-photo-metadata – Signal and photo metadata
+- [x] signal-photo-metadata – Signal and photo metadata
 - [ ] imessage-photo-location – Does iMessage send photo location?
 - [ ] gmail-photo-metadata – Does Gmail remove metadata from attached photos?
 - [ ] etsy-listing-photos-metadata – Etsy listing photos and metadata

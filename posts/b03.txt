@@ -130,6 +130,7 @@ Clean your files first with GetFileClean, then send them uncompressed. You keep 
 ## Also check
 
 - [WhatsApp photo vs document](whatsapp-photo-metadata.html)
+- [Signal photo metadata](signal-photo-metadata.html)
 - [Why remove metadata before sharing](why-remove-metadata.html)
 
 === email-attachment-metadata
