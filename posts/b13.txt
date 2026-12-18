@@ -552,3 +552,132 @@ No. It removes the location from that shared copy. The capture date, phone model
 ### Does a screenshot remove the location?
 
 A screenshot is a new image, so it doesn't carry over the original photo's GPS data. You do lose quality, and anything visible on the screen is captured. A cleaned copy keeps the photo looking better.
+
+=== gmail-photo-metadata
+title: Gmail Photo Metadata: Does Gmail Remove EXIF and Location from Attached Photos?
+cat: Sharing & Social Media
+kw: gmail photo metadata, does gmail remove exif, gmail attachment location, send photos in gmail without location, gmail image metadata
+desc: Gmail photo metadata explained: when attached pictures keep EXIF and GPS, why phone tests disagree, and how to send photos without your location.
+---
+Short answer: **don't count on it. Gmail doesn't promise to remove metadata from attached photos, and a file attached on a computer should be treated as arriving complete, including any GPS location.** On phones the picture is mixed. Some people find that the location is missing from the received copy, but it may be the phone that removed it and not Gmail.
+
+Gmail photo metadata confuses people because the result depends on how the photo got into the email. Here is what is known, what isn't, and how to send a photo without giving away where it was taken.
+
+## Gmail photo metadata at a glance
+
+- **Attached from a computer:** expect everything to stay: location, date and camera model.
+- **Picked from an Android phone's gallery:** the location may be removed by Android before Gmail gets the photo. Other details can stay.
+- **Shared to Gmail from a gallery app:** results vary, and the location can be included.
+- **Sent from an iPhone:** depends on the sharing options you choose. Reports vary.
+- **Sent as a Google Drive link:** the recipient opens a file stored in Drive, so assume its metadata is still there.
+
+We couldn't find a Google help page that says Gmail strips photo metadata. Without that promise, the safe approach is to clean the photo first.
+
+## Why email is different from social media
+
+Social networks usually rebuild your photo when you upload it, making smaller versions for their feeds. The hidden [EXIF data](what-is-exif-data.html) is often lost along the way.
+
+Email has a different job. An attachment is a file being delivered, and the recipient normally expects the same file you sent. That's good for contracts and original photos, but it also means the GPS coordinates, capture time and phone model can travel with the picture. The same applies to other file types, as our guide to [email attachment metadata](email-attachment-metadata.html) explains.
+
+## Why phone tests give different answers
+
+Search for this topic and you'll find confident claims in both directions. Two tests published in late 2026 show why.
+
+**Android Police, October 2026.** The writer shared a photo from Samsung Gallery to Gmail and saved it as a draft by accident. Opened on a computer, the draft's attachment still had exact GPS coordinates. When the email was actually sent, the copy that arrived had none.
+
+**DigitBin, November 2026.** The writer emailed two geotagged photos between Android phones. The received copies kept their file names, sizes and camera details, but Google Photos showed no location. The writer couldn't say whether Gmail was responsible, because the photos were attached through a picker that may remove location itself.
+
+That last point matters. Android's built-in photo picker hides location from apps by default. Google has also begun rolling out a prompt that asks whether to include location info, and it remembers your choice for each app. So two people with different phones, or different answers to that prompt, can get different results.
+
+Two lessons follow:
+
+1. A missing location doesn't mean the photo is clean. The camera model and date can still be there.
+2. A saved draft can hold the full original, stored in your Google account, even if the sent copy is different.
+
+## How to send photos in Gmail without location
+
+### On a computer
+
+Gmail gives you no metadata option when you attach a file, so clean the photo first:
+
+1. Open the free [metadata remover](../index.html) from GetFileClean in your browser.
+2. Add the photos you want to send.
+3. Read the report to see whether they contain GPS data.
+4. Download the clean copies.
+5. In Gmail, click **Compose**, then **Attach**, and choose the clean copies.
+
+The photos are processed in your browser and never uploaded to us. Check the file name before you send, because it's easy to attach the original sitting next to the clean copy.
+
+### On an iPhone
+
+Apple documents a way to leave the location out when you share:
+
+1. Open the **Photos** app and select your photos.
+2. Tap the **Share** button, then **Options**.
+3. Turn off **Location**. You should see **Location Not Included**.
+4. Choose **Gmail** and send.
+
+This covers the location only. To remove the date and phone model too, clean the photo in Safari first and attach the copy from the **Files** app.
+
+### On Android
+
+1. Look for a location option on the share screen. Samsung Gallery, for example, has an **Include location data** switch. In the Android Police test it was on by default and reset for each share.
+2. If Android asks whether to include location info, choose **Don't include**.
+3. For a full clean, run the photo through a cleaner in your phone's browser and attach the downloaded copy.
+
+Our guide to [removing metadata from Android photos](remove-metadata-android-photos.html) has more detail.
+
+## What about photos placed inside the email?
+
+Gmail also lets you put a picture in the body of a message, for example by dragging it into the compose window. It looks like part of the text and not a separate file.
+
+Don't treat this as a privacy feature. The recipient can still right-click the photo and save it. We found no Google statement on what happens to the metadata of inline images, and the guides that make claims about it don't show tests.
+
+## Large photos become Google Drive links
+
+Personal Gmail accounts have a 25 MB attachment limit. Go over it and Gmail replaces the attachment with a Google Drive link. A batch of full-size phone photos can reach that quickly.
+
+A Drive link shares a stored file, so anyone allowed to download it could get the original with its metadata. Clean the photos before you attach them, and check who the link is shared with. Read more about [cloud storage links and metadata](cloud-storage-shared-links-metadata.html).
+
+Google Photos links work differently. Google says new links and albums leave out location details by default, and you can choose to include them.
+
+## Does confidential mode remove metadata?
+
+No. Gmail's confidential mode limits what people can do with a message. It can set an expiry date and stop recipients from forwarding, copying, printing or downloading it. Google warns that they can still take screenshots, and that harmful software may still copy the content.
+
+That makes it harder to save the photo, but nothing in Google's description says the hidden data is removed from it.
+
+## How to check what Gmail sent
+
+You can settle the question for your own phone or computer in five minutes:
+
+1. Take a test photo with location on, somewhere that isn't private.
+2. Email it to yourself the way you normally send photos.
+3. Open the email on a computer, hover over the attachment and click **Download**.
+4. Open the downloaded file in a metadata viewer and look for GPS coordinates, date and camera model.
+
+Check the downloaded file itself. A photo app that shows no map isn't proof that the location is gone. If you change phones or attach photos another way, test again.
+
+## Already sent a photo with your location?
+
+Gmail's **Undo Send** only works for up to 30 seconds, depending on your settings. After that, the copy in the other person's inbox is out of your control, and deleting it from your Sent folder won't remove it from theirs.
+
+Think about who has it and what it shows. A holiday photo sent to a relative is rarely a problem. If it's a picture of your home sent to a stranger, you could ask them to delete it, and send only clean copies from now on. Delete old drafts you don't need as well.
+
+## FAQ
+
+### Does Gmail remove EXIF data from photos?
+
+Not reliably. Google doesn't promise it, and attachments are generally delivered as files with their details intact. Some phone tests found the location missing, but camera details survived in at least one of them.
+
+### Can someone find my location from a photo I emailed?
+
+Yes, if the photo contains GPS coordinates and they reach the recipient. They show where the picture was taken, which may be your home. A photo without saved location has no coordinates to reveal, though its contents may still give clues.
+
+### Does Gmail reduce photo quality?
+
+Attached photos normally keep their quality. In DigitBin's test, the received files matched the originals in size. Some phones or apps may offer to shrink a photo before it's attached.
+
+### What is the safest way to email a photo?
+
+Run it through a metadata cleaner, check the report, and attach the clean copy. This works the same on any device and doesn't depend on how Gmail or your phone handles the file.

@@ -167,6 +167,8 @@ Because GetFileClean runs in your browser, confidential attachments never pass t
 
 Metadata removal doesn't delete comments, tracked changes or hidden text inside documents. See [the risks of track changes and comments](track-changes-and-comments-risk.html).
 
+Sending pictures? Our guide to [Gmail photo metadata](gmail-photo-metadata.html) explains why results differ between phones and computers.
+
 === dating-app-photo-privacy
 title: Dating App Safety: Remove Photo Metadata Before You Share
 cat: Sharing & Social Media

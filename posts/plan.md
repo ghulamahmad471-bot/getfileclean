@@ -32,7 +32,7 @@
 - [x] linkedin-image-metadata – Does LinkedIn remove metadata from images and documents?
 - [x] signal-photo-metadata – Signal and photo metadata
 - [x] imessage-photo-location – Does iMessage send photo location?
-- [ ] gmail-photo-metadata – Does Gmail remove metadata from attached photos?
+- [x] gmail-photo-metadata – Does Gmail remove metadata from attached photos?
 - [ ] etsy-listing-photos-metadata – Etsy listing photos and metadata
 - [ ] shopify-product-image-metadata – Shopify product images and metadata
 - [ ] amazon-seller-images-exif – Amazon seller images: EXIF and file size tips
