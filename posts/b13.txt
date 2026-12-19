@@ -681,3 +681,121 @@ Attached photos normally keep their quality. In DigitBin's test, the received fi
 ### What is the safest way to email a photo?
 
 Run it through a metadata cleaner, check the report, and attach the clean copy. This works the same on any device and doesn't depend on how Gmail or your phone handles the file.
+
+=== etsy-listing-photos-metadata
+title: Etsy Listing Photos Metadata: Does Etsy Remove EXIF and Location?
+cat: Ecommerce & Business
+kw: etsy listing photos metadata, does etsy remove exif, etsy photo location, etsy unedited photo rule, etsy image metadata
+desc: Etsy listing photos metadata explained: what Etsy says about EXIF and GPS, how the unedited photo rule fits in, and how to clean shop photos before upload.
+---
+Short answer: **Etsy processes the photos you upload, so the copies shoppers see may not carry your original metadata. But we couldn't find an Etsy help page that promises to remove it.** If you photograph products at home, the safe habit is to remove the location yourself before you upload.
+
+Etsy listing photos metadata matters more than it used to, because Etsy now asks most sellers to include an unedited photo of the real item. That often means a picture straight from your phone, which is the kind of file most likely to contain GPS coordinates. This guide covers what is known, what isn't, and how to clean your photos while staying within Etsy's photo rules.
+
+## What Etsy listing photos metadata can reveal
+
+A photo taken on a phone or camera usually carries [EXIF data](what-is-exif-data.html). For an Etsy seller, that can include:
+
+- **GPS coordinates** of the place you took the photo, if location was on. For many small shops, that's home.
+- **Date and time**, which shows when the item was photographed.
+- **Phone or camera model**, and sometimes a camera serial number.
+- **Editing software**, and sometimes an author or copyright name you may not want linked to your shop.
+
+None of this helps a shopper choose your product.
+
+## Does Etsy remove EXIF data from photos?
+
+Etsy's help page on shop images doesn't mention EXIF or privacy. It does tell us a few useful things:
+
+- Etsy converts images to the sRGB colour profile.
+- Photos may look less sharp after upload because of compression.
+- Automatic rotation relies on camera information stored in the image file.
+
+The first two mean Etsy creates processed versions of your photo. Processing like this often drops metadata, and several privacy blogs say Etsy does exactly that. The ones we read didn't publish a test, so treat it as likely and not as a guarantee.
+
+The third point shows that Etsy's system reads at least some of the information inside your file. Even if the public copy is clean, the file you send may still reach Etsy with its details intact. We found no clear statement on how long the original is kept.
+
+## The places your original photo can still travel
+
+The listing page is only one route. Sellers often send the same pictures elsewhere:
+
+- **Custom order chats.** Progress photos sent by email or a messaging app may arrive as full originals.
+- **Other marketplaces.** If you cross-list, each site handles files its own way. See our guide to [eBay listing photos](ebay-listing-photos-metadata.html).
+- **Your own website, newsletter and social accounts.**
+- **Digital downloads.** Here the buyer receives a file, not a web preview.
+
+Cleaning the photo once, before it goes anywhere, covers all of them.
+
+## Etsy's unedited photo rule: is removing metadata allowed?
+
+In October 2026 Etsy announced that most listings need at least one unedited photo of the actual item against a real background. Its Help Center says a light box or white backdrop is fine. You can still crop or resize that photo, add a watermark or change its file format.
+
+There are exceptions for some product types. For example, print-on-demand sellers can use an authorised stock mockup. Etsy has reportedly planned proactive enforcement for early 2027, so check the current policy for your category.
+
+Where does metadata fit in? Etsy's Help Center article doesn't mention it either way. Removing hidden data doesn't change the item, the lighting, the colours or the background, so it's hard to see a conflict with a rule about how the picture looks. That is our reading, not a ruling from Etsy.
+
+Two sensible precautions:
+
+1. **Keep your originals.** Save the untouched photo in a private folder. If Etsy or a buyer ever questions a picture, the original with its date and camera details is useful support.
+2. **Don't use metadata removal to hide AI use.** Etsy requires you to disclose when an item is created with AI. Deleting a label from a file doesn't change that duty.
+
+### Do Etsy photos need special metadata?
+
+Some blog posts claim that an "August 2026 rule" forces sellers to add metadata to listing images. The version we checked linked to no Etsy source, and we found nothing in Etsy's own help pages to support it. You don't need to buy a tool for it.
+
+## How to remove metadata from Etsy photos before uploading
+
+1. Take your product photos and choose the ones you want.
+2. Make any crops or edits first, because editing apps can write new metadata when they save.
+3. Open the free [metadata remover](../index.html) from GetFileClean in your phone or computer browser.
+4. Add the whole set. The files are processed in your browser and aren't uploaded to us.
+5. Read the report to see whether any photo contained a location.
+6. Download the clean copies, or take the full batch as a ZIP.
+7. In Etsy, open **Shop Manager**, then **Listings**, and add the clean copies.
+
+JPG and PNG photos are normally cleaned without re-compressing, so you aren't adding quality loss before Etsy applies its own compression. JPGs with a rotation tag are turned upright first, so they shouldn't appear sideways once the tag is gone. iPhone HEIC photos are converted to a standard format in browsers that can open them.
+
+To stop the problem at the source, turn off location for your camera app while you shoot products. Our guides cover [iPhone](turn-off-location-iphone-camera.html) and [Android](turn-off-location-android-camera.html).
+
+## Etsy photo checks before you upload
+
+- **Format:** Etsy lists JPG, GIF, PNG, SVG and HEIC. Animated GIFs and transparent PNGs aren't supported, and transparent areas turn black.
+- **Size:** Etsy recommends at least 2000 pixels in width and height. Your first photo should be at least 635 pixels each way, or it may appear lower in search.
+- **File weight:** files over 1 MB may fail to upload, especially on a slow connection.
+- **What the picture shows:** look for parcel labels, house numbers, or reflections in glass and jewellery. No cleaner can remove those for you.
+
+## Selling digital downloads? Clean those too
+
+Printables, patterns and templates deserve the most care, because buyers download the file itself. Etsy allows up to five files per listing, each up to 20 MB, and doesn't say whether it alters them. Assume your buyer gets what you uploaded.
+
+A PDF pattern can carry your full legal name as its author, the name of your design app and the date you made it. If you trade under a shop name, check before you publish. Our guide to [removing metadata from a PDF](remove-metadata-from-pdf.html) shows how.
+
+Look at the file name as well. Etsy says buyers see the name exactly as you uploaded it, and you can't edit it afterwards.
+
+## Already uploaded photos with location?
+
+Don't panic. The public versions may well be clean. To check one:
+
+1. Open your listing on a computer and save the largest version of the photo.
+2. Open the saved copy in a metadata viewer.
+3. Look for GPS coordinates, dates and a camera model.
+
+If you find a location, upload a clean copy and then delete the old photo. Digital files are worth checking first, since they go directly to buyers.
+
+## FAQ
+
+### Can buyers see where my Etsy photos were taken?
+
+Not from the listing page itself. A location could only come from metadata in a saved copy, and Etsy's processing may remove that. A file you send directly, such as an emailed photo, is the bigger risk.
+
+### Does removing metadata hurt Etsy SEO?
+
+We found no Etsy guidance saying that EXIF data helps a listing rank. Etsy does say alt text lets outside search engines read your images and may help SEO. You can write up to 250 characters per image, so spend your time there.
+
+### Will a metadata cleaner make my photo count as edited?
+
+Etsy doesn't address this directly. A metadata cleaner removes hidden details and leaves the visible picture looking the same, and Etsy's rule is about changes to the photo. Keep the original in case you're asked.
+
+### Should I keep copyright information in my photos?
+
+That's your choice. A copyright tag can help identify your work, but it may be lost when a site processes the image. If you want visible credit, Etsy allows a watermark, even on the unedited photo.

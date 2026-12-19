@@ -36,6 +36,7 @@ GetFileClean handles JPG, PNG, WebP and GIF without re-compressing, so product d
 ## Related
 
 - [eBay listing photos](ebay-listing-photos-metadata.html)
+- [Etsy listing photos](etsy-listing-photos-metadata.html)
 - [Amazon product images](amazon-product-images-metadata.html)
 - [Does image metadata affect SEO?](does-image-metadata-affect-seo.html)
 
