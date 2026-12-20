@@ -799,3 +799,117 @@ Etsy doesn't address this directly. A metadata cleaner removes hidden details an
 ### Should I keep copyright information in my photos?
 
 That's your choice. A copyright tag can help identify your work, but it may be lost when a site processes the image. If you want visible credit, Etsy allows a watermark, even on the unedited photo.
+
+=== shopify-product-image-metadata
+title: Shopify Product Image Metadata: Does Shopify Remove EXIF and GPS?
+cat: Ecommerce & Business
+kw: shopify product image metadata, does shopify remove exif, shopify image exif, shopify image gps location, shopify ai image metadata
+desc: Shopify product image metadata explained: what happens to EXIF and GPS when you upload, where the original is kept, and how to clean photos for your store.
+---
+**Shopify product image metadata is often removed from the pictures shoppers see, but Shopify doesn't promise it.** Store owners and developers have reported that images served by Shopify lose hidden data such as EXIF and IPTC. The Shopify help pages we checked don't mention EXIF or GPS at all. Shopify also keeps the original file you uploaded.
+
+So the safe habit is simple: remove the location and device details before you upload. There is one important exception, for AI-generated images, which we cover below.
+
+## What a product photo can carry
+
+A photo taken on a phone or camera may include:
+
+- **GPS coordinates**, often your home, stockroom or studio
+- **Phone or camera model**, and sometimes a serial number
+- **The date and time** of the shot
+- **Editing software**, plus creator or copyright fields
+
+This is separate from what Shopify merchants usually call metadata. Alt text, meta titles and metafields live in your store, not inside the image file. Cleaning a photo doesn't touch any of them.
+
+## Does Shopify remove EXIF data?
+
+Here is what we could confirm in December 2026, and what we couldn't.
+
+**Confirmed by Shopify's documentation.** Shopify makes different sizes of each product image and serves the best format the shopper's browser supports. In other words, a shopper normally gets a processed copy, not your file.
+
+**Reported by users.** In a Shopify developer forum thread from May 2026, one person showed that an IPTC tag present in the original was missing from the version Shopify served. In July another developer tested two upload methods on a development store and said the XMP data was gone both times.
+
+**Changed recently.** Those reports were about the tag that marks AI-generated images, which Google wants sellers to keep. A Shopify representative replied in July, and again in September 2026, that the problem should now be fixed. The thread doesn't say exactly what is now kept: only the AI tag, or other hidden fields too.
+
+That last point matters. Older advice that "Shopify strips everything" may be out of date, so don't rely on it to hide your address.
+
+## Three places the hidden data can survive
+
+### 1. The original in your admin
+
+Shopify's Help Center says the download button in the file preview saves the original, unoptimized file. Anyone with access to your files, such as staff or a freelancer, may be able to download it. Apps with the right permissions can also request a temporary link to the original image.
+
+### 2. Images placed inside your theme code
+
+Shopify's developer documentation says image files in a theme's **assets** folder are served as they are, without resizing. That usually means logos and icons, but sometimes a developer adds a banner photo there. Clean those files first, because nothing suggests they are processed for you.
+
+### 3. Copies you send elsewhere
+
+The same photo often goes to a marketplace, an ad designer, a wholesale buyer or a customer by email. Each route treats files differently. See our guides to [Etsy listing photos](etsy-listing-photos-metadata.html) and [Amazon product images](amazon-product-images-metadata.html).
+
+## How to clean Shopify product photos before uploading
+
+1. Finish your crops and colour edits first, since editing apps can add new metadata when they save.
+2. Open the free [metadata remover](../index.html) from GetFileClean in your browser.
+3. Add the whole product set. Files are processed on your device and aren't uploaded to us.
+4. Check the report to see which photos contained a location or device name.
+5. Download the clean copies, or the full batch as a ZIP, and unzip it.
+6. Give each file a clear name, such as `blue-ceramic-mug-front.jpg`.
+7. In your Shopify admin, open **Products**, choose the product and add the clean images.
+
+JPG, PNG, WebP and GIF images are normally cleaned without re-compressing. HEIC photos are converted to JPG or PNG in browsers that can open them. Photos with a rotation tag are turned upright first.
+
+Keep your untouched originals in a private folder. They're useful if you ever need to prove you took a picture.
+
+## Don't clean AI-generated images you advertise on Google
+
+This is the exception. Google Merchant Center says all images created with generative AI must contain metadata showing that. It also tells sellers not to remove embedded tags such as the IPTC **DigitalSourceType** property.
+
+If you made a product picture with an AI tool and your products appear in Google Shopping:
+
+- **Don't run that image through any metadata cleaner.** A full clean removes the AI tag along with everything else, and that includes GetFileClean.
+- **Check what Shopify serves.** Save the image from your live product page, not from your computer, and look for the tag in a metadata viewer.
+- **If the tag is missing,** report it to Shopify Support and ask Google how to handle that image.
+
+Ordinary photos of real products don't need this tag. You can read more in our guide to [AI images and Content Credentials](ai-images-metadata-content-credentials.html).
+
+## How to fix images already in your store
+
+First, find out whether you have a problem. In **Content**, then **Files**, open a few phone photos, click the download button, and view the saved originals in a metadata viewer. Look for GPS fields.
+
+If you find a location:
+
+1. Clean the downloaded file.
+2. In the admin, go to **Content**, then **Files**.
+3. Click the **Replace** icon next to the file name and choose the clean copy. Shopify requires the same format, so replace a JPEG with a JPEG.
+4. Check the product page afterwards. Make sure the new image appears and the alt text is still there.
+
+Shopify says the file name stays the same after a replacement but the link changes. If you've pasted the old image link into an email or another website, update it there. Files are replaced one at a time, so start with photos taken at home.
+
+## Shopify image limits worth knowing
+
+- **File size:** up to 20 MB per image.
+- **Dimensions:** up to 5000 x 5000 pixels, or 25 megapixels.
+- **Recommended size:** 2048 x 2048 pixels for square product images.
+- **File names:** avoid ending a name with words like "small", "large" or "thumb", because Shopify may read them as a resize request.
+- **Alt text:** up to 512 characters, though Shopify recommends 125 or fewer.
+
+Removing metadata usually saves only a little space. If a photo is over the limit, resize it.
+
+## FAQ
+
+### Can customers see where my Shopify product photos were taken?
+
+Not on the product page itself. They would need to save an image that still contained GPS data and open it in a viewer. The version Shopify serves often has that data removed, but it isn't guaranteed, so clean the photo first.
+
+### Does removing EXIF hurt Shopify SEO?
+
+It's very unlikely. File names, alt text and useful page content matter far more. Our guide to [image metadata and SEO](does-image-metadata-affect-seo.html) explains what Google has said.
+
+### Should I add GPS data to product photos to rank locally?
+
+We wouldn't. Replies in Shopify's own community forum say geotagging product photos doesn't improve rankings, and it can expose your address. A Google Business Profile and a proper location page are better uses of your time.
+
+### Will a metadata cleaner delete my alt text?
+
+No. A metadata cleaner only changes the image file. Alt text is stored in your Shopify admin, so you add it after uploading: open the product, click the image and choose **Add alt text**.

@@ -34,7 +34,7 @@
 - [x] imessage-photo-location – Does iMessage send photo location?
 - [x] gmail-photo-metadata – Does Gmail remove metadata from attached photos?
 - [x] etsy-listing-photos-metadata – Etsy listing photos and metadata
-- [ ] shopify-product-image-metadata – Shopify product images and metadata
+- [x] shopify-product-image-metadata – Shopify product images and metadata
 - [ ] amazon-seller-images-exif – Amazon seller images: EXIF and file size tips
 - [ ] canva-export-metadata – Does Canva add metadata to exports?
 - [ ] photoshop-export-without-metadata – Export from Photoshop without metadata
