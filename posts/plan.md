@@ -35,8 +35,8 @@
 - [x] gmail-photo-metadata – Does Gmail remove metadata from attached photos?
 - [x] etsy-listing-photos-metadata – Etsy listing photos and metadata
 - [x] shopify-product-image-metadata – Shopify product images and metadata
-- [ ] amazon-seller-images-exif – Amazon seller images: EXIF and file size tips
-- [ ] canva-export-metadata – Does Canva add metadata to exports?
+- [x] amazon-seller-images-exif – Amazon seller images: EXIF and file size tips (skipped 2026-12-21: already covered by amazon-product-images-metadata)
+- [x] canva-export-metadata – Does Canva add metadata to exports?
 - [ ] photoshop-export-without-metadata – Export from Photoshop without metadata
 - [ ] lightroom-export-remove-gps – Lightroom: export photos without GPS
 - [ ] gimp-remove-exif – Remove EXIF in GIMP

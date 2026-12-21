@@ -913,3 +913,115 @@ We wouldn't. Replies in Shopify's own community forum say geotagging product pho
 ### Will a metadata cleaner delete my alt text?
 
 No. A metadata cleaner only changes the image file. Alt text is stored in your Shopify admin, so you add it after uploading: open the product, click the image and choose **Add alt text**.
+
+=== canva-export-metadata
+title: Canva Export Metadata: Does Canva Add Metadata to Your Downloads?
+cat: Sharing & Social Media
+kw: canva export metadata, does canva add metadata, canva pdf metadata, canva png metadata, canva ai content credentials
+desc: Canva export metadata explained: what Canva writes into PDF, PNG and JPG downloads, why the design name can leak, and how to check and clean files.
+---
+**Yes, Canva export metadata exists, but it is usually small, and it is mostly in PDFs.** A PDF downloaded from Canva typically names Canva as the creating software and copies your design name into the document title, along with creation and modification dates. PNG and JPG downloads are new images rendered by Canva, so they are generally much leaner than a photo straight from a phone. The part people forget is the design name: if your design is called "Acme invoice - DO NOT SEND v3", that title can travel inside the PDF to everyone who opens it.
+
+This guide explains what Canva downloads can carry, which parts matter, and how to check and clean a file before you send or upload it.
+
+## What Canva export metadata can include
+
+What ends up in a file depends on the format you pick in the download menu. Canva doesn't publish a full list of the fields it writes, so treat the points below as what to look for, then check your own files.
+
+### PDF downloads
+
+PDF is where Canva leaves the most hidden information. Fields commonly seen in Canva PDFs include:
+
+- **Creator and Producer:** usually "Canva", which tells anyone who checks the file properties how it was made.
+- **Title:** taken from your design name. This is the field most likely to embarrass you.
+- **Creation and modification dates:** when the file was generated.
+- **Accessibility tags:** Canva's help centre says PDFs downloaded with its digital preset, and not flattened, can include tags for assistive technology. These are useful and not a privacy problem.
+
+There is also a less obvious issue that applies to PDFs in general, not just Canva's. When you crop an image in a design, some PDF exports keep the whole original picture and simply hide the cropped parts. Anyone who extracts images from the PDF may see what you cropped out. If a photo includes something private outside the crop, such as a house number or a face, crop it in a photo editor before you place it in Canva.
+
+### PNG and JPG downloads
+
+When you download a PNG or JPG, Canva renders the design into a new image file. Camera details from photos you uploaded to Canva, such as GPS coordinates or the phone model, are not normally copied into that new image, because the export isn't the original photo. Even so, the output can still contain small technical chunks such as a colour profile or software information, and Canva can change its export pipeline at any time. If location privacy matters, check the downloaded file rather than assuming.
+
+### AI-generated images
+
+Canva is part of the Content Authenticity Initiative, the industry group behind Content Credentials (the C2PA standard for labelling how an image was made). We could not find Canva documentation saying that every image made with its AI tools carries Content Credentials when downloaded. Some AI image tools do embed these labels, and some platforms read them to show "AI info" tags. If you used Canva's AI features, open the file in a Content Credentials viewer or a metadata viewer to see what is actually there. Our guide to [AI images and Content Credentials](ai-images-metadata-content-credentials.html) explains what these labels contain.
+
+## Which parts actually matter?
+
+For most people, Canva metadata is not a big privacy risk. It doesn't usually reveal your home location the way a phone photo can. The fields worth caring about are:
+
+1. **The document title.** Internal design names, client names, draft numbers and jokes end up in the PDF title. Some PDF viewers show the title in the window or browser tab instead of the file name.
+2. **"Made with Canva" signals.** If you send a CV, a report or a client deliverable, the Creator and Producer fields show the tool you used. That's rarely a problem, but some designers and agencies prefer not to advertise their tools.
+3. **Dates.** Creation dates can contradict what you tell a client about when work was done.
+4. **Hidden cropped content in PDFs.** This is the only point that can expose genuinely private visual information.
+
+## How to check what your Canva file contains
+
+You don't need special software to look.
+
+- **On Windows:** right-click the file, choose **Properties**, then the **Details** tab. For PDFs, open the file in a PDF reader and look for **Document Properties** (often under the File menu).
+- **On a Mac:** open the file in Preview and choose **Tools > Show Inspector**.
+- **In the browser:** use a metadata viewer that reads the file locally. Our guide on [how to check file metadata](how-to-check-file-metadata.html) lists several ways.
+
+For PDFs specifically, look at Title, Author, Creator, Producer and the dates. Our explainer on [PDF Author, Creator and Producer fields](pdf-author-creator-producer.html) explains what each one means.
+
+## How to export from Canva with less metadata
+
+You can reduce what leaks before you even download.
+
+### 1. Rename the design first
+
+Because the PDF title comes from the design name, give the design a clean, client-safe name before downloading. Click the design name at the top of the editor, type the new name, and then download. A name like "Spring menu 2027" is fine; "Spring menu - client hates the logo" is not.
+
+### 2. Choose the right format
+
+- Use **PNG or JPG** for social posts, thumbnails and product images. These carry the least document-style metadata.
+- Use **PDF** for documents and print, but expect the title, software and date fields.
+- Use the **print PDF** option only when a printer asks for it, since print files are larger and may keep more detail.
+
+The exact names of the download options change from time to time, so look for them under **Share > Download** in the current Canva editor.
+
+### 3. Crop photos before uploading them to Canva
+
+To avoid the hidden-crop problem, crop sensitive photos in your phone's editor or a desktop app before you upload them, then place the already-cropped image in your design.
+
+### 4. Clean the downloaded file
+
+For the most reliable result, run the downloaded file through a [metadata remover](../index.html) before sending it. GetFileClean works in your browser, so the PDF or image never leaves your device. It can clear the title, creator, producer and date fields from PDFs, and remove hidden chunks from PNG and JPG files, without changing how the design looks. If you have a batch of social graphics, you can clean them all at once.
+
+After cleaning, check the file again using the steps above to confirm the fields are gone.
+
+## When to keep Canva metadata
+
+Not all metadata is bad. Keep it when:
+
+- **Accessibility matters.** Tags in a PDF help screen-reader users. If you rely on them, don't flatten the PDF, and check that your cleaning tool keeps the structure intact.
+- **You want AI labels to stay.** If you post AI-made images on platforms that expect disclosure, removing Content Credentials removes that label too. Decide which you want before you clean.
+- **Colour accuracy matters.** Colour profiles help images look the same on different screens. They contain no personal information.
+
+## Quick checklist before you send a Canva file
+
+- Rename the design to something you'd be happy for the recipient to read.
+- Pick PNG or JPG unless you really need a PDF.
+- Crop private details out of photos before uploading them to Canva.
+- Check the file properties of the download.
+- Remove leftover metadata with a cleaner if anything personal remains.
+
+## FAQ
+
+### Does Canva add my name to exported files?
+
+Canva PDFs commonly name Canva as the creator and producer and use your design name as the title. We haven't seen documentation saying Canva writes your account name as the Author, but fields can change, so check the Document Properties of your own PDF to be sure.
+
+### Does Canva remove EXIF data from photos I upload?
+
+Images you download from Canva are newly rendered, so the original photo's GPS and camera details normally aren't copied into a PNG or JPG export. Canva still stores the photo you uploaded in your account, so clean sensitive photos before uploading if you don't want that data stored anywhere.
+
+### Can people tell a file was made in Canva?
+
+Often, yes. The Creator or Producer field of a Canva PDF usually says "Canva". A metadata cleaner can clear those fields, though design style alone sometimes gives it away.
+
+### Is it safe to use an online metadata cleaner on client designs?
+
+It depends on the tool. Many online tools upload your file to a server. GetFileClean processes files inside your browser instead, so client work stays on your computer. See our guide to [PDF metadata](pdf-metadata-explained.html) for more on what PDFs store.
