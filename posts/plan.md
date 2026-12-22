@@ -37,7 +37,7 @@
 - [x] shopify-product-image-metadata – Shopify product images and metadata
 - [x] amazon-seller-images-exif – Amazon seller images: EXIF and file size tips (skipped 2026-12-21: already covered by amazon-product-images-metadata)
 - [x] canva-export-metadata – Does Canva add metadata to exports?
-- [ ] photoshop-export-without-metadata – Export from Photoshop without metadata
+- [x] photoshop-export-without-metadata – Export from Photoshop without metadata
 - [ ] lightroom-export-remove-gps – Lightroom: export photos without GPS
 - [ ] gimp-remove-exif – Remove EXIF in GIMP
 - [ ] python-remove-exif – Remove EXIF data with Python (Pillow)

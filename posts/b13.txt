@@ -1025,3 +1025,108 @@ Often, yes. The Creator or Producer field of a Canva PDF usually says "Canva". A
 ### Is it safe to use an online metadata cleaner on client designs?
 
 It depends on the tool. Many online tools upload your file to a server. GetFileClean processes files inside your browser instead, so client work stays on your computer. See our guide to [PDF metadata](pdf-metadata-explained.html) for more on what PDFs store.
+
+=== photoshop-export-without-metadata
+title: Photoshop Export Without Metadata: Settings That Strip EXIF and XMP
+cat: Photo Privacy
+kw: photoshop export without metadata, photoshop remove metadata, photoshop export as metadata none, save for web metadata, photoshop remove exif
+desc: Photoshop export without metadata: which Export As, Quick Export and Save for Web settings strip EXIF, GPS and XMP, and why Save a Copy keeps everything.
+---
+**To do a Photoshop export without metadata, use File > Export > Export As and set Metadata to None.** For one-click exports, set the same thing once in the Quick Export preferences. If you prefer the old dialog, File > Export > Save for Web (Legacy) also has a Metadata menu with a None option. What you should not use is File > Save a Copy (or the older Save As to JPEG), because those commands keep the camera data, GPS location, keywords and Photoshop's own editing history inside the file.
+
+This guide walks through each export route, what it keeps, and how to confirm the result before you share the image.
+
+## Why Photoshop files carry so much metadata
+
+When you open a photo in Photoshop, everything the camera or phone wrote stays with the document: EXIF fields such as camera model, lens, exposure and date, GPS coordinates if location was on, and sometimes a serial number. Photoshop then adds its own information in XMP, the Adobe-designed metadata format. That can include the software version, creation and modification dates, an editing history log if you turned it on, and a list called "document ancestors" that records IDs of files placed into the document. On heavily reused templates that list can grow to thousands of entries and noticeably bloat small JPEGs.
+
+None of this is visible in the picture. It travels silently unless the export command you choose drops it. If you want background on the format, see [what XMP metadata is](what-is-xmp-metadata.html).
+
+## Method 1: Export As with Metadata set to None
+
+Export As is Adobe's recommended way to produce web and share copies, and it gives you a direct metadata choice.
+
+1. Open your image and choose **File > Export > Export As**.
+2. Pick **JPG** or **PNG** (GIF is also offered) under File Settings.
+3. Find the **Metadata** setting. It has two choices: **None** and **Copyright and Contact Info**. Choose **None**.
+4. Under Color Space, decide whether to tick **Convert to sRGB** (recommended for web) and **Embed Color Profile**. A colour profile is not personal data, but leaving it out makes the file slightly smaller. Our note on [ICC colour profiles](icc-color-profile.html) explains when to keep it.
+5. If you see a **Content Credentials** section, choose **None** unless you deliberately want to attach them (more on that below).
+6. Click **Export** and save the file.
+
+With Metadata set to None, the camera EXIF, GPS coordinates and the document ancestors list are not written to the exported file. The exact layout of the Export As window has changed across Photoshop releases, and newer versions offer a "Use legacy Export As" preference, so the setting may sit in a slightly different place in your version. Look for the word "Metadata".
+
+## Method 2: Quick Export with metadata turned off
+
+Quick Export saves a copy in one click using defaults you set once.
+
+1. Open **Edit > Preferences > Export** on Windows, or **Photoshop > Preferences > Export** on a Mac.
+2. Choose the Quick Export format: PNG, JPG or GIF.
+3. Untick the option to include **Copyright and Contact Info** in Quick Export metadata.
+4. Choose whether to convert to sRGB.
+5. Click OK. From now on, **File > Export > Quick Export as PNG/JPG** uses these settings.
+
+Because Quick Export never shows a dialog, it is easy to forget what it was set to. If you share a lot, check the preference once and then spot-check a file.
+
+## Method 3: Save for Web (Legacy)
+
+Save for Web is older but still available under **File > Export > Save for Web (Legacy)**. Many people prefer it for precise JPEG compression.
+
+1. Choose **File > Export > Save for Web (Legacy)**.
+2. Pick the output format (JPEG, PNG-8, PNG-24 or GIF).
+3. Open the **Metadata** menu on the right. The options are **None**, **Copyright**, **Copyright and Contact Info**, **All Except Camera Info** and **All**.
+4. Choose **None** to strip everything Photoshop can control. "All Except Camera Info" sounds safe, but it is meant to drop camera settings while keeping descriptive and copyright fields, so it is not the right choice for privacy.
+5. Click **Save**.
+
+## What not to use: Save a Copy and Save As
+
+**File > Save a Copy** (and Save As in older versions) writes a full-quality JPEG, PNG or TIFF but keeps the document's metadata. That means GPS coordinates, camera details and XMP history go along with it. These commands are designed for archiving and print workflows, where keeping metadata is usually what you want.
+
+If you have already sent files made with Save a Copy, the metadata is in those copies. You can still clean the originals before the next share using one of the methods here or a separate tool.
+
+## Content Credentials: the newer layer of metadata
+
+Recent Photoshop versions can attach **Content Credentials**, a C2PA record of who made an image and which tools were used. Adobe's help page describes three choices in Export As: publish the credentials to Adobe's cloud, attach them to the file, or **None**. Adobe says only JPG and PNG currently support them.
+
+If you used generative AI features, Photoshop may record that in the credentials. Whether a label can be switched off for AI-assisted edits depends on your version and Adobe's policy, so check the exported file rather than assuming. Our guide to [AI images and Content Credentials](ai-images-metadata-content-credentials.html) explains what these records contain and which platforms read them.
+
+## How to check that your export is clean
+
+Never assume a setting worked. Check the exported file, not the open PSD.
+
+- **In Photoshop:** open the exported JPEG and choose **File > File Info**. The Camera Data and GPS sections should be empty.
+- **On Windows:** right-click the file, choose **Properties > Details**, and look at Camera, GPS and Origin.
+- **On a Mac:** open the file in Preview and choose **Tools > Show Inspector**, then look for EXIF and GPS tabs.
+- **In a browser:** use a viewer that reads the file locally. Our guide on [how to check file metadata](how-to-check-file-metadata.html) lists options for every device.
+
+If anything remains, such as a stray Software tag or a Content Credentials record, you can run the file through a [metadata remover](../index.html) like GetFileClean as a final step. It works in your browser, so the image is not uploaded anywhere, and it removes EXIF, GPS, XMP and embedded thumbnails without recompressing the picture.
+
+## Exporting many files without metadata
+
+For batches, you have a few options:
+
+- **Export As on several layers or artboards:** select them in the Layers panel, right-click and choose Export As. The Metadata setting applies to all of them.
+- **Actions and Batch:** record an action that runs Quick Export or Export As with metadata off, then run it with **File > Automate > Batch**. Test on a couple of files first and check the results.
+- **Image Processor:** the Image Processor script (File > Scripts > Image Processor) is convenient for resizing, but it saves files rather than exporting them, so expect metadata to be kept unless you clean the output afterwards.
+- **Clean after export:** if you already have a folder of exports, a bulk cleaner is often faster. See [how to remove metadata from many files at once](bulk-remove-metadata.html).
+
+## When to keep some metadata
+
+Stripping everything is right for photos of your home, family, clients' premises or anything posted publicly. Photographers selling or licensing work may prefer **Copyright and Contact Info**, which keeps their name and rights notice while dropping camera details and location. Our article on [copyright metadata for photographers](photographers-copyright-metadata.html) covers that trade-off. Keep your full-metadata master PSD or TIFF privately, and only export the trimmed version.
+
+## FAQ
+
+### Does Photoshop Export As remove EXIF data?
+
+Yes, when Metadata is set to None. Export As then leaves out camera EXIF, GPS location and most XMP. With "Copyright and Contact Info" it keeps only those fields. Always confirm by opening the exported file's properties.
+
+### Does Save for Web remove GPS location?
+
+Yes, if you choose None (or Copyright, or Copyright and Contact Info) in its Metadata menu. Choosing All keeps the GPS coordinates. "All Except Camera Info" is not a reliable privacy setting.
+
+### Why is my exported JPEG still large after removing metadata?
+
+Metadata is usually a small part of file size, unless the document had a huge "document ancestors" list. The rest comes from pixel dimensions and JPEG quality. Reduce the image size or quality in the export dialog to shrink it further.
+
+### Do I need a separate metadata cleaner if I use Photoshop?
+
+Not always. Export As with Metadata set to None handles most cases. A separate metadata cleaner is useful when you receive files exported by someone else, used Save a Copy by mistake, or want to strip Content Credentials and leftover tags that Photoshop's settings don't control.
