@@ -1111,7 +1111,7 @@ For batches, you have a few options:
 
 ## When to keep some metadata
 
-Stripping everything is right for photos of your home, family, clients' premises or anything posted publicly. Photographers selling or licensing work may prefer **Copyright and Contact Info**, which keeps their name and rights notice while dropping camera details and location. Our article on [copyright metadata for photographers](photographers-copyright-metadata.html) covers that trade-off. Keep your full-metadata master PSD or TIFF privately, and only export the trimmed version.
+Stripping everything is right for photos of your home, family, clients' premises or anything posted publicly. Photographers selling or licensing work may prefer **Copyright and Contact Info**, which keeps their name and rights notice while dropping camera details and location. Our article on [copyright metadata for photographers](photographers-copyright-metadata.html) covers that trade-off. Keep your full-metadata master PSD or TIFF privately, and only export the trimmed version. If you edit in Lightroom first, see how to do a [Lightroom export without GPS](lightroom-export-remove-gps.html).
 
 ## FAQ
 
