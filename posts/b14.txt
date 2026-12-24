@@ -107,3 +107,120 @@ Yes, as a backup. A metadata cleaner helps with files that skipped your preset, 
 ### Do Instagram and Facebook remove GPS from Lightroom exports anyway?
 
 Large social networks generally strip location from the public copy of an image, but that does not cover email, cloud links, forums, client galleries or marketplaces. Removing GPS at export is the safer habit, because it works wherever the file goes.
+
+=== gimp-remove-exif
+title: Remove EXIF in GIMP: Export Photos Without Metadata or GPS
+cat: Photo Privacy
+kw: gimp remove exif, gimp export without metadata, gimp remove gps from photo, gimp save exif data option, gimp export policies
+desc: Remove EXIF in GIMP by unticking Save Exif, XMP, IPTC and thumbnail when you export, set Export Policies as defaults, then check the file before sharing.
+---
+**To remove EXIF in GIMP, open your photo, choose File > Export As, pick JPEG, PNG or WebP, and in the export options untick Save Exif data, Save XMP data, Save IPTC data and Save thumbnail before clicking Export.** The new file leaves out the camera model, capture time and GPS coordinates. Your original stays untouched, so you are only cleaning the copy you share. To make this the default for every export, change the Export Policies in GIMP's Preferences.
+
+The steps below are for GIMP 3.0 and 3.2, with notes for the older 2.10 release. Labels move a little between versions, but the options have kept the same names for years.
+
+## What GIMP keeps from your original photo
+
+GIMP does not throw away metadata when you open an image. The GIMP manual says JPEG, PNG, TIFF and WebP files keep their existing metadata, and by default GIMP writes it back into the exported file. That includes:
+
+- **Exif:** camera make and model, lens, exposure settings, date and time, and, on most phone photos, GPS latitude, longitude and altitude.
+- **XMP:** editing history, software names and document IDs. GIMP can add its own XMP fields that record the GIMP version and platform used.
+- **IPTC:** captions, keywords, creator name and copyright notes, if anyone filled them in.
+- **Thumbnail:** a small preview image stored inside the Exif block.
+- **Comment:** a short text comment, which GIMP fills with "Created with GIMP" on new images unless you change it.
+
+So cropping a photo or resizing it in GIMP does not remove its location. If the original had GPS data, a default export usually still does. Our guide to [hidden GPS location in photos](hidden-gps-location-in-photos.html) shows how precise those coordinates can be.
+
+## How to remove EXIF in GIMP when exporting
+
+1. Open the photo with **File > Open**. If GIMP asks whether to rotate the image to match its Exif orientation, choosing **Rotate** is fine. The pixels are turned, so the picture still displays the right way up without the orientation tag.
+2. Make your edits as usual.
+3. Choose **File > Export As** (Shift+Ctrl+E on Windows and Linux, Shift+Cmd+E on a Mac).
+4. Type a new file name ending in .jpg, .png or .webp, or pick the type from the file type list, and click **Export**.
+5. The format's options dialog opens. For JPEG, expand **Advanced Options** if the metadata boxes are hidden.
+6. Untick these boxes:
+   - **Save Exif data**
+   - **Save XMP data**
+   - **Save IPTC data**
+   - **Save thumbnail**
+7. Optionally untick **Save comment**. Untick **Save color profile** only if you know you do not need it (see below).
+8. Click **Export**.
+
+Do not skip the thumbnail box. The GIMP manual notes that Save thumbnail stores the preview as part of the Exif metadata and also saves certain Exif tags even when Save Exif data is off. Leaving it ticked means the file is not as clean as you think.
+
+### PNG and WebP exports
+
+The PNG dialog has the same Exif, XMP, IPTC, thumbnail, colour profile and comment boxes, plus two more: **Save resolution**, which stores the pixels-per-inch value, and **Save creation time**, which records when the file was saved. Neither reveals your location, but untick Save creation time if the date itself is sensitive. WebP export offers a similar list. For more on what these formats hold, see our guides on [removing metadata from PNG](remove-metadata-png.html) and [removing metadata from WebP](remove-metadata-webp.html).
+
+### Should you keep the colour profile?
+
+An ICC colour profile describes how colours should be displayed. It says nothing about you, your camera's location or the time you took the photo, so keeping it is usually safe and helps colours look right, especially for wide-gamut photos. Our article on the [ICC colour profile](icc-color-profile.html) explains when removing it changes how an image looks.
+
+## Make "no metadata" the default in GIMP
+
+If you export images for the web often, set it once instead of unticking boxes every time:
+
+1. Open **Edit > Preferences** (on a Mac, **GIMP > Settings** or **Preferences**, depending on your version).
+2. Choose **Image Import & Export**.
+3. Under **Export Policies**, untick:
+   - Export Exif metadata by default when available
+   - Export XMP metadata by default when available
+   - Export IPTC metadata by default when available
+   - Export the image's thumbnail by default
+4. Optionally untick **Export the image's comment by default**.
+5. Click **OK**.
+
+The boxes in each export dialog still override these defaults for a single file, so you can tick Save Exif data when you do want to keep camera details, for example on a photo for a client.
+
+## Removing only the GPS location in GIMP
+
+GIMP's **Image > Metadata > Edit Metadata** window has a **GPS** tab with latitude, longitude and altitude fields. In principle you can clear them and click **Write Metadata**. In practice this is less reliable than skipping Exif entirely. The manual points out that Write Metadata does not save anything to a file on its own, and users have reported GPS editing bugs in past versions. The editor also cannot change most Exif fields.
+
+If you want to keep the camera details but lose the location, the safer route is to export with Exif turned on and then remove GPS with a dedicated tool. You can then confirm the result with a viewer. GIMP's **Image > Metadata > View Metadata** shows the Exif, XMP and IPTC data of the open image, which is useful for seeing what the original holds before you export.
+
+## Exporting a completely fresh image
+
+There is another simple trick when you want nothing from the original carried over:
+
+1. Open the photo and select everything with **Select > All**.
+2. Choose **Edit > Copy Visible**.
+3. Choose **Edit > Paste as > New Image**.
+4. Export the new image.
+
+The pasted image starts without the source photo's camera data. GIMP may still add its own basic fields on export, so keep the metadata boxes unticked here too.
+
+## Overwrite and Save do not clean files
+
+Two common mistakes leave metadata in place:
+
+- **File > Save** writes GIMP's own XCF format, which is meant for editing, not sharing. Never send an XCF when you mean to share a photo.
+- **File > Overwrite** replaces the original with the export settings last used. If those included Exif, the overwritten file keeps it. Use Export As with a new name instead, so you have both the original and a clean copy.
+
+Also remember that GIMP works one image at a time. For a folder of photos, batch plugins exist, but a dedicated tool is quicker. Our guide to [bulk metadata removal](bulk-remove-metadata.html) covers the options.
+
+## Check the exported file
+
+Always check the exported copy rather than trusting the dialog:
+
+- **Windows:** right-click the file, choose **Properties > Details**, and look for camera and GPS fields.
+- **Mac:** open the file in Preview, choose **Tools > Show Inspector**, and look for an Exif or GPS tab.
+- **Linux:** run `exiftool photo.jpg` in a terminal if ExifTool is installed, or reopen the file in GIMP and use View Metadata.
+
+If anything is left behind, or you have older exports to fix, run them through a free [metadata remover](../index.html) such as GetFileClean. It cleans JPEG, PNG, WebP and other files directly in your browser without uploading them, and it handles several files at once.
+
+## FAQ
+
+### Does GIMP remove EXIF data by default?
+
+No. By default GIMP preserves Exif, XMP and IPTC data from the image you opened and writes it into the exported file. You need to untick the metadata boxes in the export dialog or change the Export Policies in Preferences.
+
+### Why does my GIMP export still show some Exif data?
+
+The most likely cause is that **Save thumbnail** was ticked. The GIMP manual says it saves certain Exif tags even when Save Exif data is off. Untick it as well, export again, and check the new file.
+
+### Does unticking Save Exif data remove GPS location?
+
+Yes. GPS coordinates are stored in the Exif block, so a file exported without Exif (and without the thumbnail) does not contain them. Captions or place names typed into IPTC or XMP fields are separate, so untick those boxes too.
+
+### Do I still need a metadata cleaner if I use GIMP?
+
+Not for every image, but a metadata cleaner is useful for photos you did not export yourself, for batches, and as a quick double-check before you post something sensitive.

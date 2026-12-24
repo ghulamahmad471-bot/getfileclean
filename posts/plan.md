@@ -39,7 +39,7 @@
 - [x] canva-export-metadata – Does Canva add metadata to exports?
 - [x] photoshop-export-without-metadata – Export from Photoshop without metadata
 - [x] lightroom-export-remove-gps – Lightroom: export photos without GPS
-- [ ] gimp-remove-exif – Remove EXIF in GIMP
+- [x] gimp-remove-exif – Remove EXIF in GIMP
 - [ ] python-remove-exif – Remove EXIF data with Python (Pillow)
 - [ ] metadata-in-ai-images-chatgpt – Do AI images from popular generators contain metadata?
 - [ ] remove-metadata-mkv-avi – Video metadata in MKV and AVI files
