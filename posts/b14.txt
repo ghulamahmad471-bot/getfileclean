@@ -224,3 +224,162 @@ Yes. GPS coordinates are stored in the Exif block, so a file exported without Ex
 ### Do I still need a metadata cleaner if I use GIMP?
 
 Not for every image, but a metadata cleaner is useful for photos you did not export yourself, for batches, and as a quick double-check before you post something sensitive.
+=== python-remove-exif
+title: How to Remove EXIF Data With Python (Pillow): Scripts That Work
+cat: Technical
+kw: remove exif data with python, pillow remove exif, python strip image metadata, remove gps from photo python, pillow save without metadata
+desc: Remove EXIF data with Python and Pillow: strip all metadata, delete only GPS, keep orientation and colour, clean a whole folder, then verify the result.
+---
+**The quickest way to remove EXIF data with Python is to open the photo with Pillow and save it again without passing the `exif` argument.** In current Pillow releases, `Image.save()` does not copy EXIF or XMP into the new JPEG, PNG or WebP file unless you ask it to. That one line is not the whole story, though: a plain re-save can rotate your photo sideways, drop its colour profile, keep a JPEG comment and lower the JPEG quality. This guide gives you scripts that handle those details, a version that removes only the GPS location, a batch loop for a folder, and a way to check the output.
+
+We tested every snippet below with Pillow 13. Pillow's defaults have changed over the years, so if you run an older version, check the result with the verification step at the end instead of assuming.
+
+## Install Pillow
+
+Pillow is the maintained fork of the old PIL library. Install it with pip:
+
+```
+pip install --upgrade pillow
+```
+
+Then confirm the version with `python -c "import PIL; print(PIL.__version__)"`.
+
+## The one-line answer and its catches
+
+```
+from PIL import Image
+
+with Image.open("photo.jpg") as img:
+    img.save("photo-clean.jpg")
+```
+
+This writes a new file with no EXIF block, so the camera model, capture time, serial number and GPS coordinates are gone. In our tests it also dropped XMP from JPEG and WebP files and the text chunks from PNG files. But it has four side effects you should know about:
+
+- **Orientation.** Phones often store a photo sideways and add an Orientation tag that tells viewers to rotate it. Remove the tag without rotating the pixels and the image shows up on its side. Our guide to the [EXIF orientation tag](exif-orientation-tag.html) explains why.
+- **Colour profile.** Pillow saves a JPEG without an ICC profile unless you pass one. Photos in a wide-gamut space such as Display P3 can look duller once the profile is gone. (PNG files kept their profile in our test.) The profile describes colours, not you, so it is usually safe to keep. See [ICC colour profiles](icc-color-profile.html) for the details.
+- **JPEG comments.** A comment stored in the JPEG survived a plain re-save in our test. Comments are rare, but some software writes names or notes there.
+- **Quality.** Saving a JPEG re-compresses it at Pillow's default quality of 75, which can be visibly softer than the original.
+
+## A better script: strip metadata, keep the picture intact
+
+This function fixes all four problems:
+
+```
+from PIL import Image, ImageOps
+
+def strip_metadata(src, dst):
+    with Image.open(src) as img:
+        icc = img.info.get("icc_profile")
+        fmt = img.format
+        # Rotate the pixels to match the Orientation tag
+        img = ImageOps.exif_transpose(img)
+        img.info.pop("comment", None)
+        options = {}
+        if icc:
+            options["icc_profile"] = icc
+        if fmt == "JPEG":
+            options["quality"] = 95
+        img.save(dst, format=fmt, **options)
+
+strip_metadata("photo.jpg", "photo-clean.jpg")
+```
+
+What each part does:
+
+1. `ImageOps.exif_transpose()` rotates or flips the pixels to match the Orientation tag, so the cleaned photo displays the right way up without needing the tag.
+2. The ICC profile is read before the image changes and passed back to `save()`, so colours stay the same.
+3. Removing `comment` from `img.info` stops Pillow from carrying the JPEG comment into the new file.
+4. `quality=95` is the top of Pillow's recommended range. Pillow also accepts `quality="keep"`, which reuses the original JPEG's quantisation tables, but it only works when the image is still the JPEG you opened. Because `exif_transpose()` returns a new image, use a number here.
+
+Re-encoding a JPEG always involves some loss. If you need byte-perfect pixels, a tool that edits the metadata without decoding the image, such as ExifTool, is the better choice. Our [ExifTool guide](exiftool-remove-metadata.html) shows the commands.
+
+## Remove only the GPS location with Python
+
+Sometimes you want to keep the camera settings and date but drop the location. GPS data sits in its own sub-section of EXIF (the GPS IFD), so you can delete just that entry:
+
+```
+from PIL import Image, ExifTags
+
+with Image.open("photo.jpg") as img:
+    exif = img.getexif()
+    print(exif.get_ifd(ExifTags.IFD.GPSInfo))  # see what is there
+    if ExifTags.IFD.GPSInfo in exif:
+        del exif[ExifTags.IFD.GPSInfo]
+    img.save("photo-nogps.jpg", exif=exif, quality=95,
+             icc_profile=img.info.get("icc_profile"))
+```
+
+In our test the saved file kept the Make and Orientation tags and had no GPS block. Two cautions:
+
+- XMP can hold its own copy of the location. Pillow does not write XMP unless you pass `xmp=`, so the code above drops it, but other tools may keep it.
+- Place names typed into IPTC or XMP caption fields are separate from the GPS coordinates. If a town name is itself sensitive, a full strip is safer.
+
+`ExifTags.IFD` and `ExifTags.Base` are in recent Pillow versions. On a very old version, use the raw tag number instead: `0x8825` for GPSInfo.
+
+## Clean a whole folder
+
+This loop cleans every JPEG, PNG and WebP in a folder and writes the results to a `clean` subfolder, leaving your originals untouched:
+
+```
+from pathlib import Path
+from PIL import Image, ImageOps
+
+src_dir = Path("photos")
+out_dir = src_dir / "clean"
+out_dir.mkdir(exist_ok=True)
+
+for path in src_dir.iterdir():
+    if path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
+        continue
+    try:
+        with Image.open(path) as img:
+            icc = img.info.get("icc_profile")
+            fmt = img.format
+            img = ImageOps.exif_transpose(img)
+            img.info.pop("comment", None)
+            opts = {"icc_profile": icc} if icc else {}
+            if fmt == "JPEG":
+                opts["quality"] = 95
+            img.save(out_dir / path.name, format=fmt, **opts)
+        print("cleaned", path.name)
+    except Exception as err:
+        print("skipped", path.name, err)
+```
+
+Keep the originals until you have checked the output. Animated GIF and WebP files need extra handling (`save_all=True`), and HEIC photos from iPhones need the separate `pillow-heif` plugin before Pillow can open them. For other ways to process large batches, see our guide to [bulk metadata removal](bulk-remove-metadata.html).
+
+## Verify the result
+
+Never trust a script you have not checked. This snippet prints whatever metadata is left:
+
+```
+from PIL import Image
+
+with Image.open("photo-clean.jpg") as img:
+    print("EXIF:", dict(img.getexif()))
+    print("Other info:", list(img.info.keys()))
+```
+
+An empty EXIF dictionary means no EXIF was written. Keys such as `jfif`, `dpi` or `icc_profile` in the info list are normal: they describe the file format and colours, not you. If you still see `exif`, `xmp` or `comment`, something in your code passed them back. For a second opinion, run `exiftool photo-clean.jpg` or open the file's properties in your operating system.
+
+## When a script is not the right tool
+
+Python makes sense when cleaning images is one step in a bigger job: an upload pipeline, a web app that processes user photos, or a nightly export. For a handful of files you want to share today, writing and testing code is slower than it needs to be. A browser-based [metadata remover](../index.html) like GetFileClean does the same job without any setup. It runs on your device, so the files are not uploaded, and it also handles formats Pillow does not touch, such as PDF and Office documents.
+
+## FAQ
+
+### Does Pillow keep EXIF data when saving?
+
+Not by default in current versions. In our tests with Pillow 13, saving a JPEG, PNG or WebP without the `exif` argument produced a file with no EXIF. To keep it, you pass it back with `img.save(path, exif=img.getexif())`. Older versions may behave differently, so check your output.
+
+### Why is my image rotated after removing EXIF in Python?
+
+The original relied on the EXIF Orientation tag to display correctly. Once the tag is gone, viewers show the raw pixels, which may be sideways. Call `ImageOps.exif_transpose(img)` before saving so the pixels themselves are rotated.
+
+### Does removing EXIF with Pillow reduce image quality?
+
+For JPEG, yes, slightly, because the image is decoded and compressed again. Saving with `quality=95` keeps the loss small. PNG is lossless, so cleaning it does not change the pixels.
+
+### Is a Python script better than a metadata cleaner?
+
+It depends on the job. A script is better for automation and large pipelines. A metadata cleaner is faster for everyday sharing, needs no code, and covers documents and PDFs as well as images.
