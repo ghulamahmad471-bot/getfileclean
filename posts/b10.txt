@@ -248,7 +248,7 @@ Many AI image generators and editing tools add information to the images they pr
 
 ## Privacy considerations
 
-Prompts stored in images can reveal more than you expect, such as personal details, client names or project ideas typed into a prompt. If you share AI images for work, check what text is embedded.
+Prompts stored in images can reveal more than you expect, such as personal details, client names or project ideas typed into a prompt. If you share AI images for work, check what text is embedded. Our guide to [ChatGPT image metadata](chatgpt-image-metadata.html) shows what ChatGPT, Gemini, Midjourney and Stable Diffusion each add.
 
 ## How metadata removal affects provenance
 

@@ -41,6 +41,6 @@
 - [x] lightroom-export-remove-gps – Lightroom: export photos without GPS
 - [x] gimp-remove-exif – Remove EXIF in GIMP
 - [x] python-remove-exif – Remove EXIF data with Python (Pillow)
-- [ ] metadata-in-ai-images-chatgpt – Do AI images from popular generators contain metadata?
+- [x] metadata-in-ai-images-chatgpt – Do AI images from popular generators contain metadata? (published 2026-12-26 as chatgpt-image-metadata)
 - [ ] remove-metadata-mkv-avi – Video metadata in MKV and AVI files
 - [ ] metadata-scrubbing-for-businesses – Metadata scrubbing checklist for small businesses

@@ -383,3 +383,93 @@ For JPEG, yes, slightly, because the image is decoded and compressed again. Savi
 ### Is a Python script better than a metadata cleaner?
 
 It depends on the job. A script is better for automation and large pipelines. A metadata cleaner is faster for everyday sharing, needs no code, and covers documents and PDFs as well as images.
+
+=== chatgpt-image-metadata
+title: ChatGPT Image Metadata: What AI Generators Put in Your Images
+cat: Technical
+kw: chatgpt image metadata, do ai images have metadata, midjourney metadata, stable diffusion png prompt, gemini synthid
+desc: ChatGPT image metadata explained: what ChatGPT, Gemini, Midjourney and Stable Diffusion embed in images, what it reveals, and what cleaning can and can't remove.
+---
+**Yes, ChatGPT image metadata exists: OpenAI says images generated with ChatGPT or its API carry Content Credentials (C2PA metadata) and an invisible SynthID watermark.** Other generators add their own mix. Midjourney marks its files as AI-generated and may store your prompt, Google's Gemini adds SynthID and, for newer models, C2PA, and local Stable Diffusion tools often write the full prompt and settings into the PNG. This guide goes generator by generator, explains which parts could reveal something about you, and shows what a metadata cleaner can and cannot change.
+
+## The three kinds of information in AI images
+
+Before looking at individual tools, it helps to separate three very different things, because they behave differently when you edit or clean a file.
+
+- **Ordinary metadata.** Text fields such as EXIF, XMP, IPTC or PNG text chunks. They can hold a software name, a description, the prompt, a seed or a "digital source type" that says the image was made by AI. They sit beside the pixels, so editing or cleaning a file can remove them.
+- **Content Credentials (C2PA).** A signed provenance record, also stored as metadata, that says which tool created or edited the image. The signature lets software check that the record wasn't altered. Like any metadata, it can be lost when a file is converted or re-saved.
+- **Invisible watermarks.** Signals such as Google's SynthID are woven into the pixels themselves. No metadata tool touches them, because they are not metadata.
+
+Our older overview of [AI images and Content Credentials](ai-images-metadata-content-credentials.html) covers the background of C2PA. Here we focus on what specific generators do.
+
+## ChatGPT and the OpenAI API
+
+OpenAI's help centre states that images generated with ChatGPT or the OpenAI API include both C2PA Content Credentials and a SynthID watermark. The credentials record that the image came from OpenAI's tools. OpenAI's page also notes that metadata can be removed by platforms, editing tools and file conversions, and that even a screenshot can drop it, while the watermark is built to survive light edits, cropping and screenshots.
+
+What OpenAI's page does not describe is your prompt or account details being written into the file. If you want to be sure for your own image, inspect it (see the checking section below) rather than relying on assumptions, because what gets embedded can change as products are updated.
+
+## Google Gemini
+
+Google has used SynthID, its invisible watermark, on content from its AI models since 2023. In November 2025 Google announced that you can upload an image to the Gemini app and ask whether it was made with Google AI; Gemini checks for SynthID. In the same announcement, Google said images from Nano Banana Pro (Gemini 3 Pro Image) in the Gemini app, Vertex AI and Google Ads would also carry C2PA metadata, with more products to follow. Older Gemini images may therefore have the watermark but no Content Credentials.
+
+## Midjourney
+
+In 2023 Midjourney agreed with the IPTC to label its output using the IPTC **Digital Source Type** property, which marks an image as created by generative AI. Original downloads may also include a description or comment field with the prompt text, sometimes with a job ID. Midjourney doesn't publish a fixed list of fields, so check your own files. If your prompts mention a client, a product codename or a real person, that text travels with the image until it's removed.
+
+## Stable Diffusion, ComfyUI and other local tools
+
+Local generators are the most revealing, because they are built so that you can reproduce an image later.
+
+- **AUTOMATIC1111 and similar web UIs** usually save the positive and negative prompt, seed, sampler, steps, model name and other settings in a PNG text entry, commonly called `parameters`.
+- **ComfyUI** stores two PNG `tEXt` entries, `prompt` and `workflow`, according to its documentation. The workflow is the entire node graph, which can include model file names, LoRA names and file paths from your computer. ComfyUI can be started with `--disable-metadata` to stop writing them.
+- **Other tools** such as InvokeAI, Fooocus, Draw Things and NovelAI also have their own formats, and community "prompt reader" apps exist precisely because the data is so easy to pull back out.
+
+Anyone who downloads the original PNG can drop it into one of these readers and see exactly how you made it. That is handy for sharing techniques, but less so if the prompt was a private project or the workflow reveals folder names like `C:\Users\YourName\clients\...`.
+
+## What this metadata can reveal about you
+
+Most AI image metadata is not personal in the way a phone photo's GPS location is. The real risks are narrower:
+
+- **Prompts** that contain names, places, unreleased product details or wording you'd rather keep private.
+- **File paths and model names** in local workflows that show your username, folder structure or the custom models you use.
+- **Seeds and settings** that let someone reproduce your style exactly, which matters if you sell AI-assisted artwork.
+- **Edit history**, if you later edit the image in a tool that adds its own metadata on top. Our guide to [removing metadata from PNG files](remove-metadata-png.html) explains how PNG stores these extra fields.
+
+## How to check what your AI image contains
+
+1. **Keep the original download.** Screenshots and images saved from social media usually have little metadata left, so they won't tell you what the original carried.
+2. **Look at the basic properties.** On Windows, right-click the file, choose Properties and open the Details tab. On a Mac, open it in Preview and choose Tools > Show Inspector. These views show some fields but often miss PNG text chunks.
+3. **Use a full metadata viewer.** A tool such as ExifTool (`exiftool image.png`) lists PNG text entries, XMP and IPTC fields. You can also [view EXIF data online without uploading](see-exif-data-online.html). Our general guide on [how to check file metadata](how-to-check-file-metadata.html) covers more options.
+4. **Check Content Credentials separately.** The Content Authenticity Initiative's free Verify site (contentcredentials.org/verify) reads C2PA records. For SynthID, Google's Gemini app can check images for its watermark.
+
+## What a metadata cleaner removes, and what it doesn't
+
+Cleaning an AI image is mainly useful for privacy: taking your prompts, settings and file paths out before you share. A browser-based [metadata remover](../index.html) like GetFileClean deletes EXIF, XMP and PNG text chunks, which is where Stable Diffusion prompts, ComfyUI workflows and IPTC labels usually live, and it does this on your device without uploading the image or re-compressing it.
+
+Be clear about the limits:
+
+- **Invisible watermarks stay.** SynthID and similar watermarks are part of the pixels. Removing metadata does not affect them, and detection tools can still find them.
+- **Content Credentials may or may not survive.** Depending on the file format and where the record is stored, cleaning may remove C2PA data or leave it in place. GetFileClean is designed to remove personal metadata, not to defeat provenance, so don't rely on it, or any metadata tool, for that.
+- **Labels on platforms are separate.** Sites that label AI content may use their own detection or what you declare when uploading.
+
+## Be honest about AI-generated images
+
+Removing your prompt for privacy is reasonable. Removing provenance to pass an AI image off as a real photo, or as your own hand-made work where that matters, is misleading, and some platforms, clients, competitions and laws require AI content to be disclosed. If you clean an AI image, say it's AI-generated in the caption, listing or credit line.
+
+## FAQ
+
+### Do ChatGPT images have metadata?
+
+Yes. According to OpenAI, images generated with ChatGPT or the OpenAI API include C2PA Content Credentials and a SynthID watermark. The metadata part can be lost when a file is converted, screenshotted or uploaded to some platforms; the watermark is designed to survive light edits.
+
+### Can someone see my prompt from an AI image?
+
+It depends on the tool. Local tools such as AUTOMATIC1111 and ComfyUI usually write the full prompt and settings into the PNG, and Midjourney downloads may include the prompt in a description field. Anyone with the original file and a metadata viewer can read it unless you remove it first.
+
+### Does a metadata cleaner remove SynthID?
+
+No. SynthID is an invisible watermark inside the pixels, not metadata. A metadata cleaner removes text fields such as EXIF, XMP and PNG text chunks, but it doesn't change the image itself, so the watermark remains.
+
+### Is it legal to remove metadata from AI images?
+
+Removing metadata from your own files is generally allowed, and it's a sensible privacy step when prompts contain personal or client details. Using a cleaned image to deceive people about its origin is a different matter and may break platform rules or local laws, so disclose AI use where it's expected. This isn't legal advice.
