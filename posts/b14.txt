@@ -473,3 +473,125 @@ No. SynthID is an invisible watermark inside the pixels, not metadata. A metadat
 ### Is it legal to remove metadata from AI images?
 
 Removing metadata from your own files is generally allowed, and it's a sensible privacy step when prompts contain personal or client details. Using a cleaned image to deceive people about its origin is a different matter and may break platform rules or local laws, so disclose AI use where it's expected. This isn't legal advice.
+
+=== remove-metadata-mkv-avi
+title: How to Remove Metadata From MKV and AVI Videos (Free Tools, No Re-encoding)
+cat: Video & Audio
+kw: remove metadata from mkv, remove metadata from avi, mkv metadata, mkvpropedit remove tags, ffmpeg strip metadata
+desc: How to remove metadata from MKV and AVI videos without re-encoding: titles, dates, tags, chapters and attachments, using MKVToolNix or FFmpeg, with checks.
+---
+To **remove metadata from MKV** files, use MKVToolNix: `mkvpropedit` deletes the title, date, tags and chapters in place in a few seconds. For AVI (and MKV too), FFmpeg can copy the video and audio into a new file and leave the metadata behind. Neither method re-encodes, so picture and sound stay exactly the same. This guide covers what these two formats store, how to check it, the exact commands, and how to confirm the file is clean.
+
+One honest note first: GetFileClean cleans MP4, MOV, M4V and 3GP videos in your browser, but MKV and AVI aren't supported yet. For those, the free desktop tools below are the right choice.
+
+## What metadata is inside MKV and AVI files?
+
+The two formats are built very differently, so they hide different things.
+
+### MKV (Matroska)
+
+MKV is a flexible container that can hold many video, audio and subtitle tracks plus extra files. Metadata can live in several places:
+
+- **Segment information:** a title for the whole file, the date the file was created, and the names of the muxing and writing applications (for example a specific FFmpeg or mkvmerge version).
+- **Tags:** free-form fields such as ARTIST, COMMENT, DATE_RECORDED or ENCODER, either for the whole file or for single tracks. Anything a tool or person put there stays there.
+- **Track names and languages:** a track called "Jane's phone, living room" says more than "Video".
+- **Chapters:** chapter titles can reveal what was filmed, where, or by whom.
+- **Attachments:** MKV files can carry fonts and cover images. An attached JPG can bring its own EXIF data, including camera details or GPS.
+- **Statistics tags:** mkvmerge adds BPS, DURATION and frame counts per track, together with the mkvmerge version. These are harmless but they do show which tool made the file.
+
+### AVI (RIFF)
+
+AVI is an older RIFF-based format. Most of its metadata sits in an **INFO list** with short codes: INAM (title), IART (artist), ICMT (comment), ICRD (date created) and ISFT (software). On top of that, some older digital cameras and dashcams stored their own data chunks in AVI files. ExifTool's documentation, for example, lists maker data from Nikon, Pentax and Casio cameras and GPS data from at least one dashcam model. If your AVI came straight off a camera, assume it may hold device details.
+
+## Step 1: See what your file contains
+
+Check before you clean, so you know what you're removing and can compare afterwards. Any of these free tools will do:
+
+- **FFprobe** (comes with FFmpeg): `ffprobe -v error -show_entries format_tags:stream_tags -of compact video.mkv`
+- **MediaInfo:** open the file and switch to the Tree or Text view.
+- **ExifTool:** `exiftool -a -G1 video.avi`. ExifTool reads both formats well, but it can only read them: its documentation marks MKV and AVI tags as not writable, so it can't clean them. See our [ExifTool guide](exiftool-remove-metadata.html) for formats where it can.
+- **mkvinfo** (part of MKVToolNix) shows the full MKV structure, including segment info and attachments.
+
+## Step 2a: Clean MKV files with mkvpropedit
+
+MKVToolNix is free for Windows, macOS and Linux. Its `mkvpropedit` tool edits the file in place without remuxing, so it's fast even for large files. Because it changes the original, **make a copy first**.
+
+This one command removes the title, the creation date, all tags and all chapters:
+
+```
+mkvpropedit video.mkv -d title -d date --tags all: --chapters ''
+```
+
+Then deal with the extras, if your file has them:
+
+- Remove a track name: `mkvpropedit video.mkv --edit track:v1 -d name` (use `track:a1` for the first audio track, `track:s1` for subtitles).
+- Remove an attachment: `mkvpropedit video.mkv --delete-attachment 1` (by number) or `--delete-attachment mime-type:image/jpeg`.
+- Replace the application names: the muxing and writing application fields are required in Matroska, so you can't delete them, but you can overwrite them, for example `mkvpropedit video.mkv --set muxing-application=none --set writing-application=none`.
+
+Run `mkvpropedit -l` to see every property name it accepts. If you prefer a window to a terminal, the MKVToolNix GUI has a **Header editor** that edits the same fields, and an attachment section where you can remove attached files.
+
+## Step 2b: Remux MKV files with mkvmerge
+
+If you'd rather leave the original untouched, `mkvmerge` writes a new, clean copy:
+
+```
+mkvmerge -o clean.mkv --title "" --no-date --no-global-tags --no-track-tags --no-chapters --no-attachments --disable-track-statistics-tags video.mkv
+```
+
+Drop `--no-attachments` if the file needs embedded fonts for styled subtitles. Note that mkvmerge still writes its own name and version as the writing application.
+
+## Step 2c: Clean AVI and MKV files with FFmpeg
+
+FFmpeg works for both formats and copies the streams without re-encoding. For AVI:
+
+```
+ffmpeg -i video.avi -map 0 -map_metadata -1 -c copy -fflags +bitexact clean.avi
+```
+
+For MKV:
+
+```
+ffmpeg -i video.mkv -map 0 -map_metadata -1 -map_chapters -1 -c copy -fflags +bitexact clean.mkv
+```
+
+What each part does:
+
+- `-map 0` keeps every video, audio and subtitle stream, not just the first of each.
+- `-map_metadata -1` drops the global, stream and chapter metadata from the input.
+- `-map_chapters -1` drops the chapters themselves.
+- `-c copy` copies the streams bit for bit, so there's no quality loss.
+- `-fflags +bitexact` stops FFmpeg from writing its own version. Without it, a cleaned AVI gets a new software tag such as "Lavf60.16.101", and an MKV records the full FFmpeg library version. With it, the AVI tag disappears and the MKV only says "Lavf".
+
+To also drop MKV attachments, add `-map -0:t` after `-map 0`. Because FFmpeg rebuilds the container from scratch, vendor chunks in camera AVI files are usually not carried over, but check the result rather than assuming.
+
+## What a container clean can't remove
+
+Cleaning the container doesn't touch the encoded video itself. Some encoders write a note into the video stream; files encoded with x264, for example, usually carry the encoder's version and settings, which MediaInfo shows as "Encoding settings". That reveals software, not you, and removing it means re-encoding. Also, the operating system keeps its own created and modified dates for the file, which are separate from what's inside it (see [file system dates vs metadata](file-system-dates-vs-metadata.html)).
+
+And of course, nothing removes what is visible or audible: a street sign in frame, a voice, or a window view.
+
+## Step 3: Check the clean file
+
+Run the same command from Step 1 on the new file and compare. A clean MKV should show no title, no date line in `mkvinfo`, no tags beyond the technical ones you chose to keep, and only the attachments you intended. A clean AVI should show no INFO fields in FFprobe or ExifTool. Then play the file once from start to finish, including subtitles, to make sure nothing you needed was dropped.
+
+## What about converting to MP4?
+
+If you're converting anyway, for instance to share a clip on a phone or in a chat app, you can clean the MP4 afterwards with our free [metadata remover](../index.html), which runs in your browser and doesn't upload the video. FFmpeg can usually move MKV video to MP4 without re-encoding (`-c copy`) when the codecs are MP4-compatible, such as H.264 or H.265 with AAC audio; some subtitle formats won't fit. Our guide to [removing metadata from MP4](remove-metadata-mp4.html) explains what gets cleared there. Keep in mind that where you upload also matters: sites differ in what they keep, as covered in [video upload metadata](video-upload-metadata.html).
+
+## FAQ
+
+### Can GetFileClean remove metadata from MKV or AVI files?
+
+Not yet. The browser-based metadata cleaner currently handles MP4, MOV, M4V and 3GP videos. For MKV and AVI, use MKVToolNix or FFmpeg as shown above, or convert to MP4 first.
+
+### Does removing metadata from an MKV reduce quality?
+
+No. `mkvpropedit` edits only the header, and mkvmerge and FFmpeg with `-c copy` copy the video and audio streams unchanged. Quality only changes if you re-encode.
+
+### Can ExifTool remove metadata from MKV or AVI?
+
+No. ExifTool reads both formats in detail, but its documentation marks their tags as not writable, so it can't delete them. Use it to check the result instead.
+
+### Why does my cleaned MKV still show a writing application?
+
+Matroska requires the muxing and writing application fields, so tools always fill them in. You can overwrite them with a neutral value using mkvpropedit, as shown in Step 2a.
