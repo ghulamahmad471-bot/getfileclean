@@ -595,3 +595,87 @@ No. ExifTool reads both formats in detail, but its documentation marks their tag
 ### Why does my cleaned MKV still show a writing application?
 
 Matroska requires the muxing and writing application fields, so tools always fill them in. You can overwrite them with a neutral value using mkvpropedit, as shown in Step 2a.
+
+=== slack-teams-metadata
+title: Do Slack and Microsoft Teams Remove Metadata? Slack and Teams Metadata Explained
+cat: Sharing & Social Media
+kw: Slack and Teams metadata, does slack remove metadata, microsoft teams exif removal, slack photo location, teams file metadata
+desc: Slack and Teams metadata explained: what both apps strip from shared photos, what documents and videos still reveal, and how to clean files before you post.
+---
+Short answer: **both Slack and Microsoft Teams now remove location data from photos shared as images, but neither cleans your documents.** Slack strips EXIF from uploaded images, and Microsoft rolled out automatic EXIF removal for images in Teams chats and channels during 2026. A Word file, PDF, spreadsheet or video you attach, however, can still carry author names, company details, comments and dates. Understanding Slack and Teams metadata comes down to one rule: the apps clean pictures, not files.
+
+This guide covers what each app is known to remove, the gaps that catch people out at work, and a short routine for sharing files safely in workspace chats.
+
+## What Slack does with photo metadata
+
+Slack's behaviour has changed over the years, which is why you'll find conflicting answers online.
+
+- **Before 2020.** In 2017, Motherboard reported that Slack did not appear to strip metadata from uploaded images, and security researchers showed that location data could be pulled from photos posted in channels. Articles from that period describe old behaviour.
+- **Since May 2020.** Slack told TechCrunch it had started stripping EXIF metadata, including GPS coordinates, from images uploaded to Slack. TechCrunch tested it with a geotagged photo: the copy on Slack's servers had no location, but some metadata remained, such as the make and model of the device.
+
+So a JPG posted to a Slack channel today is unlikely to reveal where it was taken. But Slack hasn't published a full list of what it removes or which apps and formats are covered, and the 2020 test showed that removal wasn't complete. Treat it as a safety net, not a guarantee.
+
+## What Microsoft Teams does with photo metadata
+
+Microsoft announced automatic EXIF removal for Teams in its Microsoft 365 Message Center (message MC1217997). The announcement says Teams removes hidden EXIF metadata, such as GPS location, camera model and manufacturer, from **images shared in chats and channels**. It names Teams for Windows, Teams for Mac and Teams for the web, says it is on by default, and doesn't change how the image looks. The rollout was pushed back several times and was scheduled to finish around mid-2026, so older Teams clients or some tenants may not have had it straight away.
+
+Independent tests by Microsoft 365 consultants found a few important details:
+
+- **Pasted or attached images** in a chat or channel arrive without EXIF for the people who receive them.
+- **The sender's original isn't changed.** The copy you shared from still has all its metadata.
+- **Images shared as a OneDrive link** keep their metadata for recipients. Microsoft itself suggests sharing through OneDrive if you *need* to keep EXIF, which tells you that route doesn't clean anything.
+- **SharePoint files** keep EXIF in the library, so anyone who downloads the file straight from SharePoint gets the full metadata.
+
+That last point matters because of how Teams stores files, covered next.
+
+## The big gap: documents, PDFs and videos
+
+Neither app says it cleans non-image files, so assume they are stored and delivered exactly as you uploaded them.
+
+In Teams, files you share in a chat are generally saved in your OneDrive, and files shared in a channel are saved in the team's SharePoint site. Anyone with access opens or downloads that original file. In Slack, documents appear as file cards and download as the file you sent.
+
+That means the usual document metadata travels with them:
+
+- **Word, Excel and PowerPoint:** author, "last modified by", company, manager, template path, total editing time, plus comments, tracked changes and hidden sheets or slides. Our guide to [track changes and comments](track-changes-and-comments-risk.html) explains why those are often the most embarrassing leaks.
+- **PDF:** author, title, the software that created it and creation dates, sometimes an internal file path in the title field. See [how to remove metadata from a PDF](remove-metadata-from-pdf.html).
+- **Videos:** MP4 and MOV clips from phones can hold GPS coordinates, the device model and the recording date.
+- **Images sent as files:** in some cases an image is handled as a plain file rather than a picture (for example an unusual format, or an image inside a ZIP or a document). Image cleaning won't reach those.
+
+Internal chat feels private, but files posted there are often forwarded to clients, partners or contractors in shared channels, or downloaded and emailed on. A proposal with a competitor's name left in "Company", or a draft with a colleague's comments still visible, can leave your organisation from a Teams channel just as easily as from email.
+
+## How to share files safely in Slack and Teams
+
+A short routine covers almost every case.
+
+1. **Decide whether the file leaves your team.** Files for shared channels, guest users, Slack Connect or external Teams chats deserve the same care as an email attachment to a client.
+2. **Finalise documents in Office first.** In Word, Excel or PowerPoint, accept or reject tracked changes, delete comments, then run **File > Info > Check for Issues > Inspect Document** and remove the items you don't need. Our [Inspect Document guide](word-inspect-document.html) walks through each option.
+3. **Clean the file's metadata.** Run the file through a [metadata remover](../index.html) such as GetFileClean. It works in your browser, so the file isn't uploaded anywhere, and it clears author and company properties from DOCX, XLSX and PPTX, document information and XMP from PDFs, EXIF and GPS from photos, and location and device tags from MP4 and MOV videos.
+4. **Upload the cleaned copy, not the original.** It sounds obvious, but the most common mistake is cleaning a file and then dragging the old one into the chat.
+5. **Be careful with links.** A OneDrive, SharePoint or Google Drive link shares the stored file itself, so clean it before you put it in the shared folder. Our article on [shared cloud links](cloud-storage-shared-links-metadata.html) explains why links don't strip anything.
+6. **Check what you sent.** Download the file back from the chat and inspect its properties. On a photo, look for a location; on a document, look at the author and company fields.
+
+If your organisation shares a lot of files externally, write this down as a simple rule. A [team metadata policy](metadata-policy-for-teams.html) can say which files must be cleaned and who checks them.
+
+## What metadata can't fix
+
+Removing metadata doesn't touch what's visible. A screenshot can show a name in a browser tab, a photo can show a whiteboard or a building, and a PDF can contain text that was only hidden behind a black box rather than properly redacted. Check the content itself, not just the hidden fields.
+
+Also remember that the platform keeps its own records about your messages: who posted a file and when, which channel it was in, and so on. That's account data held by Slack or Microsoft under your organisation's settings, not metadata inside the file, and cleaning the file doesn't change it.
+
+## FAQ
+
+### Does Slack remove location from photos?
+
+Slack said in 2020 that it strips EXIF metadata, including GPS location, from uploaded images, and a test at the time confirmed the location was removed. Some other details, such as the camera make and model, were still present, so don't rely on Slack to remove everything.
+
+### Does Microsoft Teams remove metadata from Word documents or PDFs?
+
+No. Microsoft's automatic EXIF removal applies to images shared in chats and channels. Documents are stored in OneDrive or SharePoint as you uploaded them, so their author, company and other properties stay. Clean them with a metadata cleaner before sharing.
+
+### Is the original image changed when Teams removes EXIF?
+
+No. According to testing reported by Microsoft 365 consultants, the sender's original keeps its metadata, and images shared through a OneDrive link or downloaded from SharePoint can still contain EXIF. Only the copy shown to recipients in the chat or channel is cleaned.
+
+### Should I still clean photos before posting them in Slack or Teams?
+
+If the photo is sensitive, yes. Cleaning it first costs seconds and covers cases the apps may miss, such as images shared as files, links or inside documents, and older app versions. It also means you know exactly what you sent.

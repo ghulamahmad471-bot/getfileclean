@@ -43,4 +43,5 @@
 - [x] python-remove-exif – Remove EXIF data with Python (Pillow)
 - [x] metadata-in-ai-images-chatgpt – Do AI images from popular generators contain metadata? (published 2026-12-26 as chatgpt-image-metadata)
 - [x] remove-metadata-mkv-avi – Video metadata in MKV and AVI files
-- [ ] metadata-scrubbing-for-businesses – Metadata scrubbing checklist for small businesses
+- [x] metadata-scrubbing-for-businesses – Metadata scrubbing checklist for small businesses (skipped 2026-12-28: already covered by metadata-cleaner-for-business, metadata-policy-for-teams, metadata-checklist-before-sharing and company-data-leaks-metadata)
+- [x] slack-teams-metadata – Do Slack and Microsoft Teams remove metadata? (published 2026-12-28)
