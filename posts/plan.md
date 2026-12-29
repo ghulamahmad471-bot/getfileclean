@@ -45,3 +45,4 @@
 - [x] remove-metadata-mkv-avi – Video metadata in MKV and AVI files
 - [x] metadata-scrubbing-for-businesses – Metadata scrubbing checklist for small businesses (skipped 2026-12-28: already covered by metadata-cleaner-for-business, metadata-policy-for-teams, metadata-checklist-before-sharing and company-data-leaks-metadata)
 - [x] slack-teams-metadata – Do Slack and Microsoft Teams remove metadata? (published 2026-12-28)
+- [x] does-compressing-image-remove-metadata – Does compressing an image remove metadata? (published 2026-12-29)

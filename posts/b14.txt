@@ -679,3 +679,98 @@ No. According to testing reported by Microsoft 365 consultants, the sender's ori
 ### Should I still clean photos before posting them in Slack or Teams?
 
 If the photo is sensitive, yes. Cleaning it first costs seconds and covers cases the apps may miss, such as images shared as files, links or inside documents, and older app versions. It also means you know exactly what you sent.
+
+=== does-compressing-image-remove-metadata
+title: Does Compressing an Image Remove Metadata? What Compressors Keep and Strip
+cat: Photo Privacy
+kw: does compressing an image remove metadata, image compressor exif, compress photo keep metadata, tinypng metadata, resize image remove gps
+desc: Does compressing an image remove metadata? Often, but not always. See what popular compressors keep or strip, including GPS, and how to check your file.
+---
+Does compressing an image remove metadata? **Often, but not always, and you can't tell from the file size alone.** Many image compressors strip EXIF data (including GPS location) as a side effect, because removing it makes the file smaller. Others keep it by default or offer a "keep metadata" setting that someone may have switched on. If the goal is privacy, treat compression as a possible bonus, not as a reliable way to remove metadata, and check the result.
+
+This guide explains why compression sometimes removes metadata, what several well-known compressors actually do according to their own documentation, and a simple way to be sure.
+
+## Why compressing a photo can remove metadata
+
+Image metadata is stored in separate blocks inside the file, next to the picture data. In a JPG these are segments for EXIF (camera, date, settings, GPS), XMP, IPTC and sometimes an embedded preview thumbnail. PNG and WebP have their own chunks for the same kinds of information.
+
+A compressor can lose those blocks in two ways:
+
+1. **On purpose.** Metadata adds bytes that don't change how the image looks, so optimisers often delete it to make the file smaller. On a large phone photo, EXIF plus a thumbnail can be tens of kilobytes.
+2. **As a side effect of re-encoding.** Many tools decode the image into raw pixels, then encode a new JPG, WebP or AVIF from those pixels. Unless the tool deliberately copies the metadata across, the new file simply doesn't have it. This is typical of browser-based tools that redraw the image on a canvas before saving.
+
+Neither of these is guaranteed. A compressor can just as easily copy EXIF into the new file, and some do exactly that so photographers don't lose dates and copyright notices.
+
+## What popular image compressors do with metadata
+
+Behaviour changes between versions and settings, so treat this as a starting point and test your own tool. Here is what the developers' documentation says at the time of writing:
+
+- **TinyPNG / TinyJPG (Tinify):** the developer API only copies metadata to the compressed file if you ask for it. Its `preserve` option can keep three things: **copyright**, **creation** date, and **location** (GPS, JPEG only). The documentation notes that preserved metadata adds to the file size, so by implication the normal output leaves it out.
+- **ImageOptim (Mac):** has settings to "Strip JPEG metadata (EXIF, color profiles, GPS, rotation, etc.)" and to strip PNG metadata. Its help page says embedded copyright information is removed as well. These are preferences, so check that they're ticked on your copy.
+- **Caesium (Windows, Mac, Linux):** the command-line version has an `--exif` option to *keep* EXIF metadata, and a separate option to keep only the orientation tag "even when the other metadata is stripped". In other words, stripping is the normal behaviour unless you ask to keep it.
+- **Compresto (Mac):** its documentation says metadata is stripped by default, with options under **Settings > Advanced** to keep EXIF and IPTC (including GPS), the color profile and the file dates.
+- **PowerToys Image Resizer (Windows):** the command-line tool lists a `--remove-metadata` option ("Strip metadata"). Microsoft's page doesn't explain exactly what it removes, so if you use the resizer from the right-click menu, check its settings and test a file rather than assume.
+- **WordPress optimisation plugins:** ShortPixel, for example, says its **Remove EXIF** setting is on by default and removes EXIF, comments, IPTC and XMP from optimised images, while keeping the color profile. Other plugins differ, and some keep EXIF on purpose.
+
+Notice the pattern: almost every tool lets you keep metadata. Whether *your* compressed photo still has GPS depends on a setting you may never have looked at.
+
+## The WordPress and website trap
+
+Websites add another twist. WordPress generates smaller copies of every image you upload. According to the WordPress developer reference, metadata is stripped from these resized copies by default (the `image_strip_meta` filter defaults to true for the Imagick editor, and the GD editor always strips profiles). That sounds reassuring, but it only covers the resized copies. The file you uploaded is generally kept on the server too, and themes, "view full size" links or the media library can point to it.
+
+So a blog or shop can show visitors a clean thumbnail while the original, with GPS and camera details, sits at a public URL. If you run a site, clean images before uploading. Our guide to [image metadata and SEO](does-image-metadata-affect-seo.html) explains why removing EXIF won't hurt your rankings.
+
+## Messaging apps: "compressed" vs "original quality"
+
+Chat apps are the place most people meet this question. Sending a photo the normal way usually means the app compresses it, and that is widely reported to remove EXIF, including location. Sending it as a file or document, or picking an "original" or "HD" quality option, can deliver the untouched file with all its metadata.
+
+The details vary by app and change with updates. We cover the specifics in [WhatsApp photo metadata](whatsapp-photo-metadata.html) and [Telegram compressed vs uncompressed files](telegram-file-metadata.html).
+
+## Does compression remove all metadata?
+
+Even when a compressor strips metadata, "stripped" can mean different things:
+
+- **Some tools keep the orientation tag**, so the photo isn't shown sideways. That's harmless, but it shows the tool is choosing what to keep.
+- **Some tools keep the ICC color profile**, which describes colours rather than you. Read [what an ICC color profile is](icc-color-profile.html) if you're curious.
+- **Some keep copyright or dates** if you, a plugin or a default preset asked for it.
+- **Format conversion isn't a guarantee either.** Converting a JPG to WebP or AVIF may or may not carry EXIF and XMP into the new file, depending on the converter.
+
+And compression can't remove information that's in the picture itself: a street sign, a house number, a face or a reflection stays visible however small the file gets.
+
+## How to check whether your compressed image still has metadata
+
+Testing takes a minute and settles the question for your tool and settings:
+
+1. **Compress a photo that you know has GPS.** Take a new photo with location turned on, so there's something to look for.
+2. **Open the compressed copy's details.** On Windows, right-click it, choose **Properties** and open the **Details** tab; look for GPS, camera maker and date taken. On a Mac, open it in Preview and use **Tools > Show Inspector**. On a phone, view the details in your gallery app.
+3. **Compare with the original.** If latitude, longitude, camera model or date taken are still there, your compressor is keeping metadata.
+
+For a fuller check, including XMP and IPTC fields that system dialogs don't always show, see [how to check file metadata](how-to-check-file-metadata.html).
+
+## The reliable way: remove metadata on purpose
+
+If you want small *and* private, do the two jobs separately:
+
+1. **Remove the metadata with a tool built for it.** A dedicated [metadata remover](../index.html) such as GetFileClean deletes EXIF, XMP, IPTC, comments and embedded thumbnails from JPG, PNG, WebP and other formats. It runs in your browser, so the photo isn't uploaded, and it removes the metadata blocks without re-compressing, so quality doesn't change. Our article on [whether removing metadata reduces quality](does-removing-metadata-reduce-quality.html) explains how that works.
+2. **Then compress, if you still need a smaller file.** Order doesn't matter much for privacy as long as the final file is clean, but cleaning first means you know exactly what went into the compressor.
+3. **Check the final file** once, using the steps above, especially the first time you use a new tool or setting.
+
+This also avoids the opposite problem: if you compress only to strip metadata, you lose image quality you didn't need to lose.
+
+## FAQ
+
+### Does compressing a JPG remove GPS location?
+
+It depends on the tool and its settings. Many optimisers strip EXIF, including GPS, by default, but several offer a "keep metadata" or "preserve location" option. TinyPNG's API, for example, can preserve location on request. Check the compressed file's details to be sure.
+
+### Does resizing an image remove EXIF data?
+
+Not necessarily. Resizing re-encodes the image, and some tools drop EXIF while doing it, but many copy it to the new file. Photo editors, resizers and website platforms all behave differently, so test with a photo that has location data.
+
+### Is it better to compress an image or use a metadata cleaner?
+
+For privacy, use a metadata cleaner. It removes metadata deliberately and, if it works losslessly, leaves the image quality untouched. Compression is for making the file smaller; any metadata it removes is a side effect you can't count on.
+
+### Does converting an image to WebP remove metadata?
+
+Sometimes. WebP files can hold EXIF and XMP, and some converters copy them across while others don't. Check the converted file, or clean it afterwards.
