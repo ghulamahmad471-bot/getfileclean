@@ -774,3 +774,97 @@ For privacy, use a metadata cleaner. It removes metadata deliberately and, if it
 ### Does converting an image to WebP remove metadata?
 
 Sometimes. WebP files can hold EXIF and XMP, and some converters copy them across while others don't. Check the converted file, or clean it afterwards.
+
+=== does-airdrop-remove-metadata
+title: Does AirDrop Remove Metadata? Photo Location and What Gets Sent
+cat: Sharing & Social Media
+kw: does airdrop remove metadata, airdrop photo location, airdrop exif data, airdrop share without location, all photos data airdrop
+desc: Does AirDrop remove metadata? No: photos keep their location and camera details unless you turn them off. Here's how to AirDrop photos without location.
+---
+**Does AirDrop remove metadata?** No, not by default. When you AirDrop a photo from an iPhone, the copy that arrives normally carries the same kind of metadata as the original: the date and time it was taken, the phone model and camera settings, and, if Location Services was on for the Camera, the GPS coordinates of where you took it. AirDrop is built to move files between Apple devices faithfully, not to clean them. The good news is that the iPhone share sheet has a switch to leave location out, and there are simple ways to send a fully clean copy when you need one.
+
+This guide explains what AirDrop actually sends, how to turn off location before sharing, what the **All Photos Data** option does, and what to do when you're sending from a Mac or the Files app, where those switches don't exist.
+
+## What AirDrop sends with a photo
+
+AirDrop transfers a file directly between two nearby devices. Unlike social networks, which re-process uploads and often strip EXIF on the way, AirDrop has no reason to rewrite your picture. So, unless you change the share options, the recipient can usually open the photo's info panel and see:
+
+- **Location:** a map pin and place name, if the photo has GPS data. This is the detail most people don't want to hand to a stranger. Our guide to [hidden GPS location in photos](hidden-gps-location-in-photos.html) explains how precise it can be.
+- **Date and time** the photo was taken.
+- **Device and camera details:** phone model, lens, exposure, ISO and similar EXIF fields.
+- **Other photo data:** depending on the options you choose, captions, edit history and Portrait mode depth data can travel too.
+
+Apple's own sharing options (below) control location and the extra "Photos data". They don't promise to remove every remaining EXIF field, so a shared copy can still reveal your device and when the picture was taken.
+
+## How to AirDrop a photo without location on iPhone
+
+Apple's iPhone User Guide and its Personal Safety guide describe the same steps. The wording can differ slightly between iOS versions, but the switch has been in the share sheet since iOS 13.
+
+1. Open the **Photos** app and select the photo or photos you want to send.
+2. Tap the **Share** button (the square with an arrow).
+3. At the top of the share sheet, tap **Options**.
+4. Turn off **Location**.
+5. Tap **Done**. Apple says the share sheet then shows **Location Not Included** above the Options button.
+6. Tap **AirDrop** and choose the person's device.
+
+Check for the "Location Not Included" label every time you share. Don't assume the switch stays off for the next photo: confirm it before you tap AirDrop.
+
+This option works for any method you pick in that share sheet, including Messages and Mail, which is why the same steps appear in our guide to [whether iMessage sends photo location](imessage-photo-location.html).
+
+## What "All Photos Data" does
+
+In the same Options screen you'll see **All Photos Data**. According to Apple's iPhone User Guide, turning it on shares "the original file with edit history and metadata", and it works with AirDrop and iCloud links only.
+
+That's useful when you're sending photos to your own Mac or to someone who will edit them, because they get the full original, including edits they can revert and Portrait mode depth data. But it's the opposite of what you want for privacy. If you're AirDropping to someone you don't know well, leave **All Photos Data** off and **Location** off.
+
+The format setting in Options matters too. Depending on your choice and the receiving device, the photo may arrive as a HEIC/HEIF file or as a JPEG. Either format can hold metadata, so the format alone doesn't make a photo clean. If the person can't open HEIC files, our article on [removing metadata from HEIC photos](remove-metadata-heic.html) covers converting and cleaning them.
+
+## Videos sent by AirDrop
+
+Videos you shoot on an iPhone can also store the location where they were recorded. The same **Options** > **Location** switch appears when you share a video from the Photos app, so use it the same way. If you're sending a video file from somewhere other than Photos, treat it like any other file: it travels with whatever metadata it already contains.
+
+## AirDrop from the Files app or a Mac
+
+The Location switch belongs to the Photos share sheet. When you AirDrop a file from the **Files** app on iPhone, or drag a file into AirDrop from **Finder** on a Mac, the file is sent as it is. Any EXIF, GPS, author name or other metadata inside it goes along.
+
+That matters for more than photos. A PDF can carry an author name and the software that made it; a Word or Excel file can include your name, your company and editing times. AirDrop doesn't touch any of that.
+
+On a Mac, there are two practical ways to send a clean photo:
+
+- **Export without location first.** In the Photos app on Mac, choose **File** > **Export**, and in the export options make sure location information isn't included (the exact checkbox name can vary by macOS version). Then AirDrop the exported file from Finder.
+- **Clean the file before sending.** Our guide to [removing EXIF data on a Mac](remove-exif-data-mac.html) covers the built-in Preview method and its limits.
+
+## The reliable option: clean the file before you AirDrop it
+
+The share-sheet switch is quick, but it only covers location (and the extra Photos data). If you want to be sure that nothing identifying goes along, including device model, dates, captions, embedded thumbnails or document author names, remove the metadata from the file itself before you send it.
+
+A browser-based [metadata remover](../index.html) like GetFileClean does this without uploading your file anywhere: you open the site in Safari on your iPhone, iPad or Mac, add the photo, video, PDF or Office file, and download a cleaned copy. Then AirDrop that copy from the Files app or Finder. For photos and videos, the cleaning removes the metadata blocks rather than re-compressing the image, so quality stays the same.
+
+This approach is worth the extra minute when:
+
+- You're sending to someone you've just met, such as a buyer, a seller or someone at an event.
+- The photo was taken at home, at your workplace or at your child's school.
+- You're sending work documents to someone outside your organisation.
+- You're not sure whether the photo has location data at all.
+
+## A note on AirDrop visibility
+
+Metadata isn't the only thing AirDrop can reveal. When your device is discoverable, nearby people can see its name, and many devices are named after their owner (for example "Sam's iPhone"). Apple's AirDrop support page says that on iOS 16.2 and later, **Everyone for 10 Minutes** reverts automatically to **Contacts Only** (or **Receiving Off** if you're not signed in to an Apple Account). If you don't want strangers to see your name, consider giving your device a neutral name in **Settings** > **General** > **About** > **Name**, and keep receiving set to **Contacts Only** or **Receiving Off** when you don't need it.
+
+## FAQ
+
+### Does AirDrop remove location from photos?
+
+Not by default. A photo shared from the Photos app keeps its location unless you tap **Options** in the share sheet and turn off **Location** before choosing AirDrop. Files sent from the Files app or Finder always keep whatever metadata they contain.
+
+### Does AirDrop keep the original quality and EXIF data?
+
+Generally, yes. AirDrop sends the photo directly without the heavy compression many apps apply, and the copy keeps EXIF details such as date, time and device model. With **All Photos Data** turned on, you send the original file with its edit history and metadata.
+
+### Can the person I AirDrop to see where a photo was taken?
+
+If the photo has GPS data and you didn't turn off Location, yes. On an iPhone or Mac they can open the photo's info and see a map. Turn off Location in the share Options, or run the file through a metadata cleaner first.
+
+### Is turning off Location enough to make a photo anonymous?
+
+Not completely. It leaves out the location, but the photo can still show the device model, date and time, and the picture itself may reveal where you are. For a fully clean copy, remove the metadata from the file before sending it and check what's visible in the image.
