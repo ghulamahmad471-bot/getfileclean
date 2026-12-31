@@ -868,3 +868,118 @@ If the photo has GPS data and you didn't turn off Location, yes. On an iPhone or
 ### Is turning off Location enough to make a photo anonymous?
 
 Not completely. It leaves out the location, but the photo can still show the device model, date and time, and the picture itself may reveal where you are. For a fully clean copy, remove the metadata from the file before sending it and check what's visible in the image.
+
+=== does-google-photos-remove-location-when-sharing
+title: Does Google Photos Remove Location When Sharing? Links, Albums and Downloads
+cat: Sharing & Social Media
+kw: does google photos remove location when sharing, google photos share without location, google photos shared album location, google photos download location data
+desc: Does Google Photos remove location when sharing? Links and new albums hide it by default, but downloads and files sent to other apps can still carry GPS.
+---
+Does Google Photos remove location when sharing? Partly. According to Google's own help pages, new shared links, shared albums and conversations inside Google Photos **don't include location details by default**, and locations that Google Photos only estimated are never shared. But that protection lives inside Google Photos. If someone downloads your photo, or you send the file itself to another app or by email, the original GPS coordinates your phone saved can still be in the file.
+
+This guide explains where the line sits, how to check and change the location setting for albums and conversations, and how to send a photo that's clean no matter where it ends up.
+
+## Two kinds of location in Google Photos
+
+Google Photos can show a location for a photo for two very different reasons:
+
+- **Location saved by the camera.** When your camera app has location access, it writes GPS coordinates into the photo's EXIF data at the moment you take it. This is part of the file itself. Our guide to [how GPS coordinates are stored in photos](how-gps-coordinates-stored-in-photos.html) explains what that data looks like.
+- **Estimated location.** Google Photos can guess where a photo was taken, for example from recognisable landmarks or from your other photos. Google's help centre says estimated locations "won't be shared, even when you choose to share location details."
+
+The difference matters. An estimated location is a label inside your Google account. A camera-saved location travels with the file.
+
+## What Google Photos shares by default
+
+Google's support article "How Google Photos protects your location data" describes the defaults like this:
+
+- **Shared links, new shared albums and conversations** don't include location details by default. You can choose to turn location on for an album or conversation.
+- **Partner sharing** is mentioned separately from these defaults, so check its settings rather than assuming it hides location.
+- **Estimated locations** are not shared in any case.
+- **Location data is never shared with advertisers**, according to Google.
+
+Google also points out something worth remembering: even when no location data is shared, people may still be able to guess where a photo was taken from what's in it, such as a street sign, a shop front or the view from your window.
+
+## Where the protection stops: downloads and sharing outside Google Photos
+
+The key sentence on Google's "Understand, find & edit your photos' locations" page is that these location settings don't affect photos or videos you share outside of Google Photos. The page gives the example of someone downloading a photo and emailing it, and says that in that case the original location your device saved is shown, without any edits you made in Google Photos.
+
+In practice, that means:
+
+- **If a viewer downloads a photo** from your shared album or link, the downloaded file may still contain the camera's GPS coordinates, even though the location wasn't shown to them in Google Photos.
+- **Removing or editing the location in Google Photos** changes what Google Photos displays. It doesn't promise to change the GPS data inside the original file that people download or that you send elsewhere.
+- **Sending a photo to another app** through your phone's share menu (a messaging app, email, a marketplace app) hands that app a file. Whether the location survives then depends on that app, not on Google Photos. Some apps strip metadata, others keep it. Our guides on [WhatsApp](whatsapp-photo-metadata.html), [Gmail](gmail-photo-metadata.html) and [Discord](discord-image-metadata.html) cover how a few popular ones behave.
+
+Exactly what happens can vary between the Android app, the iPhone app and the web version, and Google changes its apps regularly. The safe assumption is: if the original file had GPS data, any copy that leaves Google Photos may have it too.
+
+## How to check or change location sharing for a shared album
+
+Google's help centre gives these steps for the computer version (photos.google.com). Menu names in the mobile apps are similar but may sit in slightly different places.
+
+For an existing shared album:
+
+1. Go to **Albums** and open the shared album.
+2. Click **Share**.
+3. Next to the location sharing line, open **Album options**.
+4. Turn **Share photo locations** on or off.
+5. Click **Done**.
+
+For a new album, add a title and photos, click **Share**, then open **Album options** and set **Share photo locations** before you finish.
+
+## How to check location sharing in a conversation
+
+Conversations (sharing photos directly with people inside Google Photos) have their own switch. On the computer version, Google describes it like this:
+
+1. Open **Settings** in Google Photos.
+2. Expand **Sharing**, then **Manage sharing activity**.
+3. Click **Conversations** and choose the conversation.
+4. Click your profile picture or initial inside the conversation.
+5. Check whether **Share photo locations** is on. Google says it's off by default for new conversations.
+
+## How to remove or stop estimated locations
+
+If you don't want Google Photos guessing places at all, Google's computer steps are:
+
+1. Click **Settings**, then **Location**.
+2. Turn **Estimate missing locations** off.
+
+Turning this off doesn't remove locations that were already estimated. To remove one, open the photo, click **Info**, then next to the location click **More** > **Edit** > **Remove location**. You can also select several photos and choose **More** > **Edit location**.
+
+Remember that this only changes what Google Photos shows. It doesn't strip GPS data that your camera wrote into the original file.
+
+## How to share a photo with no location at all
+
+If you want to be sure the person receiving your photo can't find where it was taken, deal with the file, not just the sharing setting.
+
+1. **Stop recording location for future photos.** Turn off location access for your camera app. Our guides for [Android camera location](turn-off-location-android-camera.html) and [Google Pixel photo metadata](google-pixel-photo-metadata.html) walk through the settings. On an iPhone, see [turning off location for the iPhone camera](turn-off-location-iphone-camera.html).
+2. **Clean the photos you already have.** Download the photo from Google Photos (or use the copy on your phone) and remove its metadata before you send it. A browser-based [metadata remover](../index.html) such as GetFileClean does this without uploading the file anywhere: add the photo, download the cleaned copy, and share that copy instead.
+3. **Share the cleaned copy.** Send it by message or email, or upload it to a new shared album. Because the file itself no longer contains GPS coordinates, it doesn't matter whether a viewer downloads it.
+4. **Check the picture itself.** Look for house numbers, street signs, school logos or anything else in the frame that gives the place away.
+
+If you're not sure whether a photo has location data, you can [check a file's metadata](how-to-check-file-metadata.html) before sharing.
+
+## When this matters most
+
+Google Photos' defaults are sensible for everyday sharing with friends and family. It's worth taking the extra step when:
+
+- The photo was taken at your home, your child's school or your workplace.
+- You're sharing a public link that could be forwarded to people you don't know.
+- You're selling something and sending photos to a buyer you've never met.
+- You're giving a whole album to someone who might download everything in one go.
+
+## FAQ
+
+### Does Google Photos remove location from shared links?
+
+Google says new shared links don't include location details by default, and estimated locations are never shared. However, if someone downloads a photo from the link, the file can still contain the GPS coordinates your camera saved, because these settings don't apply outside Google Photos.
+
+### If I remove the location in Google Photos, is it gone from the file?
+
+Not necessarily. Google's help page says that when photos are shared outside Google Photos, the original location your device saved is shown without your Google Photos edits. To remove GPS data from the file itself, use a metadata cleaner on the photo before you send it.
+
+### Does downloading from Google Photos keep the EXIF data?
+
+Downloads generally keep the photo's original metadata, which can include the date, the device model and the camera's GPS location. If you need a clean copy, remove the metadata after downloading and share that version.
+
+### Does Google Photos share my location with advertisers?
+
+Google states that location data is never shared with advertisers. That's separate from what the people you share photos with can see, which is controlled by the album and conversation settings and by the metadata inside the file.

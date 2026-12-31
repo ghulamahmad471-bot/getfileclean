@@ -47,3 +47,4 @@
 - [x] slack-teams-metadata – Do Slack and Microsoft Teams remove metadata? (published 2026-12-28)
 - [x] does-compressing-image-remove-metadata – Does compressing an image remove metadata? (published 2026-12-29)
 - [x] does-airdrop-remove-metadata – Does AirDrop remove metadata? (published 2026-12-30)
+- [x] does-google-photos-remove-location-when-sharing – Does Google Photos remove location when sharing? (published 2026-12-31; plan list was exhausted, new topic)
