@@ -48,3 +48,4 @@
 - [x] does-compressing-image-remove-metadata – Does compressing an image remove metadata? (published 2026-12-29)
 - [x] does-airdrop-remove-metadata – Does AirDrop remove metadata? (published 2026-12-30)
 - [x] does-google-photos-remove-location-when-sharing – Does Google Photos remove location when sharing? (published 2026-12-31; plan list was exhausted, new topic)
+- [x] do-icloud-shared-albums-remove-location – Do iCloud Shared Albums remove location? (published 2027-01-01; plan list was exhausted, new topic)
