@@ -1,0 +1,107 @@
+=== does-print-to-pdf-remove-metadata
+title: Does Print to PDF Remove Metadata? Windows, Mac and Chrome Explained
+cat: PDF
+kw: does print to pdf remove metadata, microsoft print to pdf metadata, mac save as pdf metadata, chrome save as pdf metadata, print to pdf author name
+desc: Does Print to PDF remove metadata? It drops most of the original file's properties but adds new ones. See what Windows, Mac and Chrome write, and how to clean it.
+---
+**Does Print to PDF remove metadata? Partly.** Printing a document to PDF creates a brand-new file, so most of the original's hidden properties, such as the Word author, company, revision count and editing time, are not copied across. But the new PDF gets metadata of its own: usually a title taken from the document or web page, the name of the printer driver or app in the Creator and Producer fields, fresh creation dates and, on a Mac, sometimes your name as the author. Anything visible on the printed page, including comments and tracked changes if they are set to print, ends up in the PDF too.
+
+So "print to PDF" is a reasonable first step, not a guarantee. This guide explains what each common method writes, the traps to watch for, and how to check and clean the result.
+
+## Why printing to PDF changes the metadata
+
+When you print, the app sends a picture of each page to a printer driver. A PDF "printer" captures those pages and writes them into a new PDF container. The driver never sees the original file's internals, so properties stored inside a .docx, .xlsx or web page are normally left behind.
+
+That's the good part. The catch is that every PDF has a document information dictionary (Title, Author, Subject, Keywords, Creator, Producer, creation and modification dates) and often an XMP metadata block too. The printing software fills in those fields itself, using whatever it knows: the window or document title, the app name, the operating system version and, in some cases, your user account name. Our guide to [PDF Author, Creator and Producer fields](pdf-author-creator-producer.html) explains what each field means.
+
+## Microsoft Print to PDF (Windows)
+
+Windows 10 and 11 include a virtual printer called **Microsoft Print to PDF**. Choose it in any app's Print dialog, pick a file name, and it saves a PDF.
+
+What it typically writes:
+
+- **Creator / Producer:** a value identifying the driver, commonly shown as "Microsoft: Print To PDF".
+- **Title:** often the document or job name the app passed to the printer. Depending on the app, that can be the file name or a string like the app name plus the document name, which may reveal the original file name.
+- **Author:** usually empty, but results vary by app and Windows version, and some users report finding a name in the Author field. Always check rather than assume.
+- **Dates:** new creation and modification dates from the moment you printed.
+
+What you lose: clickable links, bookmarks, form fields and document structure are normally not preserved, and some printed PDFs are larger than an exported PDF. If you need links or accessibility tags, use the app's own **Save as PDF** or **Export** instead, then clean the metadata afterwards.
+
+## Save as PDF on a Mac
+
+On macOS, the Print dialog has a **PDF** menu at the bottom with **Save as PDF**. The save sheet includes fields for **Title**, **Author**, **Subject** and **Keywords**, and it may pre-fill some of them. The Author field can be filled in with your name from the Mac's user account, and the Title often defaults to the document name.
+
+What it typically writes:
+
+- **Creator:** the name of the app you printed from, such as Pages, Safari or Preview.
+- **Producer:** a string naming the macOS version and Apple's PDF engine, for example "macOS Version 14.2 (Build 23C64) Quartz PDFContext". That tells anyone which system version you used.
+- **Title / Author / Subject / Keywords:** whatever is in the save sheet fields.
+
+The easy fix on a Mac is to clear the Author, Subject and Keywords boxes and change the Title before you click **Save**. The Finder may show the Creator app as the "author", which can be confusing. For more Mac-specific steps, see our guide on [removing PDF metadata on a Mac](remove-pdf-metadata-mac.html).
+
+## Chrome and other browsers: Save as PDF
+
+In Chrome, press **Ctrl+P** (Windows) or **Cmd+P** (Mac) and choose **Save as PDF** as the destination. Chrome's PDF output is produced by its Skia graphics engine.
+
+What it typically writes:
+
+- **Title:** the web page's title, taken from its HTML `<title>` tag.
+- **Creator:** the browser, for example Chrome or Chromium.
+- **Producer:** a value like "Skia/PDF m131", where the number is the browser version.
+- **Dates:** the time you saved the page.
+
+The bigger leak in browsers is often not metadata at all but the **headers and footers**. If the **Headers and footers** option under **More settings** is ticked, Chrome prints the date, page title, full web address and page numbers at the top and bottom of every page. A URL can contain account IDs, search terms or private links. Untick the option before saving if you don't want that on the page. Edge, Firefox and Safari have similar header and footer settings in their print dialogs.
+
+## The hidden-content trap: comments and tracked changes
+
+Print to PDF only removes what isn't printed. In Microsoft Word, the Print settings include a **Print Markup** option, and when a document shows tracked changes or comments, markup can be printed along with the text. If it is, every deleted sentence, reviewer name and comment balloon becomes part of the PDF pages, where no metadata remover can take it out.
+
+Before printing a reviewed document:
+
+1. Accept or reject all tracked changes and delete all comments (**Review** tab).
+2. Switch the view to **No Markup** and check the Print preview.
+3. In the Print settings dropdown, make sure **Print Markup** is unticked.
+
+Our article on [the risk of track changes and comments](track-changes-and-comments-risk.html) covers why this matters, especially for contracts and bids.
+
+Also remember that printing doesn't remove anything visible. White text on a white background, text hidden behind an image, or a black box drawn over a name may still be selectable in the PDF. Real redaction needs a redaction tool, as explained in [PDF redaction vs metadata removal](pdf-redaction-vs-metadata-removal.html).
+
+## How to check a printed PDF
+
+1. **Adobe Acrobat or Acrobat Reader:** open the PDF and go to **File** > **Properties** > **Description** to see Title, Author, Subject, Keywords, Creator, Producer and dates.
+2. **Windows:** right-click the file, choose **Properties** > **Details**. This shows some fields but not always all of them.
+3. **Mac:** open the PDF in Preview and choose **Tools** > **Show Inspector**, then look at the info tab.
+
+Look in particular at Title (does it reveal the original file name or an internal project name?), Author, and Producer (do you mind people knowing your OS and app version?).
+
+## How to remove what's left
+
+If the printed PDF still carries a title, author or software details you don't want, clean it:
+
+- **In Acrobat Pro:** use **Remove Hidden Information** or **Sanitize Document**, or edit the fields under **File** > **Properties**.
+- **On a Mac:** re-save with **Print** > **PDF** > **Save as PDF** and clear the fields in the save sheet, or use a dedicated metadata editor.
+- **In your browser:** a free [metadata cleaner](../index.html) such as GetFileClean removes the Title, Author, Subject, Keywords, Creator and Producer fields and the XMP block from a PDF on your own device, without uploading it.
+
+Our step-by-step guide to [removing metadata from a PDF](remove-metadata-from-pdf.html) compares these options in more detail.
+
+## When print to PDF is a good choice
+
+Printing to PDF is useful when you want to flatten a document: turn a spreadsheet or web page into fixed pages, drop the source file's internal properties, and stop people copying formulas or hidden sheets. It's less useful when you need links, forms, bookmarks or accessibility, or when you need a file with absolutely no identifying properties. In those cases, export properly and then run a metadata remover over the finished PDF.
+
+## FAQ
+
+### Does Microsoft Print to PDF include my name?
+
+Usually not, but it isn't guaranteed. The Author field is often empty, while the Title can contain the original document name. Check **File** > **Properties** in a PDF reader after printing, and clear any field you don't want to share.
+
+### Is printing to PDF safer than Word's Save as PDF?
+
+In one way, yes: Word's **Save as PDF** can copy document properties such as Title and Author into the PDF, while printing normally doesn't. But printing loses links and structure and adds its own Creator and Producer values. A cleaner approach is to export, then remove the metadata with a metadata cleaner.
+
+### Does print to PDF remove metadata from images in the document?
+
+Printing renders images onto the page, so the original photos' EXIF data, including GPS location, is not normally carried into the PDF. If you need to share the photos themselves, clean them separately before sending.
+
+### Can someone see the original file name of a printed PDF?
+
+Sometimes. Many apps pass the document name to the printer as the job title, which becomes the PDF Title. Rename or clear the Title field before sharing if the original name is sensitive.
